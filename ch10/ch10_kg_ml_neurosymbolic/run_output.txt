@@ -1,0 +1,6 @@
+=== CHAPTER 10 REQUIRED LAB 10: KG EMBEDDINGS, BOX EMBEDDINGS, AMIE & NEURO-SYMBOLIC AI ===
+  TransE (6-dim, neg sampling): filtered MRR=1.0 | filtered Hits@1=1.0
+  EL++ Box Embeddings: Fridge ⊑ Appliance=True | Appliance ⊓ Customer=⊥ (True)
+  AMIE Rule Mining: support=2 | PCA_confidence=1.0 | head_coverage=1.0
+  Differentiable Neuro-Symbolic (DeepProbLog/t-norm): product=0.765 | Goedel=0.85
+  Schema-grounded NL-to-SPARQL gate: bad_rejected=True | good_accepted=True

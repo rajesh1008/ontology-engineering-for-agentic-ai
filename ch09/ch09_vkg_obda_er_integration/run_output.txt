@@ -1,0 +1,5 @@
+=== CHAPTER 9 REQUIRED LAB 5: VKG/OBDA, R2RML/RML, ENTITY RESOLUTION & TRUTH DISCOVERY ===
+  VKG SQL pushdown rows=[['FL340-2291', 'W-std-2291', '2027-05-21']] | RML/SQL+CSV materialised triples=8
+  Entity resolution: all_pairs=6 -> blocked_candidates=1 | matches=[{'pair': ['crm_1', 'svc_9'], 'score': 0.667, 'decision': 'MATCH'}]
+  Truth Discovery EM reliability={'s_erp': 0.875, 's_iot': 0.875, 's_legacy': 0.375} | resolved u1=Pune
+  Wikibase statement model: Q42001/P108 rank=preferred (qualifiers + references preserved)

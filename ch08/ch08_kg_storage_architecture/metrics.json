@@ -1,0 +1,12 @@
+{
+  "hexastore_triples": 8,
+  "join_plan_naive_rows": 4,
+  "join_plan_selective_rows": 1,
+  "hash_shard_edge_cuts": 5,
+  "locality_shard_edge_cuts": 1,
+  "bitemporal_dec01_as_known_dec01": "in_force",
+  "bitemporal_dec01_as_known_dec04": "revoked",
+  "pg_schema_valid_nodes": [
+    "n1"
+  ]
+}

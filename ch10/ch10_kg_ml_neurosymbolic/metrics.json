@@ -1,0 +1,12 @@
+{
+  "transe_filtered_mrr": 1.0,
+  "transe_filtered_hits1": 1.0,
+  "box_fridge_in_appliance": true,
+  "box_appliance_disjoint_customer": true,
+  "amie_pca_confidence": 1.0,
+  "amie_head_coverage": 1.0,
+  "neurosymbolic_product_tnorm": 0.765,
+  "neurosymbolic_goedel_tnorm": 0.85,
+  "nl2sparql_bad_rejected": true,
+  "nl2sparql_good_accepted": true
+}

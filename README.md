@@ -28,9 +28,9 @@ Some OWL 2 DL reasoning laboratories (Chapters 3 and 5) also invoke [ROBOT](http
 | Chapter 05 | [5. OWL, SKOS and Shared Vocabularies](./ch05/) | 4 lab(s) / script(s) |
 | Chapter 06 | [6. SHACL, Validation and Closed-World Constraints](./ch06/) | 1 lab(s) / script(s) |
 | Chapter 07 | [7. SPARQL, Querying and Reasoning Engines](./ch07/) | 1 lab(s) / script(s) |
-| Chapter 08 | [8. Knowledge Graph Architecture and Graph Databases](./ch08/) | Shared pack (`shared/pack/`) |
-| Chapter 09 | [9. Building, Integrating and Enriching Knowledge Graphs](./ch09/) | Shared pack (`shared/pack/`) |
-| Chapter 10 | [10. Graph Machine Learning and Knowledge Graphs for Agents](./ch10/) | Shared pack (`shared/pack/`) |
+| Chapter 08 | [8. Knowledge Graph Architecture and Graph Databases](./ch08/) | 1 lab(s) / script(s) |
+| Chapter 09 | [9. Building, Integrating and Enriching Knowledge Graphs](./ch09/) | 1 lab(s) / script(s) |
+| Chapter 10 | [10. Graph Machine Learning and Knowledge Graphs for Agents](./ch10/) | 1 lab(s) / script(s) |
 | Chapter 11 | [11. Embeddings, Vector Search and RAG Foundations](./ch11/) | Shared pack (`shared/pack/`) |
 | Chapter 12 | [12. Production, Agentic and Multimodal RAG](./ch12/) | Shared pack (`shared/pack/`) |
 | Chapter 13 | [13. GraphRAG Architectures and Ontology-Grounded Retrieval](./ch13/) | Shared pack (`shared/pack/`) |

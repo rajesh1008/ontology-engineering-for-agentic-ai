@@ -1,0 +1,5 @@
+=== CHAPTER 8 LAB: GRAPH STORAGE, INDEXING, SHARDING, BITEMPORAL CDC & PG-SCHEMA ===
+  Hexastore (SPO/POS/OSP): triples=8 | join cost naive=4 vs selective-first=1
+  Sharding edge cuts: hash_sharding=5 cuts vs locality_min_cut=1 cut
+  Bitemporal CDC on 2026-12-01: as_known_Dec01=in_force | as_known_Dec04=revoked
+  PG-Schema / GQL node validation: valid=['n1'] (rejected malformed year/serial)

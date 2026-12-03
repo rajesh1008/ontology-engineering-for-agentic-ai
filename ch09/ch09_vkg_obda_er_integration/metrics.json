@@ -1,0 +1,29 @@
+{
+  "vkg_pushed_rows": [
+    [
+      "FL340-2291",
+      "W-std-2291",
+      "2027-05-21"
+    ]
+  ],
+  "rml_materialised_triples": 8,
+  "er_all_pairs": 6,
+  "er_blocked_candidates": 1,
+  "er_matches": [
+    {
+      "pair": [
+        "crm_1",
+        "svc_9"
+      ],
+      "score": 0.667,
+      "decision": "MATCH"
+    }
+  ],
+  "truth_discovery_reliability": {
+    "s_erp": 0.875,
+    "s_iot": 0.875,
+    "s_legacy": 0.375
+  },
+  "truth_discovery_u1": "Pune",
+  "wikibase_rank": "preferred"
+}
