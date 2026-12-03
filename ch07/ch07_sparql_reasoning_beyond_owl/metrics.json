@@ -1,0 +1,69 @@
+{
+  "part_a_sparql12_fed": {
+    "sparql12_triple_term_source": "ledger_2026",
+    "sparql12_langdir": "rtl",
+    "sparql_update_status": "scheduled",
+    "fed_naive_rows": 500,
+    "fed_pushdown_rows": 2,
+    "pushdown_reduction_pct": 99.6
+  },
+  "part_b_obda_dllite": {
+    "expanded_ucq_atoms": [
+      "Appliance",
+      "Refrigerator",
+      "Washer",
+      "∃hasCompressor"
+    ],
+    "sql_branches": 3,
+    "certain_answers": [
+      "AW7-0817",
+      "FL340-2291",
+      "FL500-9901"
+    ],
+    "zero_rdf_materialisation": true
+  },
+  "part_c_clingo_asp": {
+    "clingo_version": "5.8.3",
+    "covered_fl340": true,
+    "covered_aw7_retracted": true,
+    "recursive_valve_in_fl340": true,
+    "ctd_escalation_obligated": true
+  },
+  "part_d_abduction_lcw": {
+    "abductive_best_explanation": "clogged_evap_coil",
+    "epistemic_meera_aw7": "K_TRUE",
+    "epistemic_ravi_aw7_lcw": "LCW_FALSE",
+    "epistemic_open_pred": "OWA_UNKNOWN"
+  },
+  "part_e_dred_semiring": {
+    "initial_semiring_poly": "active_warranty*safety_alert + vip_contract",
+    "after_delete_safety_rederived": true,
+    "after_delete_safety_poly": "vip_contract",
+    "after_delete_vip_retracted": true
+  },
+  "part_f_stream_belnap": {
+    "stream_alerts": [
+      {
+        "minute": 30,
+        "hot_count": 3
+      }
+    ],
+    "belnap_evap_fault": "BOTH_CONTRADICTORY",
+    "belnap_billing_isolated": "TRUE",
+    "belnap_spare_unknown": "UNKNOWN"
+  },
+  "part_g_multi_engine": {
+    "HermiT": {
+      "is_appliance": true,
+      "has_inverse_ownedBy": true
+    },
+    "ELK": {
+      "is_appliance": true,
+      "has_inverse_ownedBy": false
+    },
+    "OWL_RL": {
+      "is_appliance": true,
+      "has_inverse_ownedBy": true
+    }
+  }
+}

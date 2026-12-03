@@ -1,0 +1,21 @@
+=== PART A: W3C SPARQL 1.2 + FEDERATED SERVICE PUSHDOWN + UPDATE ===
+  SPARQL 1.2 triple-term source=ledger_2026 | LANGDIR=rtl | Update status=scheduled
+  Federated SERVICE: naive=500 rows vs pushdown=2 rows (99.6% reduction)
+
+=== PART B: OBDA / DL-Lite_R FO-QUERY REWRITING -> SQLite UNION ===
+  Expanded UCQ atoms=['Appliance', 'Refrigerator', 'Washer', '∃hasCompressor'] (3 SQL branches) -> certain_answers=['AW7-0817', 'FL340-2291', 'FL500-9901']
+
+=== PART C: POTASSCO clingo 5.8.3 ASP (DEFAULT, DATALOG, CTD DEONTIC) ===
+  default covered(fl340)=True | non-monotonic retract(aw7)=True | Datalog part_of=True | CTD escalate=True
+
+=== PART D: ABDUCTIVE DIAGNOSIS & AUTOEPISTEMIC / LOCAL CLOSED-WORLD ===
+  abductive_best=clogged_evap_coil | K(meera,aw7)=K_TRUE | LCW(ravi,aw7)=LCW_FALSE | OWA(open)=OWA_UNKNOWN
+
+=== PART E: INCREMENTAL DRed + PROVENANCE SEMIRING (K, +, *) ===
+  initial poly='active_warranty*safety_alert + vip_contract' -> del safety_alert: rederived=True ('vip_contract') -> del vip: retracted=True
+
+=== PART F: RSP-QL SLIDING WINDOW STREAM & BELNAP 4-VALUED PARACONSISTENCY ===
+  15-min window alerts=[{'minute': 30, 'hot_count': 3}] | Belnap: evap_fault=BOTH_CONTRADICTORY, billing_valid=TRUE (no explosion!)
+
+=== PART G: MULTI-ENGINE SHOWDOWN (HermiT vs ELK vs OWL-RL) ===
+  HermiT: appliance=True, inverse=True | ELK: appliance=True, inverse=False | OWL-RL: appliance=True, inverse=True
