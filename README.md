@@ -26,7 +26,7 @@ Some OWL 2 DL reasoning laboratories (Chapters 3 and 5) also invoke [ROBOT](http
 | Chapter 03 | [3. Conceptual Modeling, Identity and Foundational Ontologies](./ch03/) | 9 lab(s) / script(s) |
 | Chapter 04 | [4. RDF, Turtle and RDFS](./ch04/) | 4 lab(s) / script(s) |
 | Chapter 05 | [5. OWL, SKOS and Shared Vocabularies](./ch05/) | 4 lab(s) / script(s) |
-| Chapter 06 | [6. SHACL, Validation and Closed-World Constraints](./ch06/) | Shared pack (`shared/pack/`) |
+| Chapter 06 | [6. SHACL, Validation and Closed-World Constraints](./ch06/) | 1 lab(s) / script(s) |
 | Chapter 07 | [7. SPARQL, Querying and Reasoning Engines](./ch07/) | Shared pack (`shared/pack/`) |
 | Chapter 08 | [8. Knowledge Graph Architecture and Graph Databases](./ch08/) | Shared pack (`shared/pack/`) |
 | Chapter 09 | [9. Building, Integrating and Enriching Knowledge Graphs](./ch09/) | Shared pack (`shared/pack/`) |

@@ -1,0 +1,53 @@
+{
+  "part_a_owl_shacl_shex": {
+    "missing_appliance": {
+      "owl_hermit_consistent": true,
+      "shacl_open_conforms": false,
+      "shacl_closed_conforms": false,
+      "shex_closed_conforms": false
+    },
+    "extra_hallucinated_prop": {
+      "owl_hermit_consistent": true,
+      "shacl_open_conforms": true,
+      "shacl_closed_conforms": false,
+      "shex_closed_conforms": false
+    },
+    "valid_ticket": {
+      "owl_hermit_consistent": true,
+      "shacl_open_conforms": true,
+      "shacl_closed_conforms": true,
+      "shex_closed_conforms": true
+    }
+  },
+  "part_b_shacl_core_sparql": {
+    "literal_assignee_conforms": false,
+    "uncertified_sparql_join_conforms": false,
+    "warning_strict_2017_conforms": false,
+    "warning_tolerant_conforms": true,
+    "duplicate_serial_conforms": false
+  },
+  "part_c_shacl_af_rules": {
+    "conforms": true,
+    "orig_triples_untouched": 8,
+    "inferred_delta_triples": 2,
+    "sparql_rule_derived_in_warranty": true,
+    "triple_rule_derived_tag": true
+  },
+  "part_d_as_of_parity": {
+    "inside_window": {
+      "shacl_conforms": true,
+      "sparql_ask": true,
+      "parity_match": true
+    },
+    "outside_window": {
+      "shacl_conforms": false,
+      "sparql_ask": false,
+      "parity_match": true
+    },
+    "missing_end_date": {
+      "shacl_conforms": false,
+      "sparql_ask": false,
+      "parity_match": true
+    }
+  }
+}

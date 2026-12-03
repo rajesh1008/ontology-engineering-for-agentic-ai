@@ -1,0 +1,18 @@
+=== PART A: THREE-WAY SHOWDOWN — OWL 2 DL (HermiT) vs SHACL (pySHACL) vs ShEx 2.1 (pyrudof) ===
+  missing_appliance       | OWL_HermiT=True | SHACL_open=False | SHACL_closed=False | ShEx_CLOSED=False
+  extra_hallucinated_prop | OWL_HermiT=True | SHACL_open=True | SHACL_closed=False | ShEx_CLOSED=False
+  valid_ticket            | OWL_HermiT=True | SHACL_open=True | SHACL_closed=True | ShEx_CLOSED=True
+
+=== PART B: SHACL CORE + SHACL-SPARQL GUARDRAILS (pySHACL 0.40.2) ===
+  literal 'Ravi' alongside CertifiedTech IRI conforms = False
+  uncertified tech_ravi SPARQL join conforms          = False
+  sh:Warning strict (2017) conforms=False | allow_warnings=True conforms=True
+  duplicate serialNumber before owl:hasKey conforms   = False
+
+=== PART C: SHACL-AF DERIVATION RULES -> DISPOSABLE INFERRED GRAPH ===
+  conforms=True | orig_triples=8 | inferred_delta=2 | SPARQLRule(InWarranty)=True | TripleRule(tag)=True
+
+=== PART D: SHARED AS-OF DECISION TIME PARITY (2026-12-03: SHACL-SPARQL vs SPARQL ASK) ===
+  inside_window    | SHACL=True  | ASK=True  | parity=True
+  outside_window   | SHACL=False | ASK=False | parity=True
+  missing_end_date | SHACL=False | ASK=False | parity=True
