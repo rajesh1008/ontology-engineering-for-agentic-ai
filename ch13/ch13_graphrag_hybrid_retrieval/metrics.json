@@ -1,0 +1,23 @@
+{
+  "hybrid_top3": [
+    "doc_w_std_2291",
+    "doc_marketing_fridge",
+    "doc_f12_bulletin"
+  ],
+  "precision": 0.667,
+  "recall": 0.667,
+  "f1": 0.667,
+  "communities_detected": 3,
+  "pcst_subgraph_nodes": [
+    "F12_evap",
+    "FL340-2291",
+    "W-std-2291",
+    "cust_anita_k",
+    "tech_meera"
+  ],
+  "pcst_net_objective": 7.3,
+  "policy_and_poison_filtered_chunks": [
+    "c1"
+  ],
+  "faithfulness_ratio": 0.5
+}

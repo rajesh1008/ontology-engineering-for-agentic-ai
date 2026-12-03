@@ -1,0 +1,5 @@
+=== CHAPTER 12 & 13 LAB: HYBRID RETRIEVAL, GRAPHRAG, PCST, POLICY & FAITHFULNESS ===
+  Hybrid RRF top3=['doc_w_std_2291', 'doc_marketing_fridge', 'doc_f12_bulletin'] | P=0.667 R=0.667 F1=0.667
+  GraphRAG communities=3 | G-Retriever PCST nodes=['F12_evap', 'FL340-2291', 'W-std-2291', 'cust_anita_k', 'tech_meera'] (net_obj=7.3)
+  Policy + adversarial poisoning filter: admitted=['c1'] (blocked PII & prompt-injected staging)
+  Claim-level faithfulness check: 0.5 (caught ungrounded replacement claim)

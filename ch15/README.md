@@ -2,4 +2,12 @@
 
 Chapter-wise companion code, ontologies, fixtures and tests for **Chapter 15** of *The Ontology Engineering for Agentic AI Handbook* by Rajesh Ranjan Mahapatra.
 
-This chapter uses shared conceptual schemas and artefacts in `../shared/pack/`. Additional chapter-specific executable laboratories are added progressively as part of the handbook's continuous mastery updates.
+## Included Laboratories & Scripts
+
+- `ch15_memory_pddl_htn/` (verified mastery laboratory with `pytest` suite)
+
+## Running the Verified Mastery Labs
+
+```bash
+pytest -q ch15/
+```

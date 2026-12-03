@@ -1,0 +1,16 @@
+{
+  "bayes_posterior_cf_given_warm": 0.561,
+  "fuzzy_goedel": 0.6,
+  "fuzzy_lukasiewicz": 0.4,
+  "subjective_fused": {
+    "b": 0.6724,
+    "d": 0.1207,
+    "u": 0.2069,
+    "projected_prob": 0.7759
+  },
+  "brier_score": 0.1781,
+  "mln_prob_rule_satisfied": 0.9568,
+  "causal_ate_certified_tech": 0.56,
+  "semantic_drift_psi": 0.6381,
+  "drift_alert_triggered": true
+}

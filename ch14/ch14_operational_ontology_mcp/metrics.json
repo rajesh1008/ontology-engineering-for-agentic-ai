@@ -1,0 +1,14 @@
+{
+  "compiled_mcp_tool": "book_service_visit",
+  "schema_bad_payload_rejected": true,
+  "oauth_delegated_scopes": [
+    "visit:book",
+    "visit:read"
+  ],
+  "pdp_book": "PERMIT",
+  "pdp_refund": "DENY_LEAST_PRIVILEGE",
+  "fsm_open_to_scheduled": true,
+  "fsm_resolved_to_open": false,
+  "human_approval_triggered_15k": true,
+  "odcs_grain_mismatch_blocked": true
+}

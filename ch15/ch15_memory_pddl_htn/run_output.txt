@@ -1,0 +1,4 @@
+=== CHAPTER 15 REQUIRED LAB 11: MEMORY CONSOLIDATION, PDDL/HTN PLANNING & SAGA ROLLBACK ===
+  Memory: consolidated=['ep1'] | poisoning quarantined=['ep2']
+  PDDL STRIPS plan=['reserve_part', 'book_visit'] | validator(good)=True | validator(skip_part)=False
+  HTN decomposition=['verify_warranty', 'reserve_part', 'book_visit'] | Saga rollback on book failure=['release_part_hold']

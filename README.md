@@ -33,10 +33,10 @@ Some OWL 2 DL reasoning laboratories (Chapters 3 and 5) also invoke [ROBOT](http
 | Chapter 10 | [10. Graph Machine Learning and Knowledge Graphs for Agents](./ch10/) | 1 lab(s) / script(s) |
 | Chapter 11 | [11. Embeddings, Vector Search and RAG Foundations](./ch11/) | Shared pack (`shared/pack/`) |
 | Chapter 12 | [12. Production, Agentic and Multimodal RAG](./ch12/) | Shared pack (`shared/pack/`) |
-| Chapter 13 | [13. GraphRAG Architectures and Ontology-Grounded Retrieval](./ch13/) | Shared pack (`shared/pack/`) |
-| Chapter 14 | [14. Semantic Layers, Operational Ontologies and Agent Tools](./ch14/) | Shared pack (`shared/pack/`) |
-| Chapter 15 | [15. Graph Architecture, Knowledge Modeling and Agent Memory](./ch15/) | Shared pack (`shared/pack/`) |
-| Chapter 16 | [16. Graph-Based Reasoning, Orchestration and Agent Evaluation](./ch16/) | 4 lab(s) / script(s) |
+| Chapter 13 | [13. GraphRAG Architectures and Ontology-Grounded Retrieval](./ch13/) | 1 lab(s) / script(s) |
+| Chapter 14 | [14. Semantic Layers, Operational Ontologies and Agent Tools](./ch14/) | 1 lab(s) / script(s) |
+| Chapter 15 | [15. Graph Architecture, Knowledge Modeling and Agent Memory](./ch15/) | 1 lab(s) / script(s) |
+| Chapter 16 | [16. Graph-Based Reasoning, Orchestration and Agent Evaluation](./ch16/) | 5 lab(s) / script(s) |
 | Chapter 17 | [17. Ontology Engineering Methodologies](./ch17/) | 14 lab(s) / script(s) |
 | Chapter 18 | [18. Requirements, Competency Questions and Conceptual Design](./ch18/) | 11 lab(s) / script(s) |
 | Chapter 19 | [19. The Twelve-Step Method, Alignment and LLM-Assisted Engineering](./ch19/) | 25 lab(s) / script(s) |

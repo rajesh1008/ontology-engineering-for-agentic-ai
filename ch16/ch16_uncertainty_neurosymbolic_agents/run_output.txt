@@ -1,0 +1,6 @@
+=== CHAPTER 16 REQUIRED LAB 9: BAYESIAN, FUZZY, SUBJECTIVE LOGIC, MLN, CAUSAL & DRIFT ===
+  Bayesian posterior P(CompressorFail|WarmFridge)=0.561
+  Fuzzy OWL (0.80, 0.60): Goedel=0.6 | Lukasiewicz=0.4
+  Subjective Logic cumulative fusion: b=0.6724 d=0.1207 u=0.2069 (u dropped 0.30/0.40 -> 0.2069; E=0.7759)
+  Calibration Brier=0.1781 | MLN P(F12=>Dispatch, w=2.0)=0.9568
+  Pearl do-calculus ATE(CertifiedTech)=+0.56 | Semantic Drift PSI=0.6381 (alert=True)

@@ -1,0 +1,5 @@
+=== CHAPTER 14 REQUIRED LAB 7: SEMANTIC COMPILER, MCP, PDP/PEP, FSM & ODCS ===
+  Compiled MCP tool='book_service_visit' | malformed payload rejected=True
+  OAuth Token Exchange (user ∩ agent) scopes=['visit:book', 'visit:read'] | book=PERMIT | refund=DENY_LEAST_PRIVILEGE
+  FSM transitions: open->scheduled=True | resolved->open=False | human_gate(15k)=True
+  ODCS / Semantic Layer metric grain guard: mismatched grain blocked=True

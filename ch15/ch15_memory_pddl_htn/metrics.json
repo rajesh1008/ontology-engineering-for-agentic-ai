@@ -1,0 +1,22 @@
+{
+  "memory_consolidated": [
+    "ep1"
+  ],
+  "memory_poisoning_quarantined": [
+    "ep2"
+  ],
+  "pddl_plan": [
+    "reserve_part",
+    "book_visit"
+  ],
+  "validator_good_plan": true,
+  "validator_bad_plan_skipped_part": false,
+  "htn_decomposition": [
+    "verify_warranty",
+    "reserve_part",
+    "book_visit"
+  ],
+  "saga_compensation_trace": [
+    "release_part_hold"
+  ]
+}
