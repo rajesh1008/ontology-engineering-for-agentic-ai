@@ -1,0 +1,36 @@
+loaded 1084 triples
+Step 1 - embedded 16 bulletins, dim 384 | indexes: ['bulletin_text', 'bulletin_vec']
+Step 2 - per question (top 3):
+  [SB-15] 'My fridge is warm since we moved house last night' serial=FL340-2291
+      vector=['SB-15', 'SB-01', 'SB-06']!  fulltext=['SB-15', 'SB-04', 'SB-01']!  hybrid=['SB-15', 'SB-01', 'SB-04']!  hybrid+graph=['SB-15', 'SB-01']
+  [SB-06] 'There is ice building up on the back wall inside the' serial=None
+      vector=['SB-06', 'SB-15', 'SB-01']  fulltext=['SB-06', 'SB-15', 'SB-11']  hybrid=['SB-06', 'SB-15', 'SB-01']  hybrid+graph=['SB-06', 'SB-15', 'SB-01']
+  [SB-02] 'The washing machine makes a grinding noise when it e' serial=AW7-9159
+      vector=['SB-13', 'SB-05', 'SB-02']!  fulltext=['SB-13', 'SB-05', 'SB-06']!  hybrid=['SB-13', 'SB-05', 'SB-01']!  hybrid+graph=['SB-05', 'SB-02', 'SB-14']
+  [SB-13] 'The washing machine makes a grinding noise when it e' serial=AW9-7737
+      vector=['SB-13', 'SB-05', 'SB-02']  fulltext=['SB-13', 'SB-05', 'SB-06']!  hybrid=['SB-13', 'SB-05', 'SB-01']!  hybrid+graph=['SB-13', 'SB-05', 'SB-02']
+  [SB-11] 'The burner on my hob clicks but will not light' serial=SN-441
+      vector=['SB-11', 'SB-12', 'SB-03']!  fulltext=['SB-12', 'SB-01', 'SB-11']!  hybrid=['SB-12', 'SB-11', 'SB-01']!  hybrid+graph=['SB-11', 'SB-08', 'SB-14']
+  [SB-12] 'My oven will not light' serial=None
+      vector=['SB-12', 'SB-01', 'SB-11']  fulltext=['SB-12', 'SB-01', 'SB-05']  hybrid=['SB-12', 'SB-01', 'SB-05']  hybrid+graph=['SB-12', 'SB-01', 'SB-05']
+  [SB-04] 'The air conditioner is blowing warm air' serial=None
+      vector=['SB-04', 'SB-01', 'SB-08']  fulltext=['SB-04', 'SB-06', 'SB-15']  hybrid=['SB-04', 'SB-01', 'SB-06']  hybrid+graph=['SB-04', 'SB-01', 'SB-06']
+  [SB-07] 'Plates are still wet at the end of the cycle' serial=None
+      vector=['SB-07', 'SB-02', 'SB-05']  fulltext=['SB-07', 'SB-06', 'SB-05']  hybrid=['SB-07', 'SB-05', 'SB-02']  hybrid+graph=['SB-07', 'SB-05', 'SB-02']
+  [SB-05] 'The door of the washer stays locked after the progra' serial=None
+      vector=['SB-05', 'SB-02', 'SB-01']  fulltext=['SB-05', 'SB-06', 'SB-01']  hybrid=['SB-05', 'SB-01', 'SB-15']  hybrid+graph=['SB-05', 'SB-01', 'SB-15']
+  [SB-08] 'I can smell gas in the kitchen' serial=SN-441
+      vector=['SB-08', 'SB-09', 'SB-15']!  fulltext=['SB-08', 'SB-09', 'SB-10']  hybrid=['SB-08', 'SB-09', 'SB-07']!  hybrid+graph=['SB-08', 'SB-09', 'SB-10']
+  [SB-01] 'Fridge stopped cooling after the electricity went of' serial=FL340-2291
+      vector=['SB-01', 'SB-15', 'SB-04']!  fulltext=['SB-15', 'SB-01', 'SB-05']!  hybrid=['SB-01', 'SB-15', 'SB-05']!  hybrid+graph=['SB-01', 'SB-15', 'SB-16']
+  [SB-09] 'Who pays if gas work is needed on a Standard plan?' serial=None
+      vector=['SB-09', 'SB-10', 'SB-08']  fulltext=['SB-09', 'SB-10', 'SB-11']  hybrid=['SB-09', 'SB-10', 'SB-08']  hybrid+graph=['SB-09', 'SB-10', 'SB-08']
+Step 3 - summary over 12 questions ('bad@3' = a superseded or wrong-model bulletin in the top 3):
+  vector        hit@1=11  hit@3=12  MRR=0.94  bad@3=5
+  fulltext      hit@1= 9  hit@3=11  MRR=0.82  bad@3=5
+  hybrid        hit@1=10  hit@3=11  MRR=0.90  bad@3=6
+  hybrid+graph  hit@1=11  hit@3=12  MRR=0.96  bad@3=0
+Step 3b - a serial that is not in the graph (AW9-4410):
+   UNKNOWN_SERIAL AW9-4410: refusing to answer without the model filter
+Step 4 - expansion for the top hybrid+graph hit of 'The burner on my hob clicks but will not light' (SN-441):
+   {'bulletin': 'SB-11', 'parts': ['P-IG-200'], 'faults': ['G03'], 'replaces': ['SB-03'], 'plan': 'Gold', 'cover_until': '2028-12-03', 'covers': ['GasIntervention', 'GeneralRepair']}

@@ -1,0 +1,13 @@
+@prefix saf:  <https://example.org/saffron#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+# A thesaurus over the pack's fault codes: groups, broader/narrower and related links, alternative labels
+# (fictional teaching data). One defect is planted for Part D: F21 is both narrower than and related to CoolingFaults.
+saf:FaultThesaurus a skos:ConceptScheme ; skos:prefLabel "Fault thesaurus"@en .
+saf:CoolingFaults a skos:Concept ; skos:inScheme saf:FaultThesaurus ; skos:prefLabel "Cooling faults"@en ;
+    skos:topConceptOf saf:FaultThesaurus .
+saf:F12 a skos:Concept ; skos:inScheme saf:FaultThesaurus ; skos:notation "F12" ; skos:prefLabel "Not cooling"@en ;
+    skos:altLabel "fridge warm"@en , "no cooling"@en ; skos:broader saf:CoolingFaults ; skos:related saf:F21 .
+saf:F21 a skos:Concept ; skos:inScheme saf:FaultThesaurus ; skos:notation "F21" ; skos:prefLabel "Frost build-up"@en ;
+    skos:altLabel "ice on back wall"@en ; skos:broader saf:CoolingFaults ; skos:related saf:CoolingFaults .
+saf:A15 a skos:Concept ; skos:inScheme saf:FaultThesaurus ; skos:notation "A15" ; skos:prefLabel "Low refrigerant"@en ;
+    skos:broader saf:CoolingFaults .

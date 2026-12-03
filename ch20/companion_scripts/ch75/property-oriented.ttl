@@ -1,0 +1,12 @@
+@prefix odp: <https://example.org/odp/agentrole#> .
+@prefix saf: <https://example.org/saffron#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+# Property-oriented: subclass the classes AND subproperty the property, with its own domain and range.
+saf:Technician rdfs:subClassOf odp:Agent .
+saf:ServiceRole rdfs:subClassOf odp:Role .
+saf:hasServiceRole a owl:ObjectProperty ; rdfs:subPropertyOf odp:hasRole ; rdfs:domain saf:Technician ; rdfs:range saf:ServiceRole .
+saf:GasEngineer a saf:ServiceRole . saf:Trainer a saf:ServiceRole .
+# data
+saf:tech_meera a saf:Technician ; saf:hasServiceRole saf:GasEngineer , saf:Trainer .
+saf:tech_ravi  a saf:Technician ; saf:hasServiceRole saf:Trainer .

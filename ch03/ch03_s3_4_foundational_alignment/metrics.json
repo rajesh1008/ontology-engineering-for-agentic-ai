@@ -1,0 +1,23 @@
+{
+  "part_a_bfo": {
+    "has_process_profile_in_bfo2020": false,
+    "has_history_in_bfo2020": true,
+    "good_consistent": true,
+    "bad_role_disp_consistent": false,
+    "bad_qual_real_consistent": false
+  },
+  "part_b_dul": {
+    "good_consistent": true,
+    "bad_qual_reg_consistent": false
+  },
+  "part_c_gufo": {
+    "good_consistent": true,
+    "bad_rel_obj_consistent": false,
+    "bad_qual_mode_consistent": false
+  },
+  "part_d_cross": {
+    "naive_eq_1_consistent": false,
+    "naive_eq_2_consistent": false,
+    "safe_bridge_consistent": true
+  }
+}

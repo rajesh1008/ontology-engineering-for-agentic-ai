@@ -1,0 +1,18 @@
+edge,decision
+Person < Customer,replace: Person < Party; customer = dated CustomerRelationship
+Organization < Customer,replace: Organization < Party; customer = dated CustomerRelationship
+Person < WarrantyHolder,drop: holder = party of a Warranty (relation)
+Technician < OnDutyTechnician,replace: Technician < Person; duty = dated DutyAssignment
+Compressor < Refrigerator,replace: Compressor < Component; dated PartInstallation
+PartsLot < Component,replace: PartsLot disjoint with Component; Igniter memberOf PartsLot
+Warranty < Asset,drop: Asset disjoint with Contract; Warranty covers an Appliance
+ClosedTicket < ServiceTicket,derive: status = dated StatusAssignment; no retyping
+OpenTicket < ServiceTicket,derive: status = dated StatusAssignment; no retyping
+Customer < Party,keep (role under a category)
+Refrigerator < Appliance,keep
+WashingMachine < Appliance,keep
+Appliance < Asset,keep
+Igniter < Component,keep
+StandardWarranty < Warranty,keep
+Warranty < Contract,keep
+ServiceTicket < Record,keep

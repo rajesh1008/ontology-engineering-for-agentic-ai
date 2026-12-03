@@ -1,0 +1,32 @@
+Auditing labs/lab11/saffron-core-0.5.0.ttl: 13 classes, 35 properties; data: 943 triples
+
+1. CLARITY - is meaning stated?
+   classes without a definition: none
+   properties without a definition: 34 of 35 (e.g. addressesFault, appliesToModel, assignedTo, attends, certifiedFor, concerns)
+   circular? City: 'A city in which Saffron offers field service.'
+   circular? Part: 'A spare part type that can be fitted to one or more product models.'
+
+2. MINIMAL ENCODING BIAS - is a format or a closed list hiding in a string?
+   issuer       xsd:string with only 2 distinct values in data: ['Gas Safety Register (fictional)', 'Refrigerant Handling Board (fictional)']
+   plan         xsd:string with only 3 distinct values in data: ['Extended', 'Gold', 'Standard']
+   status       xsd:string with only 4 distinct values in data: ['cancelled', 'open', 'resolved', 'scheduled']
+   date-like values stored as plain strings: none
+
+3. MINIMAL ONTOLOGICAL COMMITMENT - generic property names with a narrow domain
+   holder   domain Certification: any other thing using 'holder' will be inferred to be a Certification
+   plan     domain Warranty: any other thing using 'plan' will be inferred to be a Warranty
+   scope    domain Certification: any other thing using 'scope' will be inferred to be a Certification
+
+4. DISJOINT AND EXHAUSTIVE DECOMPOSITIONS - what is stated?
+   top-level classes: 10; pairs declared disjoint: 16; pairs not declared: 29
+   e.g. [('Appliance', 'Certification'), ('Appliance', 'City'), ('Appliance', 'Part'), ('Appliance', 'ProductModel'), ('Appliance', 'ServiceBulletin')]
+   siblings under Party: ['Customer', 'Technician']; not disjoint: [('Customer', 'Technician')] (decide on purpose)
+
+5. NAMING - do siblings look like a family?
+   object properties: 22; bare single nouns among them: ['holder', 'scope']
+   compare: ['addressesFault', 'appliesToModel', 'assignedTo', 'certifiedFor', 'coveredBy', 'coversWorkType', 'fitsModel', 'hasCategory']
+
+6. COHERENCE - run the change a team would make next
+   proposed: bulletins get a work-type scope, e.g. SB-08 (gas smell) has scope GasIntervention
+   before: individuals in two disjoint classes: none
+   after: individuals in two disjoint classes: [('SB_08', 'Certification', 'ServiceBulletin')]

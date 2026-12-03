@@ -1,0 +1,16 @@
+Frame: may the work on ticket_103 (SN-441, gas intervention) be done free of charge on 2026-12-03?
+
+== A. record dump (generated CRUD tool): 614 characters, 22 leaf values
+   Quantity  answer to the frame present as one field: False
+   Quality   false precision: ['checked_at']; provenance field: False
+   Relation  fields outside the frame: 14 e.g. ['appliance.coveredBy.type', 'appliance.ofModel.hasCategory', 'appliance.ofModel.name', 'appliance.ofModel.type', 'appliance.purchaseDate', 'appliance.type']; personal data outside the frame: ['owner.livesIn.name', 'owner.livesIn.type', 'owner.name', 'owner.owns.coveredBy', 'owner.owns.ofModel', 'owner.owns.purchaseDate', 'owner.owns.serialNumber', 'owner.owns.type', 'owner.type']
+   Manner    ambiguous field names: ['appliance.ofModel.name', 'owner.livesIn.name', 'owner.name']
+
+== B. framed warranty_status: 234 characters, 8 leaf values
+   Quantity  answer to the frame present as one field: True
+   Quality   false precision: none; provenance field: True
+   Relation  fields outside the frame: 0; personal data outside the frame: none
+   Manner    ambiguous field names: none
+
+B as returned:
+   {"serial": "SN-441", "on_date": "2026-12-03", "plan": "Gold", "covered_for_gas_intervention": true, "cover_valid_until": "2028-12-03", "covered_work_types": ["GasIntervention", "GeneralRepair"], "source": "saf:w_19 (warranty record)"}

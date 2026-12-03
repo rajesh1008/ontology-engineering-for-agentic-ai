@@ -1,0 +1,38 @@
+@prefix saf:  <https://example.org/saffron#> .
+@prefix ref:  <https://example.org/saffron-ref#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
+# Five intake forms for proposed Saffron units (fictional teaching data).
+ref:in_bulletin a ref:Proposal ; ref:proposes saf:Bulletin ; rdfs:label "Bulletin" ;
+    ref:definition "A service document with a code, a scope and an in-force interval." ;
+    ref:neededBy "CQ-BOOK-3" ; ref:iriPattern "https://example.org/saffron#SB-{code}" ;
+    ref:kind ref:Document ; ref:principlePlace "service documents" ;
+    ref:mention "the P-19 bulletin" ; ref:failingCQ "CQ-BOOK-3 fails on a visit that lacks the required part" ;
+    ref:refusal ref:bulletin-not-in-force, ref:bulletin-requirement-unmet ;
+    ref:steward ref:steward_field_service ; ref:reviewDate "2027-06-30"^^xsd:date ; ref:targetCase ref:Saffron .
+ref:in_certification a ref:Proposal ; ref:proposes saf:CertificationHolding ; rdfs:label "Certification (the holding)" ;
+    ref:definition "A dated holding of a certification class by a technician." ;
+    ref:neededBy "CQ-BOOK-2" ; ref:iriPattern "https://example.org/saffron#cert_{register_id}" ;
+    ref:kind ref:Situation ; ref:principlePlace "qualifications" ;
+    ref:mention "Ravi's FrostLine 340 certification" ; ref:failingCQ "CQ-BOOK-2 fails when the holding ends before the visit date" ;
+    ref:refusal ref:certification-not-current ;
+    ref:steward ref:steward_field_service ; ref:reviewDate "2027-06-30"^^xsd:date ; ref:targetCase ref:Saffron .
+ref:in_part a ref:Proposal ; ref:proposes saf:Part ; rdfs:label "Part" ;
+    ref:definition "A replaceable component with a supplier part number." ;
+    ref:neededBy "CQ-BOOK-3" ; ref:iriPattern "https://example.org/saffron#part_{supplier}_{number}" ;
+    ref:kind ref:Kind ; ref:principlePlace "products and parts" ;
+    ref:mention "the igniter named by bulletin P-19" ; ref:failingCQ "CQ-BOOK-3 fails when a bulletin names an unknown part" ;
+    ref:refusal ref:bulletin-requirement-unmet ;
+    ref:steward ref:steward_field_service ; ref:reviewDate "2027-06-30"^^xsd:date ; ref:targetCase ref:Saffron .
+ref:in_goldplan a ref:Proposal ; ref:proposes saf:GoldPlan ; rdfs:label "Gold plan" ;
+    ref:definition "The Gold coverage plan." ;
+    ref:neededBy "nice for search" ; ref:iriPattern "gold" ;
+    ref:kind ref:Value ; ref:principlePlace "coverage" ;
+    ref:mention "the Gold leaflet" ;
+    ref:steward "the team" ; ref:targetCase ref:Saffron .
+ref:in_encounter a ref:Proposal ; ref:proposes ref:ClinicEncounter ; rdfs:label "Clinic encounter" ;
+    ref:definition "A patient visit to an outpatient clinic." ;
+    ref:neededBy "CQ-HC-1" ; ref:iriPattern "https://example.org/saffron#enc_{id}" ;
+    ref:kind ref:Situation ; ref:principlePlace "events" ;
+    ref:mention "a Harbour Clinic visit" ; ref:failingCQ "CQ-HC-1 fails on an encounter without a coded reason" ;
+    ref:steward ref:steward_field_service ; ref:reviewDate "2027-06-30"^^xsd:date ; ref:targetCase ref:Saffron .

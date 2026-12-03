@@ -1,0 +1,11 @@
+== Saffron core 0.4.0: 13 classes, 3 direct subclass links
+   4.1 cycles in the hierarchy: 0
+   4.2 classes with exactly one direct subclass: 1  e.g. Warranty > ExtendedWarranty
+   4.2 classes with more than a dozen direct subclasses: 0  largest: 
+   4.4 subclasses with nothing of their own to say (no property has them as domain): 1 of 3  e.g. ExtendedWarranty
+== schema.org: 932 classes, 972 direct subclass links
+   4.1 cycles in the hierarchy: 0
+   4.2 classes with exactly one direct subclass: 55  e.g. AddAction > InsertAction, AggregateRating > EmployerAggregateRating, BankAccount > DepositAccount, BlogPosting > LiveBlogPosting, BroadcastService > RadioBroadcastService, CategoryCode > MedicalCode
+   4.2 classes with more than a dozen direct subclasses: 12  largest: CreativeWork (74), Intangible (64), Enumeration (57), CivicStructure (31), LocalBusiness (30), Store (30)
+   4.4 subclasses with nothing of their own to say (no property has them as domain): 534 of 920  e.g. AMRadioChannel, AboutPage, AcceptAction, AccountingService, AchieveAction, ActionStatusType, ActivateAction, AddAction
+   e.g. MedicalBusiness direct subclasses: 5; LocalBusiness direct subclasses: 30

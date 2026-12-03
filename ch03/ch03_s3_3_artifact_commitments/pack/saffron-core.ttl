@@ -1,0 +1,125 @@
+@prefix saf:  <https://example.org/saffron#> .
+@prefix owl:  <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix dct:  <http://purl.org/dc/terms/> .
+
+# Saffron Appliances is a fictional company used for teaching.
+# Lab pack ontology: version 0.4.0 extends the 0.3.0 file used in Chapter 88.
+
+<https://example.org/saffron> a owl:Ontology ;
+    rdfs:label "Saffron Appliances service ontology (lab pack)" ;
+    owl:versionInfo "0.4.0" ;
+    owl:priorVersion <https://example.org/saffron/0.3.0> ;
+    dct:creator "Saffron data and AI team (fictional)" .
+
+# ---------- Classes ----------
+saf:Party        a owl:Class ; rdfs:label "Party" ;
+    skos:definition "A person or organisation that Saffron deals with." .
+saf:Customer     a owl:Class ; rdfs:subClassOf saf:Party ; rdfs:label "Customer" ;
+    skos:definition "A party who has bought at least one Saffron appliance." .
+saf:Technician   a owl:Class ; rdfs:subClassOf saf:Party ; rdfs:label "Technician" ;
+    skos:definition "A person authorised to repair Saffron appliances." .
+saf:ProductModel a owl:Class ; rdfs:label "Product model" ;
+    skos:definition "A design that Saffron sells, such as the FrostLine 340 refrigerator." .
+saf:Appliance    a owl:Class ; rdfs:label "Appliance" ;
+    skos:definition "One physical unit, identified by its serial number." .
+saf:Warranty     a owl:Class ; rdfs:label "Warranty" ;
+    skos:definition "A promise to repair an appliance free of charge between two dates." .
+saf:ExtendedWarranty a owl:Class ; rdfs:subClassOf saf:Warranty ; rdfs:label "Extended warranty" ;
+    skos:definition "A paid warranty that starts when the standard warranty ends." .
+saf:ServiceTicket a owl:Class ; rdfs:label "Service ticket" ;
+    skos:definition "A request by a customer to fix a problem with one appliance." .
+saf:ServiceVisit a owl:Class ; rdfs:label "Service visit" ;
+    skos:definition "A booked appointment where a technician attends one ticket." .
+saf:City         a owl:Class ; rdfs:label "City" ;
+    skos:definition "A city in which Saffron offers field service." .
+saf:Part         a owl:Class ; rdfs:label "Part" ;
+    skos:definition "A spare part type that can be fitted to one or more product models." .
+saf:Certification a owl:Class ; rdfs:label "Certification" ;
+    skos:definition "A dated record that a technician may perform one kind of work, issued by a named body." .
+saf:ServiceBulletin a owl:Class ; rdfs:label "Service bulletin" ;
+    skos:definition "A document issued by Saffron engineering that tells technicians how to diagnose or fix a known problem." .
+
+saf:Party owl:disjointWith saf:Appliance .
+[] a owl:AllDisjointClasses ;
+   owl:members ( saf:Party saf:ServiceTicket saf:ServiceVisit saf:Warranty saf:Certification saf:ServiceBulletin ) .
+
+# ---------- Object properties ----------
+saf:owns a owl:ObjectProperty ; rdfs:domain saf:Customer ; rdfs:range saf:Appliance ; rdfs:label "owns" .
+saf:ownedBy a owl:ObjectProperty ; owl:inverseOf saf:owns ; rdfs:label "owned by" .
+saf:ofModel a owl:ObjectProperty , owl:FunctionalProperty ; rdfs:domain saf:Appliance ; rdfs:range saf:ProductModel ; rdfs:label "of model" .
+saf:coveredBy a owl:ObjectProperty ; rdfs:domain saf:Appliance ; rdfs:range saf:Warranty ; rdfs:label "covered by" .
+saf:raisedBy a owl:ObjectProperty ; rdfs:domain saf:ServiceTicket ; rdfs:range saf:Customer ; rdfs:label "raised by" .
+saf:concerns a owl:ObjectProperty ; rdfs:domain saf:ServiceTicket ; rdfs:range saf:Appliance ; rdfs:label "concerns" .
+saf:attends a owl:ObjectProperty ; rdfs:domain saf:ServiceVisit ; rdfs:range saf:ServiceTicket ; rdfs:label "attends" .
+saf:assignedTo a owl:ObjectProperty ; rdfs:domain saf:ServiceVisit ; rdfs:range saf:Technician ; rdfs:label "assigned to" .
+saf:livesIn a owl:ObjectProperty ; rdfs:domain saf:Customer ; rdfs:range saf:City ; rdfs:label "lives in" .
+saf:servesCity a owl:ObjectProperty ; rdfs:domain saf:Technician ; rdfs:range saf:City ; rdfs:label "serves city" .
+saf:certifiedFor a owl:ObjectProperty ; rdfs:domain saf:Technician ; rdfs:range saf:ProductModel ; rdfs:label "certified for" .
+saf:hasCategory a owl:ObjectProperty ; rdfs:domain saf:ProductModel ; rdfs:range skos:Concept ; rdfs:label "has category" .
+saf:hasFault a owl:ObjectProperty ; rdfs:domain saf:ServiceTicket ; rdfs:range skos:Concept ; rdfs:label "has fault" .
+saf:holder a owl:ObjectProperty , owl:FunctionalProperty ; rdfs:domain saf:Certification ; rdfs:range saf:Technician ; rdfs:label "holder" .
+saf:scope a owl:ObjectProperty ; rdfs:domain saf:Certification ; rdfs:range skos:Concept ; rdfs:label "scope" ;
+    skos:definition "The kind of work the certification allows, from the work-type scheme." .
+saf:requiresWorkType a owl:ObjectProperty ; rdfs:domain saf:ServiceTicket ; rdfs:range skos:Concept ; rdfs:label "requires work type" .
+saf:coversWorkType a owl:ObjectProperty ; rdfs:domain saf:Warranty ; rdfs:range skos:Concept ; rdfs:label "covers work type" .
+saf:fitsModel a owl:ObjectProperty ; rdfs:domain saf:Part ; rdfs:range saf:ProductModel ; rdfs:label "fits model" .
+saf:replacedPart a owl:ObjectProperty ; rdfs:domain saf:ServiceVisit ; rdfs:range saf:Part ; rdfs:label "replaced part" .
+saf:appliesToModel a owl:ObjectProperty ; rdfs:domain saf:ServiceBulletin ; rdfs:range saf:ProductModel ; rdfs:label "applies to model" .
+saf:addressesFault a owl:ObjectProperty ; rdfs:domain saf:ServiceBulletin ; rdfs:range skos:Concept ; rdfs:label "addresses fault" .
+saf:recommendsPart a owl:ObjectProperty ; rdfs:domain saf:ServiceBulletin ; rdfs:range saf:Part ; rdfs:label "recommends part" .
+
+# ---------- Datatype properties ----------
+saf:name a owl:DatatypeProperty ; rdfs:range xsd:string ; rdfs:label "name" .
+saf:serialNumber a owl:DatatypeProperty , owl:FunctionalProperty ; rdfs:domain saf:Appliance ; rdfs:range xsd:string ; rdfs:label "serial number" .
+saf:purchaseDate a owl:DatatypeProperty ; rdfs:domain saf:Appliance ; rdfs:range xsd:date ; rdfs:label "purchase date" .
+saf:validFrom a owl:DatatypeProperty ; rdfs:range xsd:date ; rdfs:label "valid from" .
+saf:validUntil a owl:DatatypeProperty ; rdfs:range xsd:date ; rdfs:label "valid until" .
+saf:status a owl:DatatypeProperty ; rdfs:range xsd:string ; rdfs:label "status" .
+saf:openedOn a owl:DatatypeProperty ; rdfs:domain saf:ServiceTicket ; rdfs:range xsd:date ; rdfs:label "opened on" .
+saf:visitDate a owl:DatatypeProperty ; rdfs:domain saf:ServiceVisit ; rdfs:range xsd:date ; rdfs:label "visit date" .
+saf:plan a owl:DatatypeProperty ; rdfs:domain saf:Warranty ; rdfs:range xsd:string ; rdfs:label "plan" .
+saf:issuer a owl:DatatypeProperty ; rdfs:domain saf:Certification ; rdfs:range xsd:string ; rdfs:label "issuer" .
+saf:partNumber a owl:DatatypeProperty ; rdfs:domain saf:Part ; rdfs:range xsd:string ; rdfs:label "part number" .
+saf:issuedOn a owl:DatatypeProperty ; rdfs:domain saf:ServiceBulletin ; rdfs:range xsd:date ; rdfs:label "issued on" .
+saf:docPath a owl:DatatypeProperty ; rdfs:domain saf:ServiceBulletin ; rdfs:range xsd:string ; rdfs:label "document path" .
+
+# ---------- SKOS vocabularies ----------
+saf:CategoryScheme a skos:ConceptScheme ; skos:prefLabel "Product categories"@en .
+saf:Cooling a skos:Concept ; skos:inScheme saf:CategoryScheme ; skos:prefLabel "Cooling"@en ; skos:topConceptOf saf:CategoryScheme .
+saf:Refrigerator a skos:Concept ; skos:inScheme saf:CategoryScheme ; skos:broader saf:Cooling ;
+    skos:prefLabel "Refrigerator"@en ; skos:altLabel "Fridge"@en ; skos:prefLabel "रेफ्रिजरेटर"@hi .
+saf:AirConditioner a skos:Concept ; skos:inScheme saf:CategoryScheme ; skos:broader saf:Cooling ;
+    skos:prefLabel "Air conditioner"@en ; skos:altLabel "AC"@en .
+saf:Laundry a skos:Concept ; skos:inScheme saf:CategoryScheme ; skos:prefLabel "Laundry"@en ; skos:topConceptOf saf:CategoryScheme .
+saf:WashingMachine a skos:Concept ; skos:inScheme saf:CategoryScheme ; skos:broader saf:Laundry ; skos:prefLabel "Washing machine"@en .
+saf:Cooking a skos:Concept ; skos:inScheme saf:CategoryScheme ; skos:prefLabel "Cooking"@en ; skos:topConceptOf saf:CategoryScheme .
+saf:GasHob a skos:Concept ; skos:inScheme saf:CategoryScheme ; skos:broader saf:Cooking ; skos:prefLabel "Gas hob"@en ; skos:altLabel "gas stove"@en , "cooktop"@en .
+saf:Oven a skos:Concept ; skos:inScheme saf:CategoryScheme ; skos:broader saf:Cooking ; skos:prefLabel "Oven"@en .
+saf:Dishwasher a skos:Concept ; skos:inScheme saf:CategoryScheme ; skos:prefLabel "Dishwasher"@en ; skos:topConceptOf saf:CategoryScheme .
+
+saf:FaultScheme a skos:ConceptScheme ; skos:prefLabel "Fault codes"@en .
+saf:F12 a skos:Concept ; skos:inScheme saf:FaultScheme ; skos:notation "F12" ;
+    skos:prefLabel "Not cooling"@en ; skos:altLabel "fridge warm"@en , "no cooling"@en .
+saf:F21 a skos:Concept ; skos:inScheme saf:FaultScheme ; skos:notation "F21" ;
+    skos:prefLabel "Frost build-up"@en ; skos:altLabel "ice on back wall"@en .
+saf:E04 a skos:Concept ; skos:inScheme saf:FaultScheme ; skos:notation "E04" ;
+    skos:prefLabel "Drain blocked"@en ; skos:altLabel "water not draining"@en .
+saf:E07 a skos:Concept ; skos:inScheme saf:FaultScheme ; skos:notation "E07" ;
+    skos:prefLabel "Door lock fault"@en ; skos:altLabel "door will not open"@en .
+saf:G03 a skos:Concept ; skos:inScheme saf:FaultScheme ; skos:notation "G03" ;
+    skos:prefLabel "Burner will not ignite"@en ; skos:altLabel "no spark"@en .
+saf:G09 a skos:Concept ; skos:inScheme saf:FaultScheme ; skos:notation "G09" ;
+    skos:prefLabel "Gas smell"@en ; skos:altLabel "smell of gas"@en .
+saf:A15 a skos:Concept ; skos:inScheme saf:FaultScheme ; skos:notation "A15" ;
+    skos:prefLabel "Low refrigerant"@en ; skos:altLabel "AC blowing warm air"@en .
+saf:D02 a skos:Concept ; skos:inScheme saf:FaultScheme ; skos:notation "D02" ;
+    skos:prefLabel "Dishes not drying"@en .
+
+saf:WorkTypeScheme a skos:ConceptScheme ; skos:prefLabel "Work types"@en .
+saf:GeneralRepair a skos:Concept ; skos:inScheme saf:WorkTypeScheme ; skos:prefLabel "General repair"@en .
+saf:GasIntervention a skos:Concept ; skos:inScheme saf:WorkTypeScheme ; skos:prefLabel "Gas intervention"@en ;
+    skos:definition "Any work that opens or adjusts a gas connection or burner assembly."@en .
+saf:RefrigerantHandling a skos:Concept ; skos:inScheme saf:WorkTypeScheme ; skos:prefLabel "Refrigerant handling"@en .

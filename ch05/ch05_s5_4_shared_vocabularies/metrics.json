@@ -1,0 +1,43 @@
+{
+  "prov": {
+    "activity": "act_eligibility_541",
+    "bot": "agent_booking_bot",
+    "human": "tech_meera",
+    "version": "0.5.4"
+  },
+  "time": {
+    "meets_contig": true,
+    "meets_gapped": false,
+    "cov_contig": true,
+    "cov_gapped": false
+  },
+  "sosa_qudt": [
+    {
+      "obs": "obs_541_ok",
+      "raw": 4.0,
+      "unit": "DEG_C",
+      "celsius": 4.0,
+      "fault_f12": false
+    },
+    {
+      "obs": "obs_542_fault_f",
+      "raw": 49.1,
+      "unit": "DEG_F",
+      "celsius": 9.5,
+      "fault_f12": true
+    }
+  ],
+  "dcat_dqv": {
+    "version": "0.5.4",
+    "score": 0.985,
+    "pass": true
+  },
+  "odrl": {
+    "read_booking": "PERMITTED (duties=['attribute'])",
+    "read_marketing": "DENIED_DEFAULT",
+    "distribute": "PROHIBITED"
+  },
+  "linter": [
+    "local_twin_of_standard:bulletinTitle->dcterms:title"
+  ]
+}

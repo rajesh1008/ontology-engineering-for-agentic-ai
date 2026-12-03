@@ -1,0 +1,33 @@
+1. Role instances: 30 (14 performed, from visits; 16 provided but vacant, from open/scheduled tickets with no visit)
+
+2. CQ 'in what events did Kiran Pawar hold the performing-technician role, in order?'
+   2026-01-10  visit_129
+   2026-03-09  visit_135
+   2026-03-30  visit_116
+   2026-04-27  visit_143
+   2026-06-06  visit_131
+   2026-08-07  visit_111
+
+3. CQ 'which tickets provide a role nobody performs yet?' (the booking agent's to-do list)
+   ['ticket_101', 'ticket_102', 'ticket_103', 'ticket_104', 'ticket_106', 'ticket_109', 'ticket_113', 'ticket_119', 'ticket_124', 'ticket_126', 'ticket_127', 'ticket_130', 'ticket_132', 'ticket_136', 'ticket_137', 'ticket_139']
+
+4. Gas visits: was the performer's gas certification valid on the visit date?
+   visit_105  2026-09-16  Farah Shaikh   valid then: C-77   'is a gas technician' today: True
+   (only one visit in the pack required gas work, and its answer happens not to depend on the clock)
+
+   A class 'GasTechnician' asserted from a snapshot on 2026-10-15: ['Dev Malhotra', 'Farah Shaikh', 'Meera Joshi', 'Tara Kulkarni']
+   certification situation valid on 2026-11-28: ['Farah Shaikh', 'Meera Joshi', 'Tara Kulkarni']; class still says yes for: ['Dev Malhotra']
+   certification situation valid on 2026-12-03: ['Farah Shaikh', 'Meera Joshi', 'Tara Kulkarni']; class still says yes for: ['Dev Malhotra']
+   ticket_103 requires GasIntervention, status open, model GH200; Dev certifiedFor that model: True
+
+5. Meera's trajectory on 27 Nov: 8 fixes, 7 segments
+   at 11:00: travel            site-cust_anita -> parts-hub-hadapsar
+   at 12:00: waiting-for-part  parts-hub-hadapsar
+   at 13:30: on-site           site-cust_asha
+   travel segments over the 45-minute allowance:
+     s1  depot-pune -> site-cust_anita  50 min  OVER
+     s3  site-cust_anita -> parts-hub-hadapsar  50 min  OVER
+     s5  parts-hub-hadapsar -> site-cust_asha  65 min  OVER
+     s7  site-cust_asha -> depot-pune  35 min  ok
+   minutes by activity: {'on-site': 155, 'travel': 200, 'waiting-for-part': 40}
+   visits in the pack dated 27 Nov for Meera: none -> the trajectory intersects sites, it does not replace visit events

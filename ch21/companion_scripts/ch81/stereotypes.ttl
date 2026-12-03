@@ -1,0 +1,8 @@
+# OntoUML-style meta-classes for saffron-core 0.4.0, assigned by this book's authors (a judgment, not part of the pack).
+@prefix saf: <https://example.org/saffron#> .
+@prefix st:  <https://example.org/stereotype#> .
+saf:Party st:is st:category .        saf:Customer st:is st:role .        saf:Technician st:is st:role .
+saf:Appliance st:is st:kind .        saf:ProductModel st:is st:kind .    saf:City st:is st:kind .
+saf:Part st:is st:kind .             saf:ServiceBulletin st:is st:kind .
+saf:Warranty st:is st:relator .      saf:ExtendedWarranty st:is st:relator .
+saf:Certification st:is st:relator . saf:ServiceTicket st:is st:relator . saf:ServiceVisit st:is st:relator .

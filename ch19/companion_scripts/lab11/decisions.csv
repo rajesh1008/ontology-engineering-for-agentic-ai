@@ -1,0 +1,17 @@
+id,decision,target,reviewer_note
+cand_burner_thermocouple,reject,,Already the name of part P-TC-200; parts are not vocabulary concepts.
+cand_certified,reject,,Policy word; covered by the Certification class.
+cand_coin,reject,,Incidental object in one bulletin; not vocabulary.
+cand_defrost_heater,reject,,Already the name of part P-DH-520.
+cand_door_lock,altLabel,E07,Customers say 'door lock'; add as an alternative label of fault E07.
+cand_g03,reject,,Already fault code G03.
+cand_gold,reject,,Plan value on Warranty; not a concept.
+cand_grinding,altLabel,E04,Customers describe the AquaWave drain fault as grinding; add to E04 so linking finds it.
+cand_igniter,reject,,Too generic: hob spark igniter and oven hot-surface igniter differ (SB-12). Needs a modelling decision first.
+cand_oil,reject,,Incidental.
+cand_refrigerant,reject,,Generic; RefrigerantHandling already exists as a work type.
+cand_refused,reject,,Policy word.
+cand_rinse_aid,newConcept,ConsumableScheme,Consumable customers must buy; agents should be able to name it.
+cand_sealed_system,newConcept,ComponentScheme,Refrigeration sealed system; referenced by SB-01; useful for safety rules.
+cand_standard,reject,,Plan value on Warranty; not a concept.
+cand_supervisor,reject,,Role; out of scope for the vocabulary.

@@ -1,0 +1,32 @@
+Release gate: pack/saffron-v0.3.ttl (0.3.0) -> pack/saffron-core.ttl (0.4.0)
+  terms: 39 -> 71; added 32, removed 0, newly deprecated 0
+  meaning statements removed on 2 kept term(s); labels removed on 0; labels added on 10
+    meaning  saf:validFrom: -domain saf:Warranty
+    meaning  saf:validUntil: -domain saf:Warranty
+  required bump: MAJOR; declared bump: MINOR (0.x: may be breaking)
+  version check: PASS
+  consumers that mention a changed term: 4
+    pack/cqs.yaml: saf:validFrom x3
+    pack/cqs.yaml: saf:validUntil x3
+    pack/shapes.ttl: saf:validFrom x2
+    pack/shapes.ttl: saf:validUntil x2
+
+Release gate: pack/saffron-core.ttl (0.4.0) -> labs/lab11/saffron-core-0.5.0.ttl (0.5.0)
+  terms: 71 -> 75; added 4, removed 0, newly deprecated 0
+  meaning statements removed on 0 kept term(s); labels removed on 0; labels added on 2
+  required bump: MINOR; declared bump: MINOR (0.x: may be breaking)
+  version check: PASS
+  consumers that mention a changed term: 0
+
+Release gate: labs/lab11/saffron-core-0.5.0.ttl (0.5.0) -> labs/lab12/saffron-core-0.5.1-cleanup.ttl (0.5.1)
+  terms: 75 -> 75; added 0, removed 0, newly deprecated 0
+  meaning statements removed on 0 kept term(s); labels removed on 3; labels added on 0
+    label-   saf:AirConditioner: altLabel 'AC'
+    label-   saf:GasHob: altLabel 'cooktop', altLabel 'gas stove'
+    label-   saf:Refrigerator: altLabel 'Fridge'
+  required bump: MINOR; declared bump: PATCH
+  version check: FAIL - the declared version understates the change
+  consumers that mention a changed term: 2
+    labs/lab12/gold.yaml: text 'Fridge' (removed label of saf:Refrigerator) x1
+    labs/lab12/gold.yaml: text 'cooktop' (removed label of saf:GasHob) x1
+

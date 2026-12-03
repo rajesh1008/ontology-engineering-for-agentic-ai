@@ -1,0 +1,12 @@
+pack/shapes.ttl: 4 node shapes, 2 SPARQL constraints
+   classes targeted   4/13; untargeted: ['Certification', 'City', 'Customer', 'ExtendedWarranty', 'Part', 'Party', 'ProductModel', 'ServiceBulletin', 'Technician']
+   properties on a path 9/35; used only inside SPARQL constraints: 3; in no shape at all: 23
++ lab02 additions: 12 node shapes, 6 SPARQL constraints
+   classes targeted   7/13; untargeted: ['City', 'Customer', 'ExtendedWarranty', 'Party', 'ProductModel', 'Technician']
+   properties on a path 15/35; used only inside SPARQL constraints: 7; in no shape at all: 13
+   only inside SPARQL: ['certifiedFor', 'coveredBy', 'coversWorkType', 'livesIn', 'openedOn', 'servesCity', 'visitDate']
+   in no shape at all: ['addressesFault', 'appliesToModel', 'docPath', 'hasCategory', 'hasFault', 'issuedOn', 'name', 'ownedBy', 'owns', 'plan', 'purchaseDate', 'recommendsPart', 'replacedPart']
+new shape TicketAfterPurchaseShape: conforms=False; 3 results
+   ticket_112: Ticket opened on 2026-03-01 for an appliance purchased on 2026-06-08.
+   ticket_117: Ticket opened on 2026-03-02 for an appliance purchased on 2026-06-08.
+   ticket_124: Ticket opened on 2026-01-09 for an appliance purchased on 2026-06-08.

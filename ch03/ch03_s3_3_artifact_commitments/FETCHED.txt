@@ -1,0 +1,5 @@
+2026-12-02 13:20 IST (UTC+5:30)
+vendor/prov-o.ttl  from https://www.w3.org/ns/prov-o (Accept: text/turtle); PROV-O, W3C Recommendation 30 April 2013 (owl:versionIRI <http://www.w3.org/ns/prov-o-20130430>); W3C document. sha256 7d203989f67b38bca572253942acc5a1bf24ce3ccfece16f072dcb4be2b79a96
+vendor/skos.rdf    from https://www.w3.org/2009/08/skos-reference/skos.rdf; SKOS Core RDF schema accompanying the SKOS Reference, W3C Recommendation 18 August 2009; W3C document. sha256 e79633b8d0564816cee8a99f5c9acf9a0e6fc7257c7209acd684ecad53a89dd6
+Both files are byte-identical to the copies in the book's v3 code bundle (Saffron_Ontology_Labs_Code.zip, lab-pack/labs/ch71/, fetched 2026-11-28).
+pack/saffron-core.ttl (0.4.0) and pack/saffron-v0.3.ttl copied unchanged from the v3 code bundle (lab-pack/pack/). sha256 be39ae1b419c5b08828e1d3f8688a3d5d074d7a41da92b16d9d7cde6e5bdbd51 (core 0.4.0)

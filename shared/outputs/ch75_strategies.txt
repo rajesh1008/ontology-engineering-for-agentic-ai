@@ -1,0 +1,6 @@
+question                                                        class-oriented  property-oriented
+1. cross-team query on the PATTERN property, no reasoning                    3                  0
+2. same query with RDFS reasoning (subPropertyOf)                            3                  3
+3. Saffron's own query (technician -> service role)                          3                  3
+4. DATA triples whose predicate is a pattern term                            3                  0
+5. pattern import removed: Saffron-defined property axioms                   0                  4

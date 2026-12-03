@@ -1,0 +1,18 @@
+1. PROV graph from lab08_graphrag.txt: 5 answers, 44 triples; activity ended 2026-11-28T02:15:51+00:00 (file time, UTC)
+   Q1 PASS: derivedFrom ['SB-09', 'SB-11']; in context but not cited: -; cited but not in context: -
+   Q2 PASS: derivedFrom ['SB-12']; in context but not cited: ['SB-09']; cited but not in context: -
+   Q3 FAIL: derivedFrom ['SB-02']; in context but not cited: -; cited but not in context: -
+   Q4 PASS: derivedFrom ['SB-09', 'SB-10', 'SB-11']; in context but not cited: -; cited but not in context: -
+   Q5 PASS: derivedFrom ['SB-08', 'SB-09']; in context but not cited: -; cited but not in context: -
+
+2. Impact query: SB-11 is revised. Which answers must be re-checked?
+   answer_Q1  (cited)
+   answer_Q4  (cited)
+
+3. Answers resting on a bulletin that is not current in bulletins.ttl
+   none: every cited bulletin is current
+
+4. The FAIL answer's lineage (what a reviewer opens first)
+   answer_Q3 <- SB_02: AquaWave drain blocked (E04) diagnosis | appliesToModel ['AquaWave7', 'AquaWave9'] | addressesFault ['E04']
+
+   wrote outputs/ch85_answers_prov.ttl

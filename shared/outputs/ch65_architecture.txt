@@ -1,0 +1,29 @@
+A. Namespaces in saffron-core 0.4.0 + data, by Kendall-McGuinness layer (distinct terms used)
+  Layer 1 metadata and provenance: http://purl.org/dc/terms/ (1), http://www.w3.org/2004/02/skos/core# (9)
+  Layer 2 domain-independent (dates, places...): http://www.w3.org/2001/XMLSchema# (2)
+  Layer 3 domain standards (FIBO, UMLS, ...): nothing
+  Layer 4 problem-specific: https://example.org/saffron# (250)
+  Layer ? unclassified: nothing
+  saf: classes (13): Appliance, Certification, City, Customer, ExtendedWarranty, Part, Party, ProductModel, ServiceBulletin, ServiceTicket, ServiceVisit, Technician, Warranty
+
+B. Coverage of the business architecture by use cases
+  capability Service scheduling                     covered by UC1
+  capability Warranty management                    covered by UC3
+  capability Fault diagnosis                        covered by UC2
+  capability Parts supply                           covered by UC4
+  capability Technician certification management    covered by UC1
+  capability Customer account management            NOT COVERED by any use case
+  information Customer           actor in: UC1, UC2       carried by: Customer
+  information Appliance          actor in: UC2, UC3       carried by: Appliance
+  information Product model      actor in: UC4            carried by: ProductModel
+  information Warranty           actor in: UC3            carried by: Warranty
+  information Service ticket     actor in: UC1, UC3, UC4  carried by: ServiceTicket
+  information Service visit      actor in: UC1            carried by: ServiceVisit
+  information Technician         actor in: UC1            carried by: Technician
+  information Certification      actor in: UC1            carried by: Certification
+  information Fault code         actor in: UC2            carried by: scheme:FaultScheme
+  information Service bulletin   actor in: UC2            carried by: ServiceBulletin
+  information Part               actor in: UC4            carried by: Part
+  information Invoice            actor in: -              carried by: nothing chosen
+  UC4 Pick parts for a visit: cites NO reference material
+  CQs in the registry that no use case owns: ['CQ8']

@@ -1,0 +1,12 @@
+baseline v0.5.0 (ontology 0.5.0) -> candidate v0.5.0-fixed (ontology 0.5.0)
+  ontology_fp  d1c8941bd932 -> d1c8941bd932
+  fixed:        []
+  regressed:    [] []
+  same verdict, different detail text: ['A4']
+  RELEASE: OK
+baseline v0.5.1-cleanup (ontology 0.5.1) -> candidate v0.5.1-cleanup-fixed (ontology 0.5.1)
+  ontology_fp  f3b40ca0742f -> f3b40ca0742f
+  fixed:        []
+  regressed:    [] []
+  same verdict, different detail text: ['A3', 'A4']
+  RELEASE: OK

@@ -1,0 +1,54 @@
+11 CQs (8 registry + 3 from Chapter 72); modules: core, data, bulletins
+
+1. Smallest module set that reproduces the full-pack answer
+   CQ1   n= 1  needs data
+   CQ2   n= 3  needs data
+   CQ3   n= 1  needs data
+   CQ4   n= 9  needs data
+   CQ5   n= 1  needs bulletins
+   CQ6   n= 1  needs data
+   CQ7   n= 1  needs core
+   CQ8   n= 8  needs data
+   CQ9   n= 8  needs data
+   CQ10  n=14  needs data
+   CQ11  n= 2  needs data
+   summary: {'data': 9, 'bulletins': 1, 'core': 1}
+
+2. Which CQs would pass with the core removed entirely (data alone suffices)
+   ['CQ1', 'CQ2', 'CQ3', 'CQ4', 'CQ5', 'CQ6', 'CQ8', 'CQ9', 'CQ10', 'CQ11']
+
+3. Swap core 0.4.0 for saffron-v0.3.ttl (data and bulletins unchanged)
+   CQ1   same
+   CQ2   same
+   CQ3   same
+   CQ4   same
+   CQ5   same
+   CQ6   same
+   CQ7   same
+   CQ8   same
+   CQ9   same
+   CQ10  same
+   CQ11  same
+
+4. The same CQs after an OWL RL closure (reasoning requirements need the reasoner)
+   closure sizes: core 0.4.0 -> 2904 triples (0.3 s); core 0.3 -> 2579 triples (0.4 s)
+   CQ1   asserted  1 | closed 0.4.0  1 | closed 0.3  1
+   CQ2   asserted  3 | closed 0.4.0  3 | closed 0.3  3
+   CQ3   asserted  1 | closed 0.4.0  1 | closed 0.3  1
+   CQ4   asserted  9 | closed 0.4.0  9 | closed 0.3  9
+   CQ5   asserted  1 | closed 0.4.0  1 | closed 0.3  1
+   CQ6   asserted  1 | closed 0.4.0  1 | closed 0.3  1
+   CQ7   asserted  1 | closed 0.4.0  1 | closed 0.3  1
+   CQ8   asserted  8 | closed 0.4.0  8 | closed 0.3  8
+   CQ9   asserted  8 | closed 0.4.0  8 | closed 0.3  8
+   CQ10  asserted 14 | closed 0.4.0 14 | closed 0.3 14
+   CQ11  asserted  2 | closed 0.4.0  2 | closed 0.3  2
+
+5. Three reasoning-requirement tests (count of failures; 0 = pass)
+   RR-a every Customer is a Party                asserted 22 | closed 0.4.0  0 | closed 0.3  0
+   RR-b ownedBy is inferred for every owns       asserted 31 | closed 0.4.0  0 | closed 0.3  0
+   RR-c Anita is typed Customer by inference     asserted  1 | closed 0.4.0  0 | closed 0.3  0
+
+6. Error provocation (a contextual-statement test): one node typed both Technician and Certification
+   core 0.4.0: error messages 1 e.g. Disjoint classes https://example.org/saffron#Party and https://example.org/saffron#Certification have a common
+   core 0.3: error messages 0

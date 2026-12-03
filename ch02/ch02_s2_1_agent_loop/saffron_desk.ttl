@@ -1,0 +1,15 @@
+@prefix saf: <https://example.org/saffron#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+# Fictional teaching data (Saffron Appliances is invented).
+saf:FL340-2291 a saf:Appliance ; saf:ofModel saf:FrostLine340 ;
+    saf:coveredUntil "2027-03-09"^^xsd:date .
+saf:FL340-2290 a saf:Appliance ; saf:ofModel saf:FrostLine340 ;
+    saf:coveredUntil "2026-06-30"^^xsd:date .
+saf:AW7-0817 a saf:Appliance ; saf:ofModel saf:AquaWave7 ;
+    saf:coveredUntil "2027-08-17"^^xsd:date .
+saf:ticket_101 a saf:ServiceTicket ; saf:status "open" ; saf:concerns saf:FL340-2291 ; saf:city saf:Pune .
+saf:ticket_102 a saf:ServiceTicket ; saf:status "open" ; saf:concerns saf:AW7-0817 ; saf:city saf:Pune .
+saf:ticket_201 a saf:ServiceTicket ; saf:status "open" ; saf:concerns saf:FL340-2290 ; saf:city saf:Pune .
+saf:ticket_202 a saf:ServiceTicket ; saf:status "open" ; saf:concerns saf:FL340-2291 ; saf:city saf:Pune .
+saf:tech_meera a saf:Technician ; saf:certifiedFor saf:FrostLine340, saf:AquaWave7 ; saf:serves saf:Pune .
+saf:tech_ravi  a saf:Technician ; saf:certifiedFor saf:FrostLine340 ; saf:serves saf:Pune .

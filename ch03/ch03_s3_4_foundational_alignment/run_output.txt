@@ -1,0 +1,19 @@
+=== A. BFO 2020 Realisable Entities: Dispositions, Functions, Roles & Process Profiles (HermiT)
+  ISO/IEC 21838-2 BFO 2020 file check: BFO_0000144 (process profile) present=False; BFO_0000182 (history) present=True
+  Positive fixture (Function + Disposition + Role + Quality distinct):     HermiT consistent=True
+  Negative fixture 1 (individual typed as BOTH Role and Disposition):      HermiT consistent=False (BFO_0000023 ⊥ BFO_0000016 caught!)
+  Negative fixture 2 (individual typed as BOTH Quality and Function):      HermiT consistent=False (BFO_0000019 ⊥ BFO_0000017 caught!)
+
+=== B. DOLCE/DUL Individual Qualities vs Quality Regions & InformationObject/Realization (HermiT)
+  Positive fixture (2 distinct Qualities -> 1 shared Region; InformationObject -> InformationRealization): HermiT consistent=True
+  Negative fixture (individual typed as BOTH dul:Quality and dul:Region):                                  HermiT consistent=False (Quality ⊥ Abstract/Region caught!)
+
+=== C. UFO/gUFO Relators, Intrinsic/Extrinsic Modes, Qualities & Institutional Commitments (HermiT)
+  Positive fixture (Relator + ExtrinsicMode commitments/claims + IntrinsicMode + Quality): HermiT consistent=True
+  Negative fixture 1 (Warranty typed as BOTH gufo:Relator and gufo:FunctionalComplex):     HermiT consistent=False (Aspect ⊥ Object caught!)
+  Negative fixture 2 (Temperature typed as BOTH gufo:Quality and gufo:IntrinsicMode):      HermiT consistent=False (Quality ⊥ IntrinsicMode caught!)
+
+=== D. Cross-Foundation False-Equivalence Proof: Why Similar Names != Logical Equivalence (HermiT)
+  Naive equivalence 1 (bfo:continuant == dul:Object + bfo:quality == dul:Quality):           HermiT consistent=False (INCONSISTENT! Quality becomes unsatisfiable)
+  Naive equivalence 2 (bfo:GDC == dul:InformationEntity + material_entity == PhysicalObject): HermiT consistent=False (INCONSISTENT! Physical InformationRealization clashes with GDC ⊥ independent continuant)
+  Safe non-equating bridge (domain subClassOf hooks, no top-level owl:equivalentClass):      HermiT consistent=True (CONSISTENT)

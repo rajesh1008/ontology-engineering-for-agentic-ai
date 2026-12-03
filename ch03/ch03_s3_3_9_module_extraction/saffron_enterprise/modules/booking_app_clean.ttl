@@ -1,0 +1,10 @@
+@prefix saf:  <https://example.org/saffron#> .
+@prefix owl:  <http://www.w3.org/2002/07/owl#> .
+@prefix dct:  <http://purl.org/dc/terms/> .
+
+<https://example.org/saffron-mod/booking-app-clean>
+    a owl:Ontology ;
+    owl:versionIRI <https://example.org/saffron-mod/booking-app-clean/1.0.0> ;
+    owl:imports <https://example.org/saffron-mod/dispatch/1.0.0> ,
+                <https://example.org/saffron-mod/warranty/1.0.0> ;
+    dct:license <https://creativecommons.org/licenses/by/4.0/> .

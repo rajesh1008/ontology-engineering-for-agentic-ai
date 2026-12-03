@@ -1,0 +1,6 @@
+== pattern tools: 22 triples written or relied on; 5/5 log tests pass
+== 'simplified' tools: booked=true, engineer=Meera on the ticket: 13 triples written or relied on; 1/5 log tests pass
+   FAIL CQ-BOOK-01 participants/role
+   FAIL CQ-BOOK-01 cert relied on
+   FAIL CQ-BOOK-03 refusal is classified and linked
+   FAIL no boolean or column on a person or ticket

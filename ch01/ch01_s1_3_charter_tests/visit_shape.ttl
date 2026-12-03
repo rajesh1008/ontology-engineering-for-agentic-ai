@@ -1,0 +1,10 @@
+@prefix saf: <https://example.org/saffron#> .
+@prefix sh:  <http://www.w3.org/ns/shacl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+saf:VisitCandidateShape a sh:NodeShape ;
+    sh:targetClass saf:VisitCandidate ;
+    sh:property [ sh:path saf:asOf ; sh:minCount 1 ; sh:maxCount 1 ;
+                  sh:datatype xsd:date ; sh:message "missing-as-of" ] ;
+    sh:property [ sh:path saf:forUnit ; sh:minCount 1 ; sh:maxCount 1 ;
+                  sh:message "unknown-unit" ] .

@@ -1,0 +1,12 @@
+Encoding cl100k_base
+  'refrigerator'      3 tokens   ref | riger | ator
+  ' refrigerator'     1 tokens    refrigerator
+  'fridge'            2 tokens   fr | idge
+  'FL340-2291'        5 tokens   FL | 340 | - | 229 | 1
+  'रेफ्रिजरेटर'      10 tokens   र | े� | � | ्र | ि� | � | र | े� | � | र
+Encoding o200k_base
+  'refrigerator'      3 tokens   re | friger | ator
+  ' refrigerator'     1 tokens    refrigerator
+  'fridge'            2 tokens   fr | idge
+  'FL340-2291'        5 tokens   FL | 340 | - | 229 | 1
+  'रेफ्रिजरेटर'       6 tokens   रे | फ | ्र | िज | रे | टर

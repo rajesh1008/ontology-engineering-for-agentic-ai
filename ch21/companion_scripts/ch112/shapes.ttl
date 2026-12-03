@@ -1,0 +1,24 @@
+@prefix sh:   <http://www.w3.org/ns/shacl#> .
+@prefix acc:  <https://example.org/accountability#> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
+acc: sh:declare [ sh:prefix "acc" ; sh:namespace "https://example.org/accountability#"^^xsd:anyURI ] .
+
+acc:ToolCallShape a sh:NodeShape ; sh:targetClass acc:ToolCall ;
+  sh:property [ sh:path prov:startedAtTime ; sh:minCount 1 ; sh:datatype xsd:dateTime ; sh:message "no time" ] ;
+  sh:property [ sh:path prov:wasAssociatedWith ; sh:minCount 1 ; sh:class prov:SoftwareAgent ; sh:message "no system version" ] ;
+  sh:property [ sh:path acc:onBehalfOf ; sh:minCount 1 ; sh:message "no session principal (on behalf of whom?)" ] ;
+  sh:property [ sh:path acc:partyInScope ; sh:minCount 1 ; sh:nodeKind sh:IRI ; sh:message "no official party in scope" ] ;
+  sh:property [ sh:path acc:purpose ; sh:minCount 1 ; sh:in ( acc:Servicing acc:Marketing ) ; sh:message "no recognised purpose" ] ;
+  sh:property [ sh:path acc:outputClass ; sh:minCount 1 ; sh:in ( "explanation" "grant" "refusal" "write" ) ; sh:message "no output class" ] ;
+  sh:property [ sh:path acc:pastedValue ; sh:maxCount 0 ; sh:severity sh:Warning ; sh:message "value pasted into the log; record the identifier instead" ] ;
+  sh:sparql [ sh:prefixes acc: ; sh:message "a write with no approving human role" ;
+    sh:select """SELECT $this WHERE { $this acc:outputClass "write" . FILTER NOT EXISTS { $this acc:approvedBy ?p } }""" ] .
+
+acc:HandoffShape a sh:NodeShape ; sh:targetClass acc:Handoff ;
+  sh:property [ sh:path acc:handedIdentifier ; sh:minCount 1 ; sh:nodeKind sh:IRI ; sh:message "hand-off carries prose, no official identifier" ] ;
+  sh:property [ sh:path acc:nextWriteOwner ; sh:minCount 1 ; sh:message "hand-off names no human owner for the next write" ] .
+
+acc:FeatureExtractShape a sh:NodeShape ; sh:targetClass acc:FeatureExtract ;
+  sh:sparql [ sh:prefixes acc: ; sh:message "features bound to identity with no named application" ;
+    sh:select """SELECT $this WHERE { $this acc:linksIdentity true . FILTER NOT EXISTS { $this acc:underApplication ?a } }""" ] .

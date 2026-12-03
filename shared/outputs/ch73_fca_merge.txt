@@ -1,0 +1,77 @@
+formal context: 16 documents x 16 attributes (9 saf, 7 wty)
+   saf:Technician           in  5 documents
+   saf:Certification        in  6 documents
+   saf:GasIntervention      in  5 documents
+   saf:RefrigerantHandling  in  4 documents
+   saf:Part                 in 12 documents
+   saf:Warranty             in  3 documents
+   saf:Customer             in 10 documents
+   saf:ServiceVisit         in  8 documents
+   saf:ServiceBulletin      in 12 documents
+   wty:Engineer             in  5 documents
+   wty:GasTicket            in  2 documents
+   wty:SparePart            in 12 documents
+   wty:Cover                in  3 documents
+   wty:Policyholder         in 10 documents
+   wty:CallOut              in  8 documents
+   wty:Booking              in  5 documents
+
+concept lattice: 57 formal concepts
+
+Suggestion type 1 - attributes from different ontologies with identical extents (candidate equivalence):
+   saf:Technician         = wty:Engineer           (5 documents)
+   saf:Part               = wty:SparePart          (12 documents)
+   saf:Warranty           = wty:Cover              (3 documents)
+   saf:Customer           = wty:Policyholder       (10 documents)
+   saf:ServiceVisit       = wty:CallOut            (8 documents)
+
+Suggestion type 2 - a concept whose extent sits strictly inside another ontology's concept (candidate subsumption):
+   saf:Warranty           < wty:Policyholder       (3 of 10)
+   wty:GasTicket          < saf:Technician         (2 of 5)
+   wty:GasTicket          < saf:Certification      (2 of 6)
+   wty:GasTicket          < saf:GasIntervention    (2 of 5)
+   wty:GasTicket          < saf:Part               (2 of 12)
+   wty:GasTicket          < saf:ServiceVisit       (2 of 8)
+   wty:GasTicket          < saf:ServiceBulletin    (2 of 12)
+   wty:Cover              < saf:Customer           (3 of 10)
+
+Suggestion type 3 - lattice nodes whose intent mixes both ontologies and is not one attribute's own concept:
+   11 docs ['SB-01', 'SB-02', 'SB-03', 'SB-05', 'SB-06', 'SB-07', 'SB-08', 'SB-11', 'SB-12', 'SB-13', 'SB-15']  intent ['saf:Part', 'saf:ServiceBulletin', 'wty:SparePart']
+    8 docs ['SB-01', 'SB-02', 'SB-05', 'SB-06', 'SB-07', 'SB-08', 'SB-09', 'SB-15']  intent ['saf:Customer', 'saf:Part', 'wty:Policyholder', 'wty:SparePart']
+    7 docs ['SB-01', 'SB-02', 'SB-05', 'SB-06', 'SB-07', 'SB-08', 'SB-15']  intent ['saf:Customer', 'saf:Part', 'saf:ServiceBulletin', 'wty:Policyholder', 'wty:SparePart']
+    6 docs ['SB-01', 'SB-02', 'SB-08', 'SB-09', 'SB-10', 'SB-15']  intent ['saf:Customer', 'saf:ServiceVisit', 'wty:CallOut', 'wty:Policyholder']
+    6 docs ['SB-01', 'SB-02', 'SB-08', 'SB-09', 'SB-11', 'SB-15']  intent ['saf:Part', 'saf:ServiceVisit', 'wty:CallOut', 'wty:SparePart']
+    5 docs ['SB-01', 'SB-02', 'SB-08', 'SB-09', 'SB-15']  intent ['saf:Customer', 'saf:Part', 'saf:ServiceVisit', 'wty:CallOut', 'wty:Policyholder', 'wty:SparePart']
+    5 docs ['SB-01', 'SB-02', 'SB-08', 'SB-11', 'SB-15']  intent ['saf:Part', 'saf:ServiceBulletin', 'saf:ServiceVisit', 'wty:CallOut', 'wty:SparePart']
+    4 docs ['SB-08', 'SB-10', 'SB-11', 'SB-16']  intent ['saf:Certification', 'saf:ServiceVisit', 'wty:CallOut']
+    4 docs ['SB-04', 'SB-08', 'SB-10', 'SB-11']  intent ['saf:Certification', 'saf:Technician', 'wty:Engineer']
+    4 docs ['SB-01', 'SB-02', 'SB-08', 'SB-15']  intent ['saf:Customer', 'saf:Part', 'saf:ServiceBulletin', 'saf:ServiceVisit', 'wty:CallOut', 'wty:Policyholder', 'wty:SparePart']
+    4 docs ['SB-09', 'SB-10', 'SB-14', 'SB-15']  intent ['saf:Customer', 'wty:Booking', 'wty:Policyholder']
+    4 docs ['SB-03', 'SB-08', 'SB-09', 'SB-11']  intent ['saf:GasIntervention', 'saf:Part', 'wty:SparePart']
+    4 docs ['SB-08', 'SB-09', 'SB-10', 'SB-11']  intent ['saf:GasIntervention', 'saf:ServiceVisit', 'wty:CallOut']
+    4 docs ['SB-03', 'SB-08', 'SB-10', 'SB-11']  intent ['saf:GasIntervention', 'saf:Technician', 'wty:Engineer']
+    4 docs ['SB-03', 'SB-04', 'SB-08', 'SB-11']  intent ['saf:ServiceBulletin', 'saf:Technician', 'wty:Engineer']
+    4 docs ['SB-09', 'SB-10', 'SB-15', 'SB-16']  intent ['saf:ServiceVisit', 'wty:Booking', 'wty:CallOut']
+    3 docs ['SB-08', 'SB-10', 'SB-14']  intent ['saf:Certification', 'saf:Customer', 'wty:Policyholder']
+    3 docs ['SB-08', 'SB-10', 'SB-11']  intent ['saf:Certification', 'saf:GasIntervention', 'saf:ServiceVisit', 'saf:Technician', 'wty:CallOut', 'wty:Engineer']
+    3 docs ['SB-04', 'SB-08', 'SB-11']  intent ['saf:Certification', 'saf:ServiceBulletin', 'saf:Technician', 'wty:Engineer']
+    3 docs ['SB-10', 'SB-14', 'SB-16']  intent ['saf:Certification', 'wty:Booking']
+    3 docs ['SB-08', 'SB-09', 'SB-10']  intent ['saf:Customer', 'saf:GasIntervention', 'saf:ServiceVisit', 'wty:CallOut', 'wty:Policyholder']
+    3 docs ['SB-09', 'SB-10', 'SB-15']  intent ['saf:Customer', 'saf:ServiceVisit', 'wty:Booking', 'wty:CallOut', 'wty:Policyholder']
+    3 docs ['SB-03', 'SB-08', 'SB-11']  intent ['saf:GasIntervention', 'saf:Part', 'saf:ServiceBulletin', 'saf:Technician', 'wty:Engineer', 'wty:SparePart']
+    3 docs ['SB-08', 'SB-09', 'SB-11']  intent ['saf:GasIntervention', 'saf:Part', 'saf:ServiceVisit', 'wty:CallOut', 'wty:SparePart']
+    3 docs ['SB-01', 'SB-10', 'SB-16']  intent ['saf:RefrigerantHandling', 'saf:ServiceVisit', 'wty:CallOut']
+    2 docs ['SB-08', 'SB-10']  intent ['saf:Certification', 'saf:Customer', 'saf:GasIntervention', 'saf:ServiceVisit', 'saf:Technician', 'wty:CallOut', 'wty:Engineer', 'wty:Policyholder']
+    2 docs ['SB-10', 'SB-14']  intent ['saf:Certification', 'saf:Customer', 'wty:Booking', 'wty:Policyholder']
+    2 docs ['SB-10', 'SB-16']  intent ['saf:Certification', 'saf:RefrigerantHandling', 'saf:ServiceVisit', 'wty:Booking', 'wty:CallOut']
+    2 docs ['SB-04', 'SB-10']  intent ['saf:Certification', 'saf:RefrigerantHandling', 'saf:Technician', 'wty:Engineer']
+    2 docs ['SB-08', 'SB-09']  intent ['saf:Customer', 'saf:GasIntervention', 'saf:Part', 'saf:ServiceVisit', 'wty:CallOut', 'wty:Policyholder', 'wty:SparePart']
+    2 docs ['SB-09', 'SB-10']  intent ['saf:Customer', 'saf:GasIntervention', 'saf:ServiceVisit', 'wty:Booking', 'wty:CallOut', 'wty:Policyholder']
+    2 docs ['SB-01', 'SB-09']  intent ['saf:Customer', 'saf:Part', 'saf:ServiceVisit', 'saf:Warranty', 'wty:CallOut', 'wty:Cover', 'wty:Policyholder', 'wty:SparePart']
+    2 docs ['SB-09', 'SB-15']  intent ['saf:Customer', 'saf:Part', 'saf:ServiceVisit', 'wty:Booking', 'wty:CallOut', 'wty:Policyholder', 'wty:SparePart']
+    2 docs ['SB-01', 'SB-10']  intent ['saf:Customer', 'saf:RefrigerantHandling', 'saf:ServiceVisit', 'wty:CallOut', 'wty:Policyholder']
+    2 docs ['SB-09', 'SB-14']  intent ['saf:Customer', 'saf:Warranty', 'wty:Booking', 'wty:Cover', 'wty:Policyholder']
+
+Co-occurrence is not equivalence - pairs within one ontology that share most documents:
+   saf:Technician and saf:GasIntervention: Jaccard 0.67 (4 shared of 6)
+   saf:Part and saf:ServiceBulletin: Jaccard 0.85 (11 shared of 13)

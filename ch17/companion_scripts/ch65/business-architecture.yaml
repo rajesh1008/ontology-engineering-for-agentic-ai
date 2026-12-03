@@ -1,0 +1,43 @@
+# Chapter 65: a small business-architecture slice for Saffron (fictional), in the shape Kendall and McGuinness
+# recommend when requirements are thin: a capability map, an information map, and use cases that weave through both.
+capabilities:
+  - Service scheduling
+  - Warranty management
+  - Fault diagnosis
+  - Parts supply
+  - Technician certification management
+  - Customer account management
+information_elements:          # element -> saf: class (or scheme:Name for a SKOS scheme) that carries it; null = none chosen
+  Customer: Customer
+  Appliance: Appliance
+  Product model: ProductModel
+  Warranty: Warranty
+  Service ticket: ServiceTicket
+  Service visit: ServiceVisit
+  Technician: Technician
+  Certification: Certification
+  Fault code: scheme:FaultScheme   # a SKOS concept scheme, not an OWL class
+  Service bulletin: ServiceBulletin
+  Part: Part
+  Invoice: null
+use_cases:
+  UC1 Book a qualified technician:
+    capabilities: [Service scheduling, Technician certification management]
+    actors: [Customer, Service ticket, Technician, Certification, Service visit]
+    cqs: [CQ1, CQ2, CQ3]
+    references: ["Certification policy (SAF-POL-07)", "Gas Safe style scheme rules"]
+  UC2 Answer a fault call:
+    capabilities: [Fault diagnosis]
+    actors: [Customer, Appliance, Fault code, Service bulletin]
+    cqs: [CQ5, CQ7]
+    references: ["Service bulletins SB-01..SB-16"]
+  UC3 Audit out-of-warranty work:
+    capabilities: [Warranty management]
+    actors: [Service ticket, Appliance, Warranty]
+    cqs: [CQ4]
+    references: ["Warranty terms 2025"]
+  UC4 Pick parts for a visit:
+    capabilities: [Parts supply]
+    actors: [Service ticket, Product model, Part]
+    cqs: [CQ6]
+    references: []

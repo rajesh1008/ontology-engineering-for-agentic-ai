@@ -1,0 +1,22 @@
+# A deliberately small software-engineering ontology for Chapter 84 (descriptive part).
+@prefix swo:  <https://example.org/swo#> .
+@prefix owl:  <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
+<https://example.org/swo> a owl:Ontology ; owl:versionInfo "0.1.0" ;
+  rdfs:comment "Modules, functions, agent tools and the test cases that exercise them. Inspired by code ontologies such as CodeOntology and SEON, but not aligned to them." .
+swo:Module    a owl:Class ; rdfs:label "module" .
+swo:Function  a owl:Class ; rdfs:label "function" .
+swo:AgentTool a owl:Class ; rdfs:subClassOf swo:Function ; rdfs:label "agent tool" ;
+  rdfs:comment "A function exposed to an agent, here through an MCP tool decorator." .
+swo:TestCase  a owl:Class ; rdfs:label "test case" .
+swo:imports   a owl:ObjectProperty ; rdfs:domain swo:Module ; rdfs:range swo:Module .
+swo:definedIn a owl:ObjectProperty ; rdfs:domain swo:Function ; rdfs:range swo:Module .
+swo:calls     a owl:ObjectProperty ; rdfs:domain swo:Function ; rdfs:range swo:Function .
+swo:exercises a owl:ObjectProperty ; rdfs:domain swo:TestCase ; rdfs:range swo:Function .
+swo:hasDocstring a owl:DatatypeProperty ; rdfs:range xsd:boolean .
+swo:layer     a owl:DatatypeProperty ; rdfs:domain swo:TestCase .
+swo:runsAtTopLevel a owl:ObjectProperty ; rdfs:domain swo:Module ; rdfs:range swo:Function ;
+  rdfs:comment "The module calls the function in code outside any function (scripts, set-up code)." .
+swo:namesFile a owl:DatatypeProperty ; rdfs:comment "A file path written literally in the code." .
+swo:defaultsToFile a owl:DatatypeProperty ; rdfs:comment "A file path used only as a parameter's default value." .

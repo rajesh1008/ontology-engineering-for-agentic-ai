@@ -1,0 +1,30 @@
+Identifiers by kind, and how many occur in at least one bulletin body:
+   part       8 identifiers,  8 in some body
+   fault      8 identifiers,  8 in some body
+   serial     8 identifiers,  0 in some body
+   bulletin  16 identifiers,  2 in some body
+
+Template: 'What do the service bulletins say about {}?'; survival@3 = a top-3 body contains the identifier; denominator = identifiers present in some body
+
+words tokenizer
+   part      8/8
+   fault     8/8
+   serial    n = 0 (nothing to survive; the honest answer is 'no bulletin mentions it')
+   bulletin  2/2
+   all       18/18
+
+identifier-aware tokenizer
+   part      8/8
+   fault     8/8
+   serial    n = 0 (nothing to survive; the honest answer is 'no bulletin mentions it')
+   bulletin  2/2
+   all       18/18
+
+Near-miss identifiers (last digit changed, not in the pack): n = 16
+   words tokenizer             top-1 bulletin mentions the real neighbour: 7/16  (95% Wilson 23% to 67%)
+      e.g. [('P-CR-341', 'P-CR-340'), ('P-DF-13', 'P-DF-12'), ('P-DH-521', 'P-DH-520'), ('P-DL-08', 'P-DL-07')]
+   identifier-aware tokenizer  top-1 bulletin mentions the real neighbour: 7/16  (95% Wilson 23% to 67%)
+      e.g. [('P-CR-341', 'P-CR-340'), ('P-DF-13', 'P-DF-12'), ('P-DH-521', 'P-DH-520'), ('P-DL-08', 'P-DL-07')]
+
+Survival 18/18: 95% Wilson interval 82% to 100%; rule of three: loss rate could be up to about 17%
+Exact registry lookup before retrieval: 16/16 near-miss identifiers answered 'unknown identifier', 0 routed to a neighbour

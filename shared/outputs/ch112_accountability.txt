@@ -1,0 +1,25 @@
+Loaded 219 triples (log + Meridian situations)
+
+1. Is every entry an account? conforms = False
+   e1: ok
+   e2: ok
+   e3: ok
+   e4: Violation: a write with no approving human role; Violation: no session principal (on behalf of whom?)
+   e5: Warning: value pasted into the log; record the identifier instead
+   e6: ok
+   h1: ok
+   h2: Violation: hand-off carries prose, no official identifier; Violation: hand-off names no human owner for the next write
+   x1: ok
+   x2: Violation: features bound to identity with no named application
+
+2. 'Who is responsible for the nomination change on C-441?' (e3)
+   changeNomination at 2026-11-26T15:40:00
+   system: Meridian desk assistant 1.4 (policy pack 2026-11-24)
+   approved by: Officer O-17 (BranchOfficer)
+   nominee record: P900; verification: branch ID check 26 Nov
+
+3. Retention: entries past their purpose's retention on 2026-11-28
+   e6  Marketing  age 149 d > 90 d  -> purge or justify
+
+4. What does a log reader learn about C-442 (refused on 27 Nov)?
+   recommendGold -> refusal; consulted cons2 (status withdrawn): the log itself now records that C-442 withdrew marketing consent

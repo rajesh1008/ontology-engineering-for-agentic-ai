@@ -1,0 +1,35 @@
+1. The drill timeline (triple counts per layer)
+   Sunday: built                      tbox=298  official=943  mappings=40  justifications=0  index=59
+   Monday: visit, mapping, justification tbox=298  official=947  mappings=41  justifications=2  index=59
+   Tuesday: partial backup (tbox, official) tbox=298  official=947  mappings=41  justifications=2  index=59
+   Wednesday: email erased (journalled) tbox=298  official=946  mappings=41  justifications=2  index=59
+
+2. Thursday: the store is lost. Naive restore = newest backup of each layer
+   after naive restore                tbox=298  official=947  mappings=40  justifications=0  index=59
+     PASS  C1 visit V-901 for ticket_103 exists (write survives)
+     FAIL  C2 legacy ticket T-144 resolves to an appliance
+     FAIL  C3 erased email for Asha stays erased
+     PASS  C4 every justification points at an official subject (0 triples checked)
+     PASS  C5 index rebuilt from official (sizes agree)
+
+3. Layer-aware restore: same backups, plus the journal of what must not be undone, plus rebuilds
+   after journal replay + reindex     tbox=298  official=946  mappings=40  justifications=0  index=59
+     PASS  C1 visit V-901 for ticket_103 exists (write survives)
+     FAIL  C2 legacy ticket T-144 resolves to an appliance
+     PASS  C3 erased email for Asha stays erased
+     PASS  C4 every justification points at an official subject (0 triples checked)
+     PASS  C5 index rebuilt from official (sizes agree)
+   still lost and must be re-entered from source: mapping T-144 | justification j1
+
+4. Fingerprints: a restore is verified by comparison, not by 'it started'
+   tbox            Wednesday-live 174081166340   restored 174081166340   same
+   official        Wednesday-live 564197261394   restored 564197261394   same
+   mappings        Wednesday-live 208349763164   restored 207333447017   DIFFERENT
+   justifications  Wednesday-live 510185581327   restored empty   DIFFERENT
+   index           Wednesday-live 337516579866   restored 337516579866   same
+
+5. Injection: an officer's text pasted into a query vs passed as a parameter
+   input: 'Asha Menon" || true || "'
+   concatenated query returned 22 customers
+   parameterised query returned 0 customers
+   parameterised, honest input 'Asha Menon' returned 1

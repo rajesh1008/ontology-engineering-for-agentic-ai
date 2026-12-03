@@ -1,0 +1,80 @@
+=== A. Subject and expressive richness: declared vs measured
+  ticket statuses [application]: 11 triples; measured: controlled list
+    concepts 3
+    namespaces (IRI mentions, without rdf/rdfs/owl/xsd): saf:14, skos:11
+  service-desk glossary [domain]: 27 triples; measured: glossary
+    concepts 6, definitions 6
+    namespaces (IRI mentions, without rdf/rdfs/owl/xsd): gl:33, skos:27
+  fault thesaurus [domain]: 26 triples; measured: thesaurus
+    concepts 4, broader/related 5
+    namespaces (IRI mentions, without rdf/rdfs/owl/xsd): saf:36, skos:26
+  parts catalog tree [application]: 12 triples; measured: thesaurus   <-- declared 'formal taxonomy'
+    broader/related 3
+    namespaces (IRI mentions, without rdf/rdfs/owl/xsd): saf:22, skos:12
+  domain theory (Section 3.2) [domain]: 22 triples; measured: general logical constraints
+    subClassOf 16, constraints 4
+    namespaces (IRI mentions, without rdf/rdfs/owl/xsd): saf:40
+  scheduling task model [task]: 40 triples; measured: general logical constraints
+    properties 6, domain/range 11, restrictions 3, constraints 1
+    namespaces (IRI mentions, without rdf/rdfs/owl/xsd): ontology-iri:4, task:41
+  booking application [application]: 20 triples; measured: formal taxonomy
+    subClassOf 3, instances 1, imports 2
+    namespaces (IRI mentions, without rdf/rdfs/owl/xsd): app:32, ontology-iri:5, saf:5, task:3
+  lab-pack core 0.4.0 [domain]: 298 triples; measured: general logical constraints
+    concepts 20, definitions 15, broader/related 5, subClassOf 3, properties 35, domain/range 64, restrictions 3, constraints 3
+    namespaces (IRI mentions, without rdf/rdfs/owl/xsd): dct:1, ontology-iri:6, saf:364, skos:117
+
+=== B. The lab-pack core 0.4.0, re-measured
+  file sha256 be39ae1b419c5b08...; 298 triples; prefixes declared: saf: owl: rdfs: xsd: skos: dct:
+  (ontology-iri: counts the file's own ontology and prior-version IRIs, which sit outside the saf: namespace)
+  IRI mentions by namespace (subjects, predicates, objects, literal datatypes): saf: 364, skos: 117, rdfs: 116, rdf: 89, owl: 58, xsd: 13, ontology-iri: 6, dct: 1
+  ontology https://example.org/saffron: owl:imports 0; header: dct:creator=Saffron data and AI team (fictional); owl:priorVersion=https://example.org/saffron/0.3.0; owl:versionInfo=0.4.0; rdfs:label=Saffron Appliances service ontology (lab pack)
+  header fields missing: owl:versionIRI, dct:license
+  owl:priorVersion https://example.org/saffron/0.3.0: declared as an ontology or version IRI by a pack file? no (saffron-v0.3.ttl declares https://example.org/saffron, versionInfo 0.3.0, versionIRI None)
+  IRIs that are SKOS concepts in the core and classes of individuals on the reference sheet: saf:Refrigerator, saf:WashingMachine
+
+=== C. Competency questions: number of answers from the reference sheet plus each artifact (after OWL 2 RL closure)
+                                                                      list  gloss   thes   tree domain   task    app  sheet only
+  CQ1 Which statuses may a ticket take?                                  3      0      0      0      0      0      0           0
+  CQ2 What does 'in force' mean?                                         0      1      0      0      0      0      0           0
+  CQ3 Which labels may a caller use for faults under Cooling faults?     0      0      6      0      0      0      0           0
+  CQ4 Which appliances does cust_anita_k own?                            0      0      0      0      2      0      0           0
+  CQ5 Which records can the scheduler treat as requests?                 0      0      0      0      0      0      5           0
+  CQ6 Which parameters does book_visit take?                             0      0      0      0      0      0      4           0
+
+=== D. Review standards by artifact type
+  controlled list: 3 values; status values used by the Section 3.2 lab data: saf:Closed, saf:Open; not on the list: none
+  glossary gl:visit: circular: the definition uses the term
+  glossary gl:warranty: S14: 2 preferred labels in one language (guarantee, warranty)
+  thesaurus: closure 157 triples without SKOS, 808 with skos.rdf (252 triples) imported; about the thesaurus's own concepts: narrower 3, broaderTransitive 3, rdfs:label 8; clashes after import: 0
+    S27 violations found by query: saf:CoolingFaults related saf:F21; S27 stated as an OWL axiom in skos.rdf? no (rdfs:comment only)
+  domain theory: consistent with the reference sheet? yes; appliances on the sheet: 4 (OntoClean review: Section 3.2.10)
+  task model: Saffron IRIs used: 0; reused on the Harbour Clinic fixture: consistent; assignments found there: 1
+  application: parameter date -> xsd:date: defined
+  application: parameter slot -> app:VisitSlot: NOT DEFINED anywhere in the closure
+  application: parameter technician -> saf:Technician: defined
+  application: parameter ticket -> saf:ServiceTicket: defined
+  application: import https://example.org/saffron-domain: import_not_pinned (../ch03_s3_2_ontoclean_review/revised_model.ttl; declares no owl:Ontology)
+  application: import https://example.org/task-scheduling/1.0.0: ok (task_scheduling.ttl; has an ontology header)
+
+=== E. The parts catalog tree read as subclass axioms
+  as SKOS (browsing links): refrigerators ['saf:FL340-2290', 'saf:FL340-2291', 'saf:FL340-2295']; clashes none
+  naive: broader -> subClassOf: refrigerators ['saf:FL340-2290', 'saf:FL340-2291', 'saf:FL340-2295', 'saf:comp_2291']; clashes none
+  naive + domain theory: refrigerators ['saf:FL340-2290', 'saf:FL340-2291', 'saf:FL340-2295', 'saf:comp_2291']; clashes [('saf:comp_2291', 'saf:Appliance and saf:Component')]
+
+=== F. Reusing PROV-O: four ways to commit to it (sheet + both alignment files)
+  no PROV axioms: +0 triples, 0 prov: terms; closure 355; clashes 0; prov:Agent saf:tech_meera, saf:tech_ravi
+  term-only profile (MIREOT-style): +9 triples, 3 prov: terms; closure 390; clashes 0; prov:Agent saf:tech_meera, saf:tech_ravi
+  axiom-preserving profile: +10 triples, 3 prov: terms; closure 402; clashes 5 on saf:ticket_101, saf:ticket_102, saf:ticket_201, saf:ticket_202, saf:ticket_203; prov:Agent saf:tech_meera, saf:tech_ravi
+  full import of PROV-O: +1146 triples, 96 prov: terms; closure 3215; clashes 5 on saf:ticket_101, saf:ticket_102, saf:ticket_201, saf:ticket_202, saf:ticket_203; prov:Agent saf:tech_meera, saf:tech_ravi
+  axioms copied into the axiom-preserving profile besides declarations and labels: prov:Activity owl:disjointWith prov:Entity
+  owl:imports <http://www.w3.org/ns/prov-o>: import_not_pinned
+  owl:imports <http://www.w3.org/ns/prov-o-20130430>: ok
+  PROV-O file: 1146 triples; owl:Ontology resources declared: http://www.w3.org/ns/prov#, http://www.w3.org/ns/prov-o#; versionIRI http://www.w3.org/ns/prov-o-20130430; its own owl:imports: 0
+
+=== G. Business rules and what implements them
+  BR-1: tool refusal, tested
+  BR-2: tool refusal, tested
+  BR-3: NO IMPLEMENTATION: guidance only, or a policy nobody enforces
+  BR-4: NO IMPLEMENTATION: guidance only, or a policy nobody enforces
+  BR-5: SHACL shape, tested

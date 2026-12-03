@@ -1,0 +1,9 @@
+<!DOCTYPE HTML PUBLIC "-//IETF//DTD HTML 2.0//EN">
+<html><head>
+<title>303 See Other</title>
+</head><body>
+<h1>See Other</h1>
+<p>The answer to your request is located <a href="http://www.ontobee.org/browser/rdf.php?o=BFO&amp;iri=http://purl.obolibrary.org/obo/BFO_0000015">here</a>.</p>
+<hr>
+<address>Apache/2.4.41 (Ubuntu) Server at purl.obolibrary.org Port 80</address>
+</body></html>

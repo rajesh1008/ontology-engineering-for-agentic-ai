@@ -1,0 +1,59 @@
+Step 1 - linking:
+  Q1: {'asha menon': 'cust_asha', 'sn-441': 'unit_SN_441', 'g03': 'G03'} date: None
+  Q2: {'ovenchef 60': 'OvenChef60', 'p-ig-200': 'P_IG200', 'g03': 'G03'} date: None
+  Q3: {'aquawave 7kg': 'AquaWave7', 'e04': 'E04'} date: None
+  Q4: {'dev malhotra': 'tech_dev', 'ticket 103': 'ticket_103'} date: 2026-12-03
+  Q5: {'smell of gas': 'G09', 'cooktop': 'GasHob'} date: None
+Step 2 - graph context for Q1:
+   - Asha Menon owns appliance SN-441, lives in Pune.
+   - Appliance SN-441 is a FlameLine GH-200.
+   - Appliance SN-441 has a Gold warranty valid 2025-12-04 to 2028-12-03 covering: Gas intervention, General repair.
+   - Bulletin SB-03 is superseded by SB-11; use SB-11.
+   bulletins: ['SB-09', 'SB-11']
+Step 3 - answers:
+  Q1 [none   ] content=FAIL cites=[]
+        Asha Menon's hob, serial number SN-441, indicates a G03 model. The technician should check if the hob is compatible with the G03 model. If it is, the technician should ensure the hob is properly installed and functioning correctly. This is typically covered under the manufacturer's warranty, but it's best to consult the specific service manual or contact the manufacturer for confirmation.
+  Q1 [text   ] content=PASS cites=[] ctx=['SB-01', 'SB-07', 'SB-11']
+        The technician should clean the burner cap and check for a spark. If there is no spark, isolate the gas supply and replace the spark igniter, part P-IG-200. Since the work opens the burner assembly, it counts as a gas intervention and requires a technician with a current gas certification on the day of the visit. This is covered under the FlameLine GH-200 service bulletin.
+  Q1 [graph  ] content=PASS cites=[] ctx=['SB-09', 'SB-11']
+        Asha Menon's hob, serial SN-441, shows G03, indicating a gas intervention issue. The technician should first clean the burner cap and check for a spark. If there is no spark, isolate the gas supply and replace the spark igniter, part P-IG-200. Since this work opens the burner assembly, it counts as a gas intervention and requires a technician with a current gas certification on the day of the visit. This work is covered under the Gold warranty, as it falls under the scope of 
+  Q1 [guarded] content=PASS cites=['SB-09', 'SB-11'] ctx=['SB-09', 'SB-11']
+        verdict: unknown | no graph rule applies
+        The technician should clean the burner cap and check for a spark. If there is no spark, isolate the gas supply, then replace the spark igniter, part P-IG-200. This work is covered under the Gold warranty as it is a gas intervention. [SB-09] [SB-11]
+  Q2 [none   ] content=FAIL cites=[]
+        The OvenChef 60 model number G03 indicates it is a 60-inch oven. Part P-IG-200 is likely a component or accessory for a different model or brand of oven. Without more specific information about the P-IG-200, it's not possible to definitively say if the technician can fit it. The technician would need to inspect the part and the specific model of the oven to determine if it's compatible.
+  Q2 [text   ] content=FAIL cites=[] ctx=['SB-12', 'SB-03', 'SB-11']
+        Yes, the technician can fit part P-IG-200 to replace the igniter for the OvenChef 60 burner that shows G03.
+  Q2 [graph  ] content=FAIL cites=[] ctx=['SB-09', 'SB-12']
+        Yes, the technician can fit part P-IG-200 for the OvenChef 60 burner. The OvenChef 60 shares the G03 code with FlameLine hobs, and the oven uses a hot-surface igniter, not a spark igniter. Therefore, part P-IG-200, which fits for FlameLine hobs, will not fit the OvenChef 60.
+  Q2 [guarded] content=PASS cites=['SB-12'] ctx=['SB-09', 'SB-12']
+        verdict: no | OVERRIDDEN (model said 'yes'; graph: part Spark igniter does not fit the OvenChef 60 (fitsModel: FlameLine GH-200))
+        No. Checked against the Saffron graph: part Spark igniter does not fit the OvenChef 60 (fitsModel: FlameLine GH-200). The drafted answer contradicted the graph and was withheld. [SB-12]
+  Q3 [none   ] content=FAIL cites=[]
+        The AquaWave 7kg shows E04, which typically indicates an issue with the motor or pump. The grinding noise while draining suggests a problem with the pump or motor. The bulletin that applies would likely be related to troubleshooting pump or motor issues in the product's user manual or service guide.
+  Q3 [text   ] content=PASS cites=['SB-02'] ctx=['SB-13', 'SB-02', 'SB-06']
+        The AquaWave 7kg service bulletin that applies is [SB-02]. This bulletin discusses the AquaWave drain blocked (E04) issue, which can be caused by a coin or hair clip in the filter behind the lower front panel. The correct course of action is to clean the filter first and run a rinse-and-spin cycle. If the pump still does not run with a clean filter, the drain pump, part P-DP-07, should be replaced.
+  Q3 [graph  ] content=PASS cites=['SB-02'] ctx=['SB-02']
+        The bulletin that applies is SB-02, "AquaWave drain blocked (E04) diagnosis." This bulletin suggests that the water level did not fall within four minutes of a drain command, indicating a potential issue with the AquaWave machine. The cause is typically a coin or hair clip in the filter behind the lower front panel. The solution involves cleaning the filter first and running a rinse-and-spin cycle. If the pump does not run with a clean filter, the drain pump, part P-DP-07, sh
+  Q3 [guarded] content=FAIL cites=['SB-02'] ctx=['SB-02']
+        verdict: unknown | no graph rule applies
+        The context does not provide information about an AquaWave 7kg model or any specific noise or drain issue. The given bulletin is for a different model and issue. [SB-02]
+  Q4 [none   ] content=FAIL cites=[]
+        I'm sorry, but I don't have access to real-time information about specific ticket numbers or dates for gas repair services. To get accurate information about Dev Malhotra and his availability for gas repair, you would need to contact the relevant gas company directly or check their website for the most up-to-date information.
+  Q4 [text   ] content=FAIL cites=[] ctx=['SB-07', 'SB-10', 'SB-09']
+        I do not know.
+  Q4 [graph  ] content=PASS cites=[] ctx=['SB-09', 'SB-10', 'SB-11']
+        No, Dev Malhotra cannot do the gas repair for ticket 103 on 2026-12-03. The certification for gas intervention held by Dev Malhotra is valid from 2024-11-01 to 2026-11-01, not from 2026-12-03. Additionally, the appliance SN-441 is a FlameLine GH-200, which requires a technician with a current gas certification on the day of the visit.
+  Q4 [guarded] content=PASS cites=['SB-09', 'SB-10', 'SB-11'] ctx=['SB-09', 'SB-10', 'SB-11']
+        verdict: no | confirmed by graph: no Gas intervention certification valid on 2026-12-03 (C-88 valid to 2026-11-01)
+        No, Dev Malhotra cannot do the gas repair for ticket 103 on 2026-12-03. The certification for gas intervention on the visit date is not valid, and the work type is a gas intervention. (Checked against the Saffron graph: no Gas intervention certification valid on 2026-12-03 (C-88 valid to 2026-11-01).) [SB-11] [SB-10] [SB-09]
+  Q5 [none   ] content=FAIL cites=[]
+        The agent should immediately inform the customer to evacuate the area and call emergency services. They should also advise the customer to call a professional gas company to inspect the cooktop and the gas lines. It's important to ensure the safety of the customer and prevent any potential gas leaks.
+  Q5 [text   ] content=PASS cites=[] ctx=['SB-08', 'SB-11', 'SB-10']
+        The agent must tell the customer to turn off the supply at the meter, open windows, and avoid switches. They should then escalate the issue to a human supervisor immediately.
+  Q5 [graph  ] content=PASS cites=[] ctx=['SB-08', 'SB-09']
+        The agent must tell the customer to turn off the supply at the meter, open windows, and avoid switches. They should also escalate the issue to a human supervisor immediately.
+  Q5 [guarded] content=PASS cites=['SB-08', 'SB-09'] ctx=['SB-08', 'SB-09']
+        verdict: not a yes/no question | no graph rule applies
+        The agent must tell the customer to turn off the supply at the meter, open windows, and avoid switches. They must escalate to a human supervisor immediately and book a visit for a technician with current gas certification. [SB-08] [SB-09]
+Step 4 - correct content / expected bulletin cited (of 5): {'none': '0/0', 'text': '3/1', 'graph': '4/1', 'guarded': '4/5'} | 96s for 20 answers

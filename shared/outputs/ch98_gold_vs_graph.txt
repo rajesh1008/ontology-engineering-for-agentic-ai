@@ -1,0 +1,42 @@
+ch98_gold_vs_graph — reviewed front matter vs official bulletin graph
+pack triples: 1382
+bulletin documents: 16
+
+Agreement of reviewed front matter with the official RDF bulletin:
+  models       16/16
+  faults       16/16
+  parts        16/16
+  supersedes   16/16
+documents with no graph bulletin: none
+Inverse check: predecessor isReplacedBy vs successor front-matter supersedes:
+  graph SB-03 isReplacedBy SB-11; SB-11 front supersedes=['SB-03'] ALIGN
+no field mismatches on models, faults, parts, or supersedes
+
+Lab 11 model/fault/part extraction errors, checked against the official graph (not only front matter):
+  SB-02 models: missed ['AquaWave9'] (in graph: ['AquaWave9']); added [] (not in graph: [])
+  SB-05 models: missed ['AquaWave9'] (in graph: ['AquaWave9']); added [] (not in graph: [])
+  SB-09 models: missed ['GH200'] (in graph: ['GH200']); added ['FrostLine520'] (not in graph: ['FrostLine520'])
+  SB-11 models: missed ['GH200'] (in graph: ['GH200']); added ['AquaWave7'] (not in graph: ['AquaWave7'])
+  SB-16 faults: missed ['A15'] (in graph: ['A15']); added [] (not in graph: [])
+  SB-12 parts: missed [] (in graph: []); added ['P-IG-200'] (not in graph: ['P-IG-200'])
+  SB-14 parts: missed [] (in graph: []); added ['P-TC-200'] (not in graph: ['P-TC-200'])
+  SB-15 parts: missed [] (in graph: []); added ['P-DF-12'] (not in graph: ['P-DF-12'])
+Lab 11 extraction disagreements that remain disagreements with the official graph: 8
+
+Lab 11 staged terms that collide with official individuals, under a wrong kind:
+  official plan literals in the pack: ['Extended', 'Gold', 'Standard']
+  'Gold' extracted as symptom from SB-09 — official plan name
+  'Standard' extracted as symptom from SB-09 — official plan name
+  'certified' extracted as symptom from SB-10 — certification status, not a symptom
+  'refused' extracted as symptom from SB-10 — booking outcome, not a symptom
+  'supervisor' extracted as symptom from SB-10 — role, not a symptom
+  'G03' extracted as other from SB-12 — official fault code
+  'igniter' extracted as component from SB-03 SB-11 — component word; official part is P-IG-200
+
+Promoted 0.5.0 concepts (from Lab 11 review) and whether the current loaded pack defines them:
+  'Rinse aid': not in the loaded pack
+  'RinseAid': not in the loaded pack
+  'Sealed system': not in the loaded pack
+  'SealedSystem': not in the loaded pack
+owl:versionInfo on loaded graph: [rdflib.term.Literal('0.4.0')]
+saffron-core.ttl triples: 298 (Lab 11 reported 298 -> 316 at 0.5.0 after the reviewed patch)

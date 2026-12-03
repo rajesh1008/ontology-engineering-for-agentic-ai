@@ -1,0 +1,17 @@
+# Modality commitments for Saffron's classes, using Fannader's intrinsic and functional modalities (Ontological Prisms, 2.4.2).
+# These are the team's commitments for the teaching case (fictional), not facts about appliances. Fannader: "it is up to
+# ontologists to make the commitments."  temporality: continuous | instant | periodic | span
+# instantiation: physical | symbolic | digital | nominal     identity: how individuals are told apart (property, or social/none)
+Appliance:      {realm: extensional, instantiation: physical, temporality: continuous, identity: serialNumber}
+Part:           {realm: intensional, instantiation: symbolic, temporality: continuous, identity: partNumber}
+ProductModel:   {realm: intensional, instantiation: symbolic, temporality: continuous, identity: name}
+Customer:       {realm: extensional, instantiation: physical, temporality: continuous, identity: social}
+Technician:     {realm: extensional, instantiation: physical, temporality: continuous, identity: social}
+ServiceTicket:  {realm: logical, instantiation: digital, temporality: span, identity: none, start: openedOn}
+ServiceVisit:   {realm: extensional, instantiation: physical, temporality: instant, identity: none, at: visitDate}
+Warranty:       {realm: intensional, instantiation: symbolic, temporality: span, identity: none, start: validFrom, end: validUntil}
+Certification:  {realm: intensional, instantiation: symbolic, temporality: span, identity: name, start: validFrom, end: validUntil}
+ServiceBulletin: {realm: intensional, instantiation: symbolic, temporality: instant, identity: name, at: issuedOn}
+# a property is a commitment too: certifiedFor links a Technician to a ProductModel with no period, so it asserts a continuous fact
+properties:
+  certifiedFor: {temporality: continuous}

@@ -1,0 +1,13 @@
+Saffron terms audited: 48
+   Preferred label                      48/48
+   Alternate label                       0/48
+   Definition                           14/48
+   Identifier                            0/48
+   Scope note                            0/48
+   Example                               0/48
+   References                            0/48
+   Change note                           0/48
+   Source / origin                       0/48
+   Steward / status (no SKOS/DC term)    0/48   (Table 4.1 cites FIBO/FND or OMG terms; choose one)
+terms without a definition: 34: ['addressesFault', 'appliesToModel', 'assignedTo', 'attends', 'certifiedFor', 'concerns', 'coveredBy', 'coversWorkType'] ...
+terminology record for saf:Warranty: 11 triples, 9 distinct annotation properties, parses: yes

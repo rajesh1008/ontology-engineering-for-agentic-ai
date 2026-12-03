@@ -1,0 +1,18 @@
+@prefix sh:   <http://www.w3.org/ns/shacl#> .
+@prefix saf:  <https://example.org/saffron#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix owl:  <http://www.w3.org/2002/07/owl#> .
+@prefix dct:  <http://purl.org/dc/terms/> .
+@prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
+@prefix av:   <https://spec.edmcouncil.org/fibo/ontology/FND/Utilities/AnnotationVocabulary/> .
+# Kendall and McGuinness's minimal element-level set (sections 4.4.6-4.5), as a SHACL profile for Saffron classes.
+saf:ElementMetadata a sh:NodeShape ;
+  sh:targetClass owl:Class ;
+  sh:property [ sh:path rdfs:label ; sh:minCount 1 ; sh:name "label" ] ;
+  sh:property [ sh:path skos:definition ; sh:minCount 1 ; sh:name "definition" ] ;
+  sh:property [ sh:path [ sh:alternativePath ( av:definitionOrigin av:adaptedFrom ) ] ; sh:minCount 1 ; sh:name "definition source" ] ;
+  sh:property [ sh:path saf:status ; sh:minCount 1 ; sh:maxCount 1 ; sh:name "status" ;
+                sh:in ( "proposed" "provisional" "approved" "revised" "deprecated" "obsolete" ) ] ;
+  sh:property [ sh:path saf:statusDate ; sh:minCount 1 ; sh:datatype xsd:date ; sh:name "status date" ] ;
+  sh:property [ sh:path saf:steward ; sh:minCount 1 ; sh:name "steward" ] .

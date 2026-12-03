@@ -1,0 +1,15 @@
+@prefix saf:  <https://example.org/saffron#> .
+@prefix owl:  <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
+# A generated draft of the kind Section 3.1.9 reviews (fictional; Saffron Appliances is invented).
+# Every line below is a modeling mistake the lab makes visible.
+saf:Fridge      rdfs:subClassOf saf:Appliance .
+saf:Compressor  rdfs:subClassOf saf:Fridge .        # "part of" written as subclass
+saf:Motor       rdfs:subClassOf saf:Compressor .
+saf:Customer    rdfs:subClassOf saf:Person .        # a role written as a kind
+saf:Engineer    rdfs:subClassOf saf:Person ;
+                owl:disjointWith saf:Customer .     # two roles declared disjoint
+saf:Customer    owl:hasKey ( saf:firstName saf:city ) .   # a key that does not identify
+saf:FrostLine340 a saf:Fridge ;                     # the design and the unit merged
+    saf:warrantyUntil "2027-03-09"^^xsd:date .

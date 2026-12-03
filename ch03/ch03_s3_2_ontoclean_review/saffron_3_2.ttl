@@ -1,0 +1,49 @@
+@prefix saf:  <https://example.org/saffron#> .
+@prefix svc:  <https://example.org/saffron-service#> .
+@prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
+# Section 3.2 lab data (fictional teaching data). Canonical facts come from the reference sheet
+# (../ch02_s2_4_reference_sheet/reference_sheet.ttl), loaded beside this file.
+# Everything here is LAB ONLY. Chapter 3's tickets use the 300 block; ticket_301, ticket_302,
+# visit_301 to visit_303, comp_2291, cr_anita_k, cr_anita_p and cr_ravi repeat the Section 3.1 lab.
+
+# ---- parties and dated customer relationships
+saf:cust_anita_k a saf:Person . saf:cust_anita_p a saf:Person .
+saf:tech_ravi a saf:Person . saf:tech_meera a saf:Person .
+saf:org_cafe_301 a saf:Organization ; saf:name "Sahyadri Cafe (lab only)" .
+saf:cr_anita_k  a saf:CustomerRelationship ; saf:party saf:cust_anita_k ; saf:validFrom "2025-03-10"^^xsd:date .
+saf:cr_anita_p  a saf:CustomerRelationship ; saf:party saf:cust_anita_p ; saf:validFrom "2024-07-01"^^xsd:date .
+saf:cr_ravi     a saf:CustomerRelationship ; saf:party saf:tech_ravi ;    saf:validFrom "2026-11-14"^^xsd:date .
+saf:cr_cafe_301 a saf:CustomerRelationship ; saf:party saf:org_cafe_301 ; saf:validFrom "2026-09-01"^^xsd:date .
+
+# ---- duty roster: who is on duty on which day
+saf:duty_301 a saf:DutyAssignment ; saf:party saf:tech_ravi ;  saf:onDate "2026-11-30"^^xsd:date .
+saf:duty_302 a saf:DutyAssignment ; saf:party saf:tech_meera ; saf:onDate "2026-12-01"^^xsd:date .
+
+# ---- one fridge, two service-system records, one compressor swap (visit_303, 27 October 2026)
+saf:FL340-2291    saf:serial "FL340-2291" .
+svc:asset_2291_a  a saf:Appliance ; saf:serial "FL340-2291" ; saf:compressorSerial "C2291-A" .
+svc:asset_2291_b  a saf:Appliance ; saf:serial "FL340-2291" ; saf:compressorSerial "C2291-B" .
+saf:W-std-2291    svc:coversAsset svc:asset_2291_a .
+saf:comp_2291_a a saf:Compressor ; saf:serial "C2291-A" .
+saf:comp_2291   a saf:Compressor ; saf:serial "C2291-B" .
+saf:inst_301 a saf:PartInstallation ; saf:part saf:comp_2291_a ; saf:whole saf:FL340-2291 ;
+    saf:validFrom "2025-03-10"^^xsd:date ; saf:validUntil "2026-10-26"^^xsd:date .
+saf:inst_302 a saf:PartInstallation ; saf:part saf:comp_2291 ; saf:whole saf:FL340-2291 ;
+    saf:validFrom "2026-10-27"^^xsd:date ; saf:byVisit saf:visit_303 .
+
+# ---- tickets (ticket_101 is on the reference sheet: FL340-2291, fault F12)
+saf:ticket_101 saf:faultCode "F12" ; saf:opened "2026-11-30"^^xsd:date ; svc:forAsset svc:asset_2291_b .
+saf:ticket_301 a saf:ServiceTicket ; saf:faultCode "F12" ; saf:opened "2026-06-11"^^xsd:date ; svc:forAsset svc:asset_2291_a .
+saf:ticket_302 a saf:ServiceTicket ; saf:faultCode "F12" ; saf:opened "2026-10-19"^^xsd:date ; svc:forAsset svc:asset_2291_a .
+saf:visit_301 saf:forTicket saf:ticket_301 ; saf:onDate "2026-06-12"^^xsd:date .
+saf:visit_303 saf:forTicket saf:ticket_302 ; saf:onDate "2026-10-27"^^xsd:date .
+saf:ticket_304 a saf:ServiceTicket ; saf:concerns saf:AW7-0817 ; saf:faultCode "E21" ; saf:opened "2026-11-12"^^xsd:date .
+saf:st_304a a saf:StatusAssignment ; saf:ticket saf:ticket_304 ; saf:status saf:Open ;   saf:validFrom "2026-11-12"^^xsd:date .
+saf:st_304b a saf:StatusAssignment ; saf:ticket saf:ticket_304 ; saf:status saf:Closed ; saf:validFrom "2026-11-20"^^xsd:date .
+saf:st_304c a saf:StatusAssignment ; saf:ticket saf:ticket_304 ; saf:status saf:Open ;   saf:validFrom "2026-11-30"^^xsd:date .
+
+# ---- a consignment of six igniters for FlameLine hobs (the lot is a collection, not a component)
+saf:lot_301 a saf:PartsLot ; saf:name "lot 301: six igniters" .
+saf:ign_301 a saf:Igniter ; saf:memberOf saf:lot_301 .  saf:ign_302 a saf:Igniter ; saf:memberOf saf:lot_301 .
+saf:ign_303 a saf:Igniter ; saf:memberOf saf:lot_301 .  saf:ign_304 a saf:Igniter ; saf:memberOf saf:lot_301 .
+saf:ign_305 a saf:Igniter ; saf:memberOf saf:lot_301 .  saf:ign_306 a saf:Igniter ; saf:memberOf saf:lot_301 .

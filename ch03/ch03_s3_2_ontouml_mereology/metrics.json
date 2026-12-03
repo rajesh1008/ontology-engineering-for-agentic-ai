@@ -1,0 +1,22 @@
+{
+  "part_a": {
+    "valve_componentOf_fridge": true,
+    "igniter_memberOf_warehouse": false,
+    "arm_in_team": false,
+    "self_proper_part_rejected": true
+  },
+  "part_b": {
+    "orphan_hermit_consistent": true,
+    "orphan_shacl_conforms": false,
+    "quality_migration_rejected": true
+  },
+  "part_c": {
+    "owl_triples": 86,
+    "anita_customer_party": true,
+    "phase_overlap_rejected": true,
+    "dual_kind_rejected": true,
+    "shacl_clean_conforms": true,
+    "shacl_bad_conforms": false,
+    "shacl_bad_violations": 2
+  }
+}

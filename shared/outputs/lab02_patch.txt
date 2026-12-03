@@ -1,0 +1,20 @@
+Ontology 0.3.0 -> 0.4.0: 5 removed, 158 added
+   - <https://example.org/saffron> rdfs:label "Saffron Appliances service ontology"
+   - <https://example.org/saffron> owl:versionInfo "0.3.0"
+   - saf:WashingMachine skos:topConceptOf saf:CategoryScheme
+   - saf:validFrom rdfs:domain saf:Warranty
+   - saf:validUntil rdfs:domain saf:Warranty
+Shapes patch 0.4.1: 7 triples removed, 7 added, 151 unchanged
+   - _:cb4d83ed908935a5e6e771296703153998c2dc39a9220777ec51bd75c6554c01142 sh:datatype xsd:string
+   - _:cb4d83ed908935a5e6e771296703153998c2dc39a9220777ec51bd75c6554c01142 sh:maxCount "1"^^xsd:integer
+   - _:cb4d83ed908935a5e6e771296703153998c2dc39a9220777ec51bd75c6554c01142 sh:message "Serial number must look like FL340-2291."
+   - _:cb4d83ed908935a5e6e771296703153998c2dc39a9220777ec51bd75c6554c01142 sh:minCount "1"^^xsd:integer
+   - _:cb4d83ed908935a5e6e771296703153998c2dc39a9220777ec51bd75c6554c01142 sh:path <https://example.org/saffron#serialNumber>
+   - _:cb4d83ed908935a5e6e771296703153998c2dc39a9220777ec51bd75c6554c01142 sh:pattern "^[A-Z0-9]+-[0-9]{4}$"
+   + _:cb45ebad30de305eac928b515247055a4cc36c798b66138fe0d9e6321b67c38dbe4 sh:datatype xsd:string
+   + _:cb45ebad30de305eac928b515247055a4cc36c798b66138fe0d9e6321b67c38dbe4 sh:maxCount "1"^^xsd:integer
+   + _:cb45ebad30de305eac928b515247055a4cc36c798b66138fe0d9e6321b67c38dbe4 sh:message "Serial number must look like FL340-2291 (or SN-441 for legacy FlameLine units)."
+   + _:cb45ebad30de305eac928b515247055a4cc36c798b66138fe0d9e6321b67c38dbe4 sh:minCount "1"^^xsd:integer
+   + _:cb45ebad30de305eac928b515247055a4cc36c798b66138fe0d9e6321b67c38dbe4 sh:path <https://example.org/saffron#serialNumber>
+   + _:cb45ebad30de305eac928b515247055a4cc36c798b66138fe0d9e6321b67c38dbe4 sh:pattern "^([A-Z0-9]+-[0-9]{4}|SN-[0-9]{3})$"
+Patched shapes, conforms (warnings and infos allowed): True

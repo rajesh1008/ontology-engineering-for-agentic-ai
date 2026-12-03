@@ -1,0 +1,38 @@
+Step 1 - loaded 47,031 nodes, 2,250,197 edges in 25 s
+   metagraph: 11 node types, 24 edge types
+
+Step 2 - identifiers come from ontologies and registries:
+   Disease              {'DOID': 137}
+   Compound             {'DB': 1552}
+   Gene                 {'numeric (Entrez Gene)': 20945}
+   Anatomy              {'UBERON': 402}
+   Biological Process   {'GO': 11381}
+   Side Effect          {'C0': 4969, 'C1': 582}
+   Symptom              {'D0': 438}
+   Pharmacologic Class  {'N0': 345}
+   edges per type (selected): {'CtD': 755, 'CpD': 390, 'CbG': 11571, 'DaG': 12623, 'CrC': 6486, 'DrD': 543, 'GpBP': 559504, 'GiG': 147164}
+
+Step 3 - where edges come from (top sources):
+   CtD: {'PharmacotherapyDB': 755}
+   DaG: {'DisGeNET': 5765, 'DISEASES': 3200, 'DISEASES,DisGeNET': 828, 'GWAS Catalog': 799}
+   CbG: {'DrugBank (enzyme)': 3136, 'DrugBank (target)': 2869, 'DrugBank (transporter)': 1468, 'ChEMBL': 812}
+   node licences: {'CC0 1.0': 21603, 'CC BY 4.0': 17309, 'CC BY-NC-SA 4.0': 5734, 'CC BY-NC 4.0': 1552, 'CC BY 3.0': 833}
+
+Step 4 - multiple sclerosis (DOID:2377): 11 compounds treat it, 22 palliate it, 150 associated genes
+
+Step 5 - metapath CbGaD: 262 compounds have at least one path; AUROC for known treatments  PC 0.73  DWPC 0.74
+   top 6 by PC  : Glucosamine (3 paths, DWPC 0.029, binds 6 genes); Ergocalciferol (3 paths, DWPC 0.075, binds 7 genes); Calcidiol (3 paths, DWPC 0.105, binds 3 genes); Nateglinide (2 paths, DWPC 0.009, binds 18 genes); Ramipril (2 paths, DWPC 0.021, binds 4 genes); Perindopril (2 paths, DWPC 0.019, binds 5 genes)
+   top 6 by DWPC: Calcidiol (3 paths, DWPC 0.105, binds 3 genes); Ergocalciferol (3 paths, DWPC 0.075, binds 7 genes); Raltegravir (1 paths, DWPC 0.066, binds 2 genes); Alfacalcidol (2 paths, DWPC 0.063, binds 3 genes); S-Adenosylmethionine (1 paths, DWPC 0.056, binds 9 genes); Calcipotriol (2 paths, DWPC 0.056, binds 3 genes)
+   known treatments with a path: 7/11  Azathioprine, Betamethasone (0.008), Cladribine (0.015), Dexamethasone (0.005), Fingolimod (0.054), Methotrexate (0.001), Methylprednisolone, Mitoxantrone, Prednisolone, Prednisone (0.002), Triamcinolone (0.006)
+
+Step 5 - metapath CrCtD: 47 compounds have at least one path; AUROC for known treatments  PC 0.72  DWPC 0.71
+   top 6 by PC  : Fludrocortisone (6, 0.072); Fluprednidene Acetate (6, 0.075); Hydrocortisone (6, 0.065); Testolactone (6, 0.089); Rimexolone (6, 0.069); Fluocortolone (6, 0.078)
+   top 6 by DWPC: Adenine (1, 0.121); Abacavir (1, 0.096); Testolactone (6, 0.089); Fluocortolone (6, 0.078); Fluprednidene Acetate (6, 0.075); Entecavir (1, 0.073)
+   known treatments with a path: 5/11  Azathioprine, Betamethasone (0.063), Cladribine, Dexamethasone (0.037), Fingolimod, Methotrexate, Methylprednisolone (0.013), Mitoxantrone, Prednisolone (0.023), Prednisone (0.050), Triamcinolone
+
+Step 5 - metapath CtDrD: 1 compounds have at least one path; AUROC for known treatments  PC 0.50  DWPC 0.50
+   top 6 by PC  : Riluzole (1, 1.000)
+   top 6 by DWPC: Riluzole (1, 1.000)
+   known treatments with a path: 0/11  Azathioprine, Betamethasone, Cladribine, Dexamethasone, Fingolimod, Methotrexate, Methylprednisolone, Mitoxantrone, Prednisolone, Prednisone, Triamcinolone
+
+(27 s)

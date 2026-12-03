@@ -1,0 +1,31 @@
+schema.org: 939 classes, 1538 properties; Saffron terms judged in Chapter 104: 22
+
+   class    saf:ProductModel    -> schema:ProductModel               1.00   agrees
+   class    saf:Appliance       -> schema:Place                      0.71   reviewed: IndividualProduct
+   class    saf:Part            -> schema:Park                       0.75   reviewed: Product
+   class    saf:Warranty        -> schema:WarrantyScope              0.73   reviewed: WarrantyPromise
+   property saf:name            -> schema:name                       1.00   agrees
+   property saf:hasCategory     -> schema:hasCategoryCode            0.83   reviewed: category
+   property saf:serialNumber    -> schema:serialNumber               1.00   agrees
+   property saf:ofModel         -> schema:model                      0.77   agrees
+   property saf:purchaseDate    -> schema:purchaseDate               1.00   agrees
+   property saf:partNumber      -> schema:reportNumber               0.83   reviewed: mpn
+   property saf:fitsModel       -> schema:model                      0.67   reviewed: isAccessoryOrSparePartFor
+   property saf:coveredBy       -> schema:geoCoveredBy               0.83   reviewed: warranty
+   property saf:coversWorkType  -> schema:permissionType             0.58   reviewed: warrantyScope
+   property saf:validFrom       -> schema:validFrom                  1.00   agrees
+   property saf:validUntil      -> schema:validUntil                 1.00   reviewed: validThrough
+   property saf:owns            -> schema:owns                       1.00   no reviewed match
+   property saf:ownedBy         -> schema:readBy                     0.67   no reviewed match
+   property saf:raisedBy        -> schema:issuedBy                   0.78   no reviewed match
+   property saf:concerns        -> schema:founders                   0.62   no reviewed match
+   property saf:plan            -> schema:slogan                     0.60   no reviewed match
+   property saf:status          -> schema:status                     1.00   no reviewed match
+   property saf:docPath         -> schema:depth                      0.62   no reviewed match
+
+   threshold 1.0: proposals  8; correct  5; precision 0.62; recall 0.33 (of 15 reviewed mappings)
+   threshold 0.8: proposals 11; correct  5; precision 0.45; recall 0.33 (of 15 reviewed mappings)
+   threshold 0.6: proposals 21; correct  6; precision 0.29; recall 0.40 (of 15 reviewed mappings)
+
+   confident but wrong (score >= 0.8, disagrees with the review): [('hasCategory', 'hasCategoryCode'), ('partNumber', 'reportNumber'), ('coveredBy', 'geoCoveredBy'), ('validUntil', 'validUntil'), ('owns', 'owns'), ('status', 'status')]
+   reviewed mappings the matcher never ranks first: [('Appliance', 'IndividualProduct'), ('Part', 'Product'), ('Warranty', 'WarrantyPromise'), ('hasCategory', 'category'), ('partNumber', 'mpn'), ('fitsModel', 'isAccessoryOrSparePartFor'), ('coveredBy', 'warranty'), ('coversWorkType', 'warrantyScope'), ('validUntil', 'validThrough')]

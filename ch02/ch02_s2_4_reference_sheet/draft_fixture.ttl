@@ -1,0 +1,7 @@
+@prefix saf: <https://example.org/saffron#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+# A draft fixture for a new exercise, written from memory (deliberately wrong in three places).
+saf:cust_anita_k a saf:Customer ; saf:name "Anita Sharma" ; saf:owns saf:FL340-2291 .
+saf:FL340-2291 a saf:Refrigerator ; saf:ofModel saf:FrostLine340 ; saf:coveredBy saf:W-std-2291 .
+saf:W-std-2291 a saf:StandardWarranty ; saf:validFrom "2025-03-10"^^xsd:date ; saf:validUntil "2027-03-10"^^xsd:date .
+saf:ticket_103 a saf:ServiceTicket ; saf:status "open" ; saf:concerns saf:FL340-2290 .

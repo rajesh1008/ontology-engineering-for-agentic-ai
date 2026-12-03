@@ -1,0 +1,35 @@
+# Chapter 107 teaching data: a FICTIONAL public-sector investigations desk.
+# No real agency, case, person or contractor. Not a procedure for any real investigation.
+@prefix d:   <https://example.org/desk#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+d:CaseType_Contractor a d:CaseType ; d:label "contractor complaint" ;
+  d:cq d:cq1, d:cq2, d:cq3, d:cq4, d:cq5 .
+d:cq1 d:text "Which contractor is the subject?"           ; d:ask "ASK { ?case d:subject ?c . ?c a d:Contractor }" .
+d:cq2 d:text "Which site is affected?"                    ; d:ask "ASK { ?case d:site ?s }" .
+d:cq3 d:text "Is there an accepted inspection event?"     ; d:ask "ASK { ?e a d:Inspection ; d:onCase ?case ; d:status 'accepted' }" .
+d:cq4 d:text "Is the permit status for the site recorded?"; d:ask "ASK { ?case d:site ?s . ?s d:permitStatus ?p }" .
+d:cq5 d:text "Has the complainant been contacted?"        ; d:ask "ASK { ?e a d:Contact ; d:onCase ?case }" .
+
+d:C19 a d:Contractor ; d:name "Riverside Builders" .
+d:C23 a d:Contractor ; d:name "Riverside Build Co" .
+d:site12 a d:Site ; d:name "Site 12, Ward 4" .
+d:site30 a d:Site ; d:name "Site 30, Ward 7" ; d:permitStatus "expired" .
+
+d:K101 a d:Case ; d:type d:CaseType_Contractor ; d:subject d:C19 ; d:site d:site12 ; d:status "open" ; d:opened "2026-10-02"^^xsd:date ; d:marking "official" .
+d:K102 a d:Case ; d:type d:CaseType_Contractor ; d:subject d:C19 ; d:site d:site12 ; d:status "closed" ; d:opened "2026-06-11"^^xsd:date ; d:marking "official" .
+d:K103 a d:Case ; d:type d:CaseType_Contractor ; d:subject d:C19 ; d:site d:site30 ; d:status "open" ; d:opened "2026-11-05"^^xsd:date ; d:marking "official" .
+d:K207 a d:Case ; d:type d:CaseType_Contractor ; d:subject d:C23 ; d:site d:site30 ; d:status "open" ; d:opened "2026-11-12"^^xsd:date ; d:marking "restricted" .
+
+d:ev1 a d:Inspection ; d:onCase d:K101 ; d:status "proposed" ; d:on "2026-10-20"^^xsd:date .
+d:ev2 a d:Inspection ; d:onCase d:K102 ; d:status "accepted" ; d:on "2026-06-20"^^xsd:date .
+d:ev3 a d:Contact    ; d:onCase d:K101 ; d:on "2026-10-05"^^xsd:date .
+
+# identity: one proposal under review, nothing accepted
+d:pl1 a d:ProposedLink ; d:left d:C19 ; d:right d:C23 ; d:evidence "similar names; same trade licence prefix" ; d:status "in review" .
+
+# documents with case and marking metadata
+d:m1 a d:Memo ; d:onCase d:K101 ; d:marking "official"   ; d:date "2026-10-03"^^xsd:date ; d:text "Complaint received about Riverside Builders at Site 12: scaffolding left unsecured over a footpath." .
+d:m2 a d:Memo ; d:onCase d:K101 ; d:marking "official"   ; d:date "2026-10-21"^^xsd:date ; d:text "Inspector visited Site 12; draft inspection notes pending review. Riverside Builders foreman present." .
+d:m3 a d:Memo ; d:onCase d:K102 ; d:marking "official"   ; d:date "2026-06-21"^^xsd:date ; d:text "Closed: Riverside Builders corrected scaffolding at Site 12 after inspection." .
+d:m4 a d:Memo ; d:onCase d:K207 ; d:marking "restricted" ; d:date "2026-11-13"^^xsd:date ; d:text "Restricted: Riverside Build Co at Site 30 is subject of a separate enquiry about permits and scaffolding." .

@@ -1,0 +1,90 @@
+Step 1 - server: saffron-ontology 0.4.0
+  tool define_term            readOnly=True idempotent=True destructive=None output_schema=yes
+  tool applicable_bulletins   readOnly=True idempotent=True destructive=None output_schema=yes
+  tool check_eligibility      readOnly=True idempotent=True destructive=None output_schema=yes
+  tool find_eligible_technicians readOnly=True idempotent=True destructive=None output_schema=yes
+  tool book_visit             readOnly=False idempotent=True destructive=False output_schema=yes
+  book_visit inputs: {'ticket_id': '^ticket_\\d{3}$', 'technician_id': '^tech_[a-z]+$', 'visit_date': 'string', 'requested_by': 'string', 'customer_consent_recorded': 'boolean'} required: ['ticket_id', 'technician_id', 'visit_date', 'requested_by']
+Step 2 - resources: ['saffron://ontology/version', 'saffron://cq/registry', 'saffron://audit/recent']
+  templates: ['saffron://ontology/classes/{name}']
+  read saffron://ontology/version:
+    {
+      "ontology": "https://example.org/saffron",
+      "version": "0.4.0",
+      "fingerprint": "da5390a7bc3c"
+    }
+  read saffron://ontology/classes/Certification:
+    # Certification
+    A dated record that a technician may perform one kind of work, issued by a named body.
+    
+    Parents: none
+    
+    Properties:
+    - holder -> Technician
+    - issuer -> string
+    - scope -> Concept
+  read saffron://cq/registry:
+    - id: CQ1
+      question: Which technicians may attend ticket 102 (model certified, city served)?
+    - id: CQ2
+      question: Which technicians hold a gas certification that is valid on 2026-12-03?
+    - id: CQ3
+      question: Is Asha's hob (SN-441) covered for gas interventions on 2026-12-03?
+    - id: CQ4
+      question: Which open tickets concern an appliance whose warranty has expired by
+        the day it was opened?
+    - id: CQ5
+      question: Which current service bulletins address fault G03 on the Flam
+  read saffron://ontology/classes/VIPCustomer -> error: No class named 'VIPCustomer' in Saffron 0.4.0.
+Step 3 - prompts: ['explain_refusal']
+  customer prompt: Write two friendly sentences to the customer about ticket ticket_103. Do not mention internal rules, certificates or staff names. Say we are arranging a qualified technician and will confirm a time to
+Step 4 - calls:
+  > define_term(term='Warranty')
+    {"term": "Warranty", "found": true, "iri": "https://example.org/saffron#Warranty", "definition": "A promise to repair an appliance free of charge between two dates.", "did_you_mean": []}
+  > define_term(term='warrenty')
+    {"term": "warrenty", "found": false, "iri": null, "definition": null, "did_you_mean": ["warranty", "party"]}
+  > applicable_bulletins(serial_number='SN-441', fault_code='G03')
+    {"result": [{"id": "SB-11", "title": "FlameLine GH-200 igniter replacement (current)", "issued": "2026-06-30", "replaces": "SB-03"}]}
+  > applicable_bulletins(serial_number='SN-999', fault_code='G03')
+    ERROR: Error executing tool applicable_bulletins: UNKNOWN_SERIAL: no appliance with serial SN-999. Ask the customer to re-read the label.
+  > check_eligibility(ticket_id='ticket_103', technician_id='tech_dev', visit_date='2026-12-03')
+    {"ticket_id": "ticket_103", "technician_id": "tech_dev", "visit_date": "2026-12-03", "eligible": false, "reasons": ["Technician tech_dev needs a GasIntervention certification valid on 2026-12-03; none found."], "warnings": []}
+  > check_eligibility(ticket_id='ticket_103', technician_id='tech_meera', visit_date='2026-12-03')
+    {"ticket_id": "ticket_103", "technician_id": "tech_meera", "visit_date": "2026-12-03", "eligible": true, "reasons": [], "warnings": []}
+  > book_visit(ticket_id="ticket_103' OR 1=1", technician_id='tech_meera', visit_date='2026-12-03')
+    ERROR: Error executing tool book_visit: 1 validation error for book_visitArguments
+ticket_id
+  String should match pattern '^ticket_\d{3}$' [type=string_pattern_mismatch, input_value="ticket_103' OR 1=1", in
+  > book_visit(ticket_id='ticket_103', technician_id='tech_meera', visit_date='3rd December')
+    ERROR: Error executing tool book_visit: 1 validation error for book_visitArguments
+visit_date
+  Input should be a valid date or datetime, invalid character in year [type=date_from_datetime_parsing, input_val
+  > book_visit(ticket_id='ticket_103', technician_id='tech_dev', visit_date='2026-12-03')
+    {"status": "REFUSED", "customer_message": "We are arranging a qualified technician and will confirm a time with you today.", "supervisor_note": "Refused ticket_103 with tech_dev on 2026-12-03: Technician tech_dev needs a GasIntervention certification valid on 2026-12-03; none found.", "audit_id": null}
+  > book_visit(ticket_id='ticket_103', technician_id='tech_meera', visit_date='2026-12-03')
+    {"status": "BOOKED", "customer_message": "Your technician visit is booked for 03 December 2026.", "supervisor_note": "Meera Joshi booked for ticket_103 on 2026-12-03.", "audit_id": "act_b43820ca"}
+  > book_visit(ticket_id='ticket_103', technician_id='tech_meera', visit_date='2026-12-03')
+    {"status": "ALREADY_BOOKED", "customer_message": "Your visit is already booked.", "supervisor_note": "Duplicate request ignored for visit_ticket_103_tech_meera_2026-12-03.", "audit_id": null}
+  > book_visit(ticket_id='ticket_124', technician_id='tech_sunil', visit_date='2026-12-03')
+    {"status": "NEEDS_CONSENT", "customer_message": "This repair is not covered by your warranty. We need your written consent to the charge before we book.", "supervisor_note": "Chargeable work: No active warranty covers RefrigerantHandling on 2026-12-03: the visit is chargeable and needs written consent.", "audit_id": null}
+  > book_visit(ticket_id='ticket_124', technician_id='tech_sunil', visit_date='2026-12-03', customer_consent_recorded=True)
+    {"status": "BOOKED", "customer_message": "Your technician visit is booked for 03 December 2026.", "supervisor_note": "Sunil Patil booked for ticket_124 on 2026-12-03.", "audit_id": "act_ef818da8"}
+Step 5 - a ticket nobody can take (ticket_109, gas work in Nagpur):
+    eligible technicians: none -> escalate to a supervisor; do not book
+Step 6 - audit:
+    @prefix prov: <http://www.w3.org/ns/prov#> .
+    @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+    @prefix saf: <https://example.org/saffron#> .
+    @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+    
+    saf:act_b43820ca a prov:Activity ;
+        prov:endedAtTime "2026-11-28T02:28:49+00:00"^^xsd:dateTime ;
+        prov:generated saf:visit_ticket_103_tech_meera_2026-12-03 ;
+        prov:wasAssociatedWith "agent:desk-bot for user:asha" ;
+        saf:ontologyVersion "0.4.0+da5390a7bc3c" .
+    
+    saf:act_ef818da8 a prov:Activity ;
+        rdfs:comment "Customer consent recorded: No active warranty covers RefrigerantHandling on 2026-12-03: the visit is chargeable and needs written consent." ;
+        prov:endedAtTime "2026-11-28T02:28:52+00:00"^^xsd:dateTime ;
+        prov:generated saf:visit_ticket_124_tech_sunil_2026-12-03 ;
+        prov:wasAssociatedWith "agent:desk-bot" ;

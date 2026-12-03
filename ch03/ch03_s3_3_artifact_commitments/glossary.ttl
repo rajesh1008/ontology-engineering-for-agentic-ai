@@ -1,0 +1,18 @@
+@prefix saf:  <https://example.org/saffron#> .
+@prefix gl:   <https://example.org/saffron-glossary#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+# A service-desk glossary: terms and agreed definitions in English (fictional teaching data).
+# Two defects are planted for Part D: a circular definition (Visit) and two preferred labels in one language (Warranty).
+gl:Glossary a skos:ConceptScheme ; skos:prefLabel "Service-desk glossary"@en .
+gl:customer a skos:Concept ; skos:inScheme gl:Glossary ; skos:prefLabel "customer"@en ;
+    skos:definition "A party that, on a given date, has bought a Saffron appliance or holds cover on one."@en .
+gl:warranty a skos:Concept ; skos:inScheme gl:Glossary ; skos:prefLabel "warranty"@en , "guarantee"@en ;
+    skos:definition "A promise by Saffron to repair one appliance free of charge between two dates."@en .
+gl:in_force a skos:Concept ; skos:inScheme gl:Glossary ; skos:prefLabel "in force"@en ;
+    skos:definition "Said of a warranty on a date that falls between its start and end dates, both included."@en .
+gl:ticket a skos:Concept ; skos:inScheme gl:Glossary ; skos:prefLabel "service ticket"@en ;
+    skos:definition "A record of one request to fix a problem with one appliance."@en .
+gl:visit a skos:Concept ; skos:inScheme gl:Glossary ; skos:prefLabel "visit"@en ;
+    skos:definition "A visit by a technician."@en .
+gl:closed a skos:Concept ; skos:inScheme gl:Glossary ; skos:prefLabel "closed"@en ;
+    skos:definition "Said of a ticket on which no further work is planned."@en .

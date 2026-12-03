@@ -1,0 +1,8 @@
+# Test data written from the story's own example (fictional): visit V-881, a GH200 gas repair at Anita's flat.
+@prefix saf: <https://example.org/saffron#> .
+saf:visit_881 a saf:ServiceVisit ; saf:workType saf:GasIntervention ; saf:assignedTo saf:tech_ravi .   # what the booking system recorded
+saf:p1 a saf:VisitParticipation ; saf:participant saf:tech_meera ; saf:inRole saf:LeadTechnician ; saf:atVisit saf:visit_881 .
+saf:p2 a saf:VisitParticipation ; saf:participant saf:tech_ravi  ; saf:inRole saf:Trainee        ; saf:atVisit saf:visit_881 .
+saf:p3 a saf:VisitParticipation ; saf:participant saf:cust_anita ; saf:inRole saf:Householder    ; saf:atVisit saf:visit_881 .
+saf:tech_meera a saf:Technician . saf:tech_ravi a saf:Technician . saf:cust_anita a saf:Customer .
+saf:cert_C91 saf:holder saf:tech_meera ; saf:scope saf:GasIntervention .

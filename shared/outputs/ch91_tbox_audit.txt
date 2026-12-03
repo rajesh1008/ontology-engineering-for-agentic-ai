@@ -1,0 +1,13 @@
+ch91_tbox_audit — official TBox checklist on saffron-core.ttl, without Protégé
+triples: 298
+owl:versionInfo: [rdflib.term.Literal('0.4.0')]
+owl:imports: 0 (none — a 0.4.0 measured fact)
+owl:Class (and rdfs:Class): 13
+object properties: 22; datatype properties: 13; annotation properties: 0
+owl:NamedIndividual: 0
+punning IRIs (more than one of class/property/individual): 0
+classes+properties: 48; with no rdfs:label or skos:prefLabel: 0; with no rdfs:comment or skos:definition: 34
+  unlabelled sample: []
+  undefined sample (first 12 of 34): ['addressesFault', 'appliesToModel', 'assignedTo', 'attends', 'certifiedFor', 'concerns', 'coveredBy', 'coversWorkType', 'docPath', 'fitsModel', 'hasCategory', 'hasFault']
+owl:deprecated assertions: 0
+A Protégé tour that does not tick these counts has not yet inspected the official file, however carefully the GUI was clicked.

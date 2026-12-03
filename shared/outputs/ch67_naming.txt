@@ -1,0 +1,4 @@
+pack/saffron-core.ttl: 13 classes, 35 properties, 12 findings
+  rule 3 embeds class name (8): appliesToModel contains ProductModel (head noun 'model'); fitsModel contains ProductModel (head noun 'model'); ofModel contains ProductModel (head noun 'model'); partNumber contains Part; recommendsPart contains Part; replacedPart contains Part; servesCity contains City; visitDate contains ServiceVisit (head noun 'visit')
+  rule 4 relationship not named as a verb (3): holder; ofModel; scope
+  rule 5 label differs from name (1): docPath / label 'document path'

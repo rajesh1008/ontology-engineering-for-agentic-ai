@@ -1,0 +1,22 @@
+# Chapter 72, mapping v2: identity through crosswalk tables, normalisation in an R2RML view (rr:sqlQuery).
+# Unknown serials and fault codes produce NO triple (a NULL in R2RML yields nothing); the checks report them.
+@prefix rr:  <http://www.w3.org/ns/r2rml#> .
+@prefix saf: <https://example.org/saffron#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+<#TicketMap> a rr:TriplesMap ;
+  rr:logicalTable [ rr:sqlQuery """
+    SELECT 'ticket_' || SUBSTR(t.ticket, 3)      AS tid,
+           a.local                                AS unit,
+           f.local                                AS fault,
+           t.customer                             AS customer,
+           LOWER(TRIM(t.status))                  AS status,
+           CASE WHEN t.opened GLOB '[0-9][0-9][0-9][0-9]-[0-9][0-9]-[0-9][0-9]' THEN t.opened END AS opened
+    FROM tickets t
+    LEFT JOIN appliance_xwalk a ON a.serial   = UPPER(TRIM(t.serial))
+    LEFT JOIN fault_xwalk     f ON f.notation = UPPER(TRIM(t.fault)) """ ] ;
+  rr:subjectMap [ rr:template "https://example.org/saffron#{tid}" ; rr:class saf:ServiceTicket ] ;
+  rr:predicateObjectMap [ rr:predicate saf:concerns ; rr:objectMap [ rr:template "https://example.org/saffron#{unit}" ] ] ;
+  rr:predicateObjectMap [ rr:predicate saf:raisedBy ; rr:objectMap [ rr:template "https://example.org/saffron#{customer}" ] ] ;
+  rr:predicateObjectMap [ rr:predicate saf:hasFault ; rr:objectMap [ rr:template "https://example.org/saffron#{fault}" ] ] ;
+  rr:predicateObjectMap [ rr:predicate saf:status   ; rr:objectMap [ rr:column "status" ] ] ;
+  rr:predicateObjectMap [ rr:predicate saf:openedOn ; rr:objectMap [ rr:column "opened" ; rr:datatype xsd:date ] ] .

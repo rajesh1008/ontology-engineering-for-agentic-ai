@@ -1,0 +1,4 @@
+foundation,namespace,license_in_file,status,evidence
+BFO 2020,http://purl.obolibrary.org/obo/BFO_,https://creativecommons.org/licenses/by/4.0/,verified,dct:license on the ontology header of vendor/bfo-core.ttl
+DUL 3.34,http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#,,unverified,no license triple in the file; catalog page says Licensing: stub (Section 20.5 lab record)
+gUFO 1.0.0,http://purl.org/nemo/gufo#,https://creativecommons.org/licenses/by/4.0/legalcode,verified,dct:license on the ontology header of vendor/gufo.ttl

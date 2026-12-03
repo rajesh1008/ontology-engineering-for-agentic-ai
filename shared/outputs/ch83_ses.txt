@@ -1,0 +1,28 @@
+1. The family (unpruned)
+   Appliance       aspect Appliance-serviceDec         -> Identity, Coverage, History
+   Appliance       aspect Appliance-partsDec           -> Identity, BillOfMaterials
+   Appliance       aspect Appliance-commercialDec      -> Identity, Coverage, Price
+   gasHob          aspect gasHob-Dec                   -> GasSafety
+   Coverage        aspect Coverage-policyDec           -> Warranty, ServicePlan
+   History         aspect History-Dec                  -> Visits
+   Visits          aspect Visits-Dec                   -> Visit
+   BillOfMaterials aspect BillOfMaterials-Dec          -> Parts
+   Parts           aspect Parts-Dec                    -> Part
+   Appliance       specialization Appliance-categorySpec -> refrigerator | washer | gasHob
+   variables across the whole family: 16
+
+2. Axiom check on the family: no violations
+   Axiom check on labs/ch83/bad.ses.txt:
+    - strict hierarchy: 'Part' recurs on path Part > Part
+    - uniformity: 'Identity' has different variables in different places: [('-', ['serialNumber']), ('commercial', ['serialNumber', 'listPrice'])]
+    - valid brothers: 'Identity' appears 2 times under aspect Appliance-Dec
+
+3. Pruning under pragmatic frames
+   frame 'book a visit (booking agent)': 12 of 16 variables -> lastInspection, certificationRequired, serialNumber, model, purchaseDate, validFrom, validUntil, planCode, renewalDate, visitDate, technician, faultCode
+      not visible to this frame: listPrice, margin, partNumber, unitCost
+   frame 'quote a repair (parts desk)': 5 of 16 variables -> serialNumber, model, purchaseDate, partNumber, unitCost
+      not visible to this frame: certificationRequired, faultCode, lastInspection, listPrice, margin, planCode, renewalDate, technician, validFrom, validUntil, visitDate
+
+4. Constrained pruning: rules the pruner must obey
+   booking frame as designed: ok: GasSafety (with certificationRequired) must be in the slice; ok: no cost or margin data in a customer-facing slice
+   booking frame pointed at the commercial aspect: ok: GasSafety (with certificationRequired) must be in the slice; VIOLATED: no cost or margin data in a customer-facing slice

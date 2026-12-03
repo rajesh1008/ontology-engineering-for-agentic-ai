@@ -1,0 +1,5 @@
+Party and (owns some Appliance): 23  e.g. ['cust_aarav', 'cust_anita', 'cust_asha', 'cust_bhavna', 'cust_chetan', 'cust_deepa']
+Technician and (certifiedFor value FrostLine340): 4  e.g. ['tech_imran', 'tech_meera', 'tech_ravi', 'tech_tara']
+Warranty and not ExtendedWarranty: 0
+Warranty: 32  e.g. ['w_0817', 'w_1117', 'w_1494', 'w_1780', 'w_19', 'w_1949']
+SPARQL, closed world: Warranty and not ExtendedWarranty: 31

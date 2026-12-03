@@ -1,0 +1,20 @@
+# A schema.org *profile* for Saffron's outward product markup (Chapter 104).
+# Direction: Saffron (official) -> schema.org (published). Nothing here is read back into the Saffron graph.
+classes:
+  ProductModel: ProductModel
+  Appliance: IndividualProduct
+  Part: Product
+  Warranty: WarrantyPromise
+properties:            # saf property: [schema.org property, value kind]
+  name: [name, literal]
+  hasCategory: [category, label]
+  serialNumber: [serialNumber, literal]
+  ofModel: [model, link]
+  purchaseDate: [purchaseDate, literal]
+  partNumber: [mpn, literal]
+  fitsModel: [isAccessoryOrSparePartFor, link]
+  coveredBy: [warranty, link]
+  coversWorkType: [warrantyScope, label]
+  validFrom: [validFrom, literal]
+  validUntil: [validThrough, literal]
+not_published: [owns, ownedBy, raisedBy, concerns, plan, status, docPath]

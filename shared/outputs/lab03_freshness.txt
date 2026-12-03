@@ -1,0 +1,13 @@
+C1 who is a Party? (raw graph 1382 triples; RL closure 2904 triples, built in 0.38s)
+   asserted type only, raw graph                    0  (66 ms)
+   subclass path at query time                     32  (2 ms)
+   subclass + domain/range rewrite at query time   33  (41 ms)
+   materialised RL closure                         33  (2 ms)
+C2 after adding cust_ravi (livesIn, owns; no type):
+   query-time rewrite on raw graph                34
+   materialised graph, not yet recomputed          33  <- stale
+   materialised graph, recomputed in 0.34s         34
+C3 after deleting Anita's stated facts:
+   query-time rewrite on raw graph                33
+   materialised graph, deleted + re-expanded       34  (Anita still a Party: True)
+   closure rebuilt from the changed sources        33  (in 0.34s)

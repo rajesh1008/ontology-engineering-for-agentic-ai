@@ -1,0 +1,14 @@
+Process 1-2: 12 seed terms, 11 linked, unlinked: ['Service ticket']
+   linked types that do not exist in this schema.org release: []
+Process 3: paths to the root give a skeleton of 17 of 939 schema.org types:
+   AdministrativeArea, Article, Certification, City, CreativeWork, DefinedTerm, Event, IndividualProduct, Intangible, Person, Place, Product, ProductModel, StructuredValue, TechArticle, Thing, WarrantyPromise
+Process 4: adding ['Spare-part supplier', 'Customer address'] -> 20 types (+3: ['ContactPoint', 'Organization', 'PostalAddress'])
+Process 5: busiest nodes (paths through them) and the size of the subtree you would add:
+   Thing              paths through: 12   subtree:  920 types   already kept: 19
+   Intangible         paths through:  3   subtree:  280 types   already kept: 5
+   StructuredValue    paths through:  2   subtree:   40 types   already kept: 3
+   CreativeWork       paths through:  2   subtree:  179 types   already kept: 3
+   Product            paths through:  2   subtree:   12 types   already kept: 2
+   ContactPoint       paths through:  1   subtree:    1 types   already kept: 1
+   Article            paths through:  1   subtree:   18 types   already kept: 1
+   AdministrativeArea paths through:  1   subtree:    4 types   already kept: 1

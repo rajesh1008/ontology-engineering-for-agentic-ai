@@ -1,0 +1,17 @@
+1. Conclusions materialised on 2026-10-15: 5
+   ('tech_dev', 'pune', 'GasIntervention')  support=['cert_C88', 'servesCity:tech_dev:pune']  until=2026-11-01
+   ('tech_farah', 'mumbai', 'GasIntervention')  support=['cert_C77', 'servesCity:tech_farah:mumbai']  until=2028-01-14
+   ('tech_meera', 'pune', 'GasIntervention')  support=['cert_C91', 'servesCity:tech_meera:pune']  until=2027-05-31
+   ('tech_sunil', 'nagpur', 'RefrigerantHandling')  support=['cert_C40', 'servesCity:tech_sunil:nagpur']  until=2027-12-31
+   ('tech_tara', 'nashik', 'GasIntervention')  support=['cert_C63', 'servesCity:tech_tara:nashik']  until=2027-08-31
+
+   asked on 2026-11-01: truth 5; B (justifications, no clock) holds 5, stale none; B+ (windowed) holds 5, stale none
+
+   asked on 2026-11-02: truth 4; B (justifications, no clock) holds 5, stale [('tech_dev', 'pune', 'GasIntervention')]; B+ (windowed) holds 4, stale none
+
+   asked on 2026-12-03: truth 4; B (justifications, no clock) holds 5, stale [('tech_dev', 'pune', 'GasIntervention')]; B+ (windowed) holds 4, stale none
+
+2. Cost at scale (synthetic register; times on this box)
+   n=   100 certs: conclusions    113; recompute     0.07 ms; retract by support    0.01 ms; windowed sweep   0.01 ms (0 expire by 3 Dec); prove one on demand  0.003 ms
+   n=  1000 certs: conclusions   1186; recompute     0.78 ms; retract by support    0.12 ms; windowed sweep   0.12 ms (4 expire by 3 Dec); prove one on demand  0.060 ms
+   n= 10000 certs: conclusions  12162; recompute    20.91 ms; retract by support    1.82 ms; windowed sweep   1.19 ms (92 expire by 3 Dec); prove one on demand  0.214 ms

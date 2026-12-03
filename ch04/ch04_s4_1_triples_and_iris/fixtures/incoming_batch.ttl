@@ -1,0 +1,15 @@
+@prefix saf:  <https://example.org/saffron#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+# Twelve triples an extraction tool proposes from service notes (fictional teaching data).
+saf:cust_anita_k saf:owns saf:FL340-2291 .
+saf:cust_anita_k saf:ownss saf:AW7-0817 .
+saf:FL340-2291 saf:hasOwner saf:cust_anita_k .
+saf:FL340-2291 saf:coveredBy saf:W-std-2291 .
+saf:FL340-2291 saf:hasWarrenty saf:W-std-2291 .
+saf:tech_meera saf:certifiedFor saf:AquaWave7 .
+saf:tech_meera saf:relatedTo saf:cust_anita_k .
+saf:KoregaonPark saf:inCity saf:Pune .
+saf:KoregaonPark saf:located saf:Pune .
+saf:ticket_101 saf:concerns saf:FL340-2291 .
+saf:ticket_101 rdfs:label "Fridge not cooling" .
+saf:FL340-2291 saf:serial "FL340-2291" .

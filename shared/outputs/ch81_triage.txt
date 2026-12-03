@@ -1,0 +1,10 @@
+1. Scan of saffron-core-0.5.0.ttl: 35 hits; waived by the triage table: 32 (review by 2027-03-01); to fix: ['P10 Appliance/Part', 'P10 Appliance/ProductModel', 'P41 (ontology header)']
+
+2. After the three fixes (saffron-core-0.5.0-fixed.ttl): 32 hits; not waived: none
+
+3. What the Appliance/ProductModel fix buys: a ticket raised against a model, not a unit
+   0.5.0 as published   GH200 inferred an Appliance: True; disjointness clash: none
+   0.5.0 with the fix   GH200 inferred an Appliance: True; disjointness clash: yes (Appliance)
+
+4. Next release: someone adds saf:market for 'Gold in Ireland' with a label only
+   33 hits; not waived: ['P11 market']

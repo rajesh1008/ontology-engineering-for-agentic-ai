@@ -1,0 +1,32 @@
+<?xml version="1.0"?>
+<!-- Fictional inherited file for the Section 1.4 lab (Saffron Appliances is a teaching case). -->
+<rdf:RDF
+  xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
+  xmlns:rdfs="http://www.w3.org/2000/01/rdf-schema#"
+  xmlns:daml="http://www.daml.org/2001/03/daml+oil#"
+  xmlns="https://example.org/legacy/warranty#"
+  xml:base="https://example.org/legacy/warranty">
+  <daml:Ontology rdf:about="">
+    <daml:versionInfo>2002-05 draft</daml:versionInfo>
+    <daml:imports rdf:resource="http://www.daml.org/2001/03/daml+oil"/>
+  </daml:Ontology>
+  <daml:Class rdf:ID="Warranty"/>
+  <daml:Class rdf:ID="ExtendedWarranty">
+    <rdfs:subClassOf rdf:resource="#Warranty"/>
+  </daml:Class>
+  <daml:Class rdf:ID="Party">
+    <daml:disjointWith rdf:resource="#Appliance"/>
+  </daml:Class>
+  <daml:Class rdf:ID="Appliance"/>
+  <daml:ObjectProperty rdf:ID="covers">
+    <rdfs:domain rdf:resource="#Warranty"/>
+    <rdfs:range rdf:resource="#Appliance"/>
+  </daml:ObjectProperty>
+  <daml:Class rdf:about="#Warranty">
+    <rdfs:subClassOf>
+      <daml:Restriction daml:cardinality="1">
+        <daml:onProperty rdf:resource="#covers"/>
+      </daml:Restriction>
+    </rdfs:subClassOf>
+  </daml:Class>
+</rdf:RDF>

@@ -1,0 +1,370 @@
+<!doctype html>
+<html lang="en-US">
+  <head>
+    <style>
+      a code {color:#267CB9;}
+    </style>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="chrome=1">
+
+<!-- Begin Jekyll SEO tag v2.8.0 -->
+<title>Extract | robot</title>
+<meta name="generator" content="Jekyll v3.10.0" />
+<meta property="og:title" content="Extract" />
+<meta property="og:locale" content="en_US" />
+<meta name="description" content="ROBOT is an OBO Tool" />
+<meta property="og:description" content="ROBOT is an OBO Tool" />
+<link rel="canonical" href="http://robot.obolibrary.org/extract.html" />
+<meta property="og:url" content="http://robot.obolibrary.org/extract.html" />
+<meta property="og:site_name" content="robot" />
+<meta property="og:type" content="website" />
+<meta name="twitter:card" content="summary" />
+<meta property="twitter:title" content="Extract" />
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebPage","description":"ROBOT is an OBO Tool","headline":"Extract","url":"http://robot.obolibrary.org/extract.html"}</script>
+<!-- End Jekyll SEO tag -->
+
+
+    <link rel="stylesheet" href="/assets/css/style.css?v=37d514d2ac8970b6ce7b9f5cfe83ba08dc97e9d8">
+    <meta name="viewport" content="width=device-width">
+    <!--[if lt IE 9]>
+    <script src="//html5shiv.googlecode.com/svn/trunk/html5.js"></script>
+    <![endif]-->
+  </head>
+  <body>
+    <div class="wrapper">
+      <header style="width:170px; position: relative">
+        <a href="http://robot.obolibrary.org"> <h1 align="right">ROBOT</h1> </a>
+        <p align="right">
+          - - - - - - - - - -<br>
+          <a href="https://github.com/ontodev/robot">view on github</a><br>
+          <a href="/">getting started</a><br>
+          <a href="/errors">common errors</a><br>
+          <a href="/chaining">chaining commands</a><br>
+          <a href="/global">global options</a><br>
+          <a href="/make">makefile</a><br>
+          <a href="/plugins">plugins</a><br>
+          - - - - - - - - - -<br>
+          <a href="/annotate">annotate</a><br>
+          <a href="/collapse">collapse</a><br>
+          <a href="/convert">convert</a><br>
+          <a href="/diff">diff</a><br>
+          <a href="/expand">expand</a><br>
+          <a href="/explain">explain</a><br>
+          <a href="/export">export</a><br>
+          <a href="/export-prefixes">export-prefixes</a><br>
+          <a href="/extract">extract</a><br>
+          <a href="/filter">filter</a><br>
+          <a href="/materialize">materialize</a><br>
+          <a href="/measure">measure</a><br>
+          <a href="/merge">merge</a><br>
+          <a href="/mirror">mirror</a><br>
+          <a href="/python">python</a><br>
+          <a href="/query">query</a><br>
+          <a href="/reason">reason</a><br>
+          <a href="/reduce">reduce</a><br>
+          <a href="/relax">relax</a><br>
+          <a href="/remove">remove</a><br>
+          <a href="/rename">rename</a><br>
+          <a href="/repair">repair</a><br>
+          <a href="/report">report</a><br>
+          <a href="/template">template</a><br>
+          <a href="/unmerge">unmerge</a><br>
+          <a href="/validate-profile">validate-profile</a><br>
+          <a href="/verify">verify</a><br>
+          - - - - - - - - - -<br>
+          <small>ROBOT is licensed under the </small><br>
+          <small><a href="https://raw.githubusercontent.com/ontodev/robot/master/LICENSE.txt" target="_blank">BSD 3-Clause License</a>.<br>
+          Theme by <a href="https://github.com/orderedlist">orderedlist</a></small>
+        </p>
+      </header>
+      <section style="width:600px;">
+
+      <h1 id="extract">Extract</h1>
+
+<h2 id="contents">Contents</h2>
+
+<ol>
+  <li><a href="#overview">Overview</a></li>
+  <li><a href="#syntactic-locality-module-extractor-slme">Extraction method: SLME</a></li>
+  <li><a href="#mireot">Extraction method: MIREOT</a></li>
+  <li><a href="#subset">Extraction method: Subset</a></li>
+  <li><a href="#handling-imports">Handling Imports (<code class="language-plaintext highlighter-rouge">--imports</code>)</a></li>
+  <li><a href="#extracting-ontology-annotations">Extracting Ontology Annotations (<code class="language-plaintext highlighter-rouge">--copy-ontology-annotations</code>)</a></li>
+  <li><a href="#adding-source-annotations">Adding Source Annotations (<code class="language-plaintext highlighter-rouge">--annotate-with-source</code>)</a></li>
+</ol>
+
+<h2 id="overview">Overview</h2>
+
+<p>The reuse of ontology terms creates links between data, making the ontology and the data more valuable. But often you want to reuse just a subset of terms from a target ontology, not the whole thing. Here we extract a “STAR” module for the term ‘adrenal cortex’ and its supporting terms:</p>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>robot extract --method STAR \
+    --input filtered.owl \
+    --term-file uberon_module.txt \
+    --output results/uberon_module.owl
+</code></pre></div></div>
+
+<p>See <a href="/examples/uberon_module.txt" target="_blank"><code class="language-plaintext highlighter-rouge">uberon_module.txt</code></a> for an example of a term file. Terms should be listed line by line in either CURIE form or full IRI, and comments can be included with one or more whitespace characters after the term followed by <code class="language-plaintext highlighter-rouge">#</code> and then the comment.</p>
+
+<p>Alternatively, individual terms can be specified with <code class="language-plaintext highlighter-rouge">--term</code> followed by the CURIE (or full URI).</p>
+
+<p>The <code class="language-plaintext highlighter-rouge">--method</code> options fall into two groups: Syntactic Locality Module Extractor (SLME) and Minimum Information to Reference an External Ontology Term (MIREOT).</p>
+
+<ul>
+  <li>STAR: use the SLME to extract a fixpoint-nested module</li>
+  <li>TOP: use the SLME to extract a top module</li>
+  <li>BOT: use the SLME to extract a bottom module</li>
+  <li>MIREOT: extract a simple hierarchy of terms</li>
+</ul>
+
+<h2 id="syntactic-locality-module-extractor-slme">Syntactic Locality Module Extractor (SLME)</h2>
+
+<p>Each SLME module type takes a “seed” that you specify with <code class="language-plaintext highlighter-rouge">--term</code> and <code class="language-plaintext highlighter-rouge">--term-file</code> options. From the seed it builds a module with a “signature” that includes the seed plus any other terms required so that any logical entailments are preserved between entities (classes, properties and individuals) in the signature. For example, if an ontology implies that A is a subclass of B, and the seed contains A and B, then the module will also imply that A is a subclass of B. In other words, the module will contain all the axioms needed to provide the same entailments for the seed terms (and resulting signature) as the full ontology would.</p>
+
+<ul>
+  <li>
+    <p>BOT: The BOT, or BOTTOM, -module contains mainly the terms in the seed, plus all their super-classes and the inter-relations between them. The module is called BOT (or BOTTOM) because it takes a view from the BOTTOM of the class-hierarchy upwards. Modules of this type are typically of a medium size and should be used if there is a need to include all super-classes in the module. This is the most widely used module type - when in doubt, use this one.</p>
+  </li>
+  <li>
+    <p>TOP: The TOP-module contains mainly the terms in the seed, plus all their sub-classes and the inter-relations between them. The module is called TOP because it takes a view from the TOP of the class-hierarchy downwards. Modules of this type are typically large and should only be used if there is a need to include all sub-classes in the module.</p>
+  </li>
+  <li>
+    <p>STAR: The STAR-module contains mainly the terms in the seed and the inter-relations between them (not necessarily sub- and super-classes). Modules of this type are typically very small and should be used if the module needs to be of minimal size containing only (or mostly) the classes in the seed file.</p>
+  </li>
+</ul>
+
+<p>For more details see:</p>
+
+<ul>
+  <li><a href="http://owl.cs.manchester.ac.uk/research/modularity/">OWL Modularity</a></li>
+  <li><a href="http://owlcs.github.io/owlapi/apidocs_4/uk/ac/manchester/cs/owlapi/modularity/SyntacticLocalityModuleExtractor.html">SLME source code</a></li>
+  <li><a href="http://owlcs.github.io/owlapi/apidocs_4/uk/ac/manchester/cs/owlapi/modularity/ModuleType.html">ModuleType source code</a></li>
+</ul>
+
+<p>ROBOT expects any <code class="language-plaintext highlighter-rouge">--term</code> or IRI in the <code class="language-plaintext highlighter-rouge">--term-file</code> to exist in the input ontology. If none of the input terms exist, the command will fail with an <a href="errors#empty-terms-error">empty terms error</a>. This can be overridden by including <code class="language-plaintext highlighter-rouge">--force true</code>.</p>
+
+<h3 id="instances">Instances</h3>
+
+<p><strong>Important note for ontologies that include individuals:</strong> When using the SLME method of extraction, all individuals (ABox axioms) and their class types (the TBox axioms they depend on) are included by default. The <code class="language-plaintext highlighter-rouge">extract</code> command provides an <code class="language-plaintext highlighter-rouge">--individuals</code> option to specify what (if any) individuals are included in the output ontology:</p>
+<ul>
+  <li><code class="language-plaintext highlighter-rouge">--individuals include</code>: all individuals in the input ontology and their class types (default)</li>
+  <li><code class="language-plaintext highlighter-rouge">--individuals minimal</code>: only the individuals that are a type of a class in the extracted module</li>
+  <li><code class="language-plaintext highlighter-rouge">--individuals definitions</code>: only the individuals that are used in logical definitions of classes</li>
+  <li><code class="language-plaintext highlighter-rouge">--individuals exclude</code>: no individuals</li>
+</ul>
+
+<h2 id="mireot">MIREOT</h2>
+
+<p>The MIREOT method preserves the hierarchy of the input ontology (subclass and subproperty relationships), but does not try to preserve the full set of logical entailments. Both “upper” (ancestor) and “lower” (descendant) limits can be specified, like this:</p>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>robot extract --method MIREOT \
+    --input uberon_fragment.owl \
+    --upper-term "obo:UBERON_0000465" \
+    --lower-term "obo:UBERON_0001017" \
+    --lower-term "obo:UBERON_0002369" \
+    --output results/uberon_mireot.owl
+</code></pre></div></div>
+
+<p>To specify upper and lower term files, use <code class="language-plaintext highlighter-rouge">--upper-terms</code> and <code class="language-plaintext highlighter-rouge">--lower-terms</code>. The upper terms are the upper boundaries of what will be extracted. If no upper term is specified, all terms up to the root (<code class="language-plaintext highlighter-rouge">owl:Thing</code>) will be returned. The lower term (or terms) is required; this is the limit to what will be extracted, e.g. no descendants of the lower term will be included in the result.</p>
+
+<p>To only include all descendants of a term or set of terms, use <code class="language-plaintext highlighter-rouge">--branch-from-term</code> or <code class="language-plaintext highlighter-rouge">--branch-from-terms</code>, respectively. <code class="language-plaintext highlighter-rouge">--lower-term</code> or <code class="language-plaintext highlighter-rouge">--lower-terms</code> are not required when using this option.</p>
+
+<p>Note that if the same IRI is used for both a class and an individual, MIREOT will ignore the individual and only extract the class.</p>
+
+<p>For more details see the <a href="http://dx.doi.org/10.3233/AO-2011-0087">MIREOT paper</a>.</p>
+
+<h2 id="subset">Subset</h2>
+
+<p>The subset method extracts a sub-ontology that contains only the seed terms (that you specify with <code class="language-plaintext highlighter-rouge">--term</code> and <code class="language-plaintext highlighter-rouge">--term-file</code> options) and the relations between them. This method uses the <a href="https://github.com/balhoff/relation-graph">relation-graph</a> to materialize the existential relations among the seed terms. Procedurally, the subset method materializes the input ontology and adds the inferred axioms to the input ontology. Then filters the ontology with the given seed terms. Finally, it reduces the filtered ontology to remove redundant subClassOf axioms.</p>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>robot extract --method subset \
+    --input subset.obo \
+    --term "obo:ONT_1" \
+    --term "obo:ONT_5" \
+    --term "BFO:0000050" \
+    --output results/subset_result.owl
+</code></pre></div></div>
+
+<p>ROBOT expects any <code class="language-plaintext highlighter-rouge">--term</code> or IRI in the <code class="language-plaintext highlighter-rouge">--term-file</code> to exist in the input ontology. If none of the input terms exist, the command will fail with an <a href="errors#empty-terms-error">empty terms error</a>. This can be overridden by including <code class="language-plaintext highlighter-rouge">--force true</code>.</p>
+
+<h3 id="intermediates">Intermediates</h3>
+
+<p>When extracting (especially with MIREOT), sometimes the hierarchy can have too many intermediate classes, making it difficult to identify relevant relationships. For example, you may end up with this after extracting <code class="language-plaintext highlighter-rouge">adrenal gland</code>:</p>
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>- material anatomical entity
+  - anatomical structure
+    - multicellular anatomical structure
+      - organ
+        - abdomen element
+          - adrenal/interrenal gland
+            - adrenal gland (*)
+    - lateral structure
+      - adrenal gland (*)
+</code></pre></div></div>
+<p>By specifying how to handle these intermediates, you can reduce unnecessary intermediate classes:</p>
+<ul>
+  <li><code class="language-plaintext highlighter-rouge">--intermediates all</code>: default behavior, do not prune the ontology</li>
+  <li><code class="language-plaintext highlighter-rouge">--intermediates minimal</code>: only include intermediate intermediates with more than one <em>sibling</em> (i.e. the parent class has another child)</li>
+  <li><code class="language-plaintext highlighter-rouge">--intermediates none</code>: do not include any intermediates
+    <ul>
+      <li>For MIREOT, this will only include top and bottom level classes.</li>
+      <li>For any SLME method, this will only include the classes directly used in the logic of the input terms</li>
+    </ul>
+  </li>
+</ul>
+
+<p>Running this command to extract, inclusively, between ‘material anatomical entity’ and ‘adrenal gland’:</p>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>robot extract --method MIREOT \
+    --input uberon_fragment.owl \
+    --upper-term UBERON:0000465 \
+    --lower-term UBERON:0002369 \
+    --intermediates minimal \
+    --output results/uberon_minimal.owl
+</code></pre></div></div>
+
+<p>Would result in the following structure:</p>
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>- material anatomical entity
+  - anatomical structure
+    - adrenal gland (*)
+    - organ
+      - adrenal gland (*)
+</code></pre></div></div>
+
+<p>You can chain this output into reduce to further clean up the structure, as some redundant axioms may appear.</p>
+
+<p>Running the same command, but with <code class="language-plaintext highlighter-rouge">--intermediates none</code>:</p>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>robot extract --method MIREOT \
+    --input uberon_fragment.owl \
+    --upper-term UBERON:0000465 \
+    --lower-term UBERON:0002369 \
+    --intermediates none \
+    --output results/uberon_none.owl
+</code></pre></div></div>
+
+<p>Would result in:</p>
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>- material anatomical entity
+  - adrenal gland
+</code></pre></div></div>
+
+<p>Any term specified as an input term will not be pruned.</p>
+
+<h2 id="handling-imports">Handling Imports</h2>
+
+<p>By default, <code class="language-plaintext highlighter-rouge">extract</code> will include imported ontologies. To exclude imported ontologies, just add <code class="language-plaintext highlighter-rouge">--imports exclude</code> for any non-MIREOT extraction method:</p>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>robot extract --method BOT \
+  --catalog catalog.xml \
+  --input imports-nucleus.owl \
+  --term GO:0005739 \
+  --imports exclude \
+  --output results/mitochondrion.owl
+</code></pre></div></div>
+
+<p>This only includes what is asserted in <code class="language-plaintext highlighter-rouge">imports-nucleus.owl</code>, which imports <code class="language-plaintext highlighter-rouge">nucleus.owl</code>. <code class="language-plaintext highlighter-rouge">imports-nucleus.owl</code> only includes the term ‘mitochondrion’ (<code class="language-plaintext highlighter-rouge">GO:0005739</code>) and links it to its parent class, ‘intracellular membrane-bounded organelle’ (<code class="language-plaintext highlighter-rouge">GO:0043231</code>). <code class="language-plaintext highlighter-rouge">nucleus.owl</code> contains the full hierarchy down to ‘intracellular membrane-bounded organelle’. The output module, <code class="language-plaintext highlighter-rouge">mitochondrion.owl</code>, only includes the term ‘mitochondrion’ and this subClassOf statement.</p>
+
+<p>By contrast, including imports returns the full hierarchy down to ‘mitochondrion’, which is asserted in <code class="language-plaintext highlighter-rouge">nucleus.owl</code>:</p>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>robot extract --method BOT \
+  --catalog catalog.xml \
+  --input imports-nucleus.owl \
+  --term GO:0005739 \
+  --imports include \
+  --output results/mitochondrion-full.owl
+</code></pre></div></div>
+
+<h2 id="extracting-ontology-annotations">Extracting Ontology Annotations</h2>
+
+<p>You can also include ontology annotations from the input ontology with <code class="language-plaintext highlighter-rouge">--copy-ontology-annotations true</code>. By default, this is false.</p>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>robot extract --method BOT \
+  --input annotated.owl \
+  --term UBERON:0000916 \
+  --copy-ontology-annotations true \
+  --output results/annotated_module.owl
+</code></pre></div></div>
+
+<h2 id="adding-source-annotations">Adding Source Annotations</h2>
+
+<p><code class="language-plaintext highlighter-rouge">extract</code> provides an option to annotate extracted terms with <code class="language-plaintext highlighter-rouge">rdfs:isDefinedBy</code>. If the term already has an annotation using this property, the existing annotation will be copied and no new annotation will be added.</p>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>robot extract --method BOT \
+  --input annotated.owl \
+  --term UBERON:0000916 \
+  --annotate-with-source true \
+  --output results/annotated_source.owl
+</code></pre></div></div>
+
+<p>The object of the property is, by default, the base name of the term’s IRI. For example, the IRI for <code class="language-plaintext highlighter-rouge">GO:0000001</code> (<code class="language-plaintext highlighter-rouge">http://purl.obolibrary.org/obo/GO_0000001</code>) would receive the source <code class="language-plaintext highlighter-rouge">http://purl.obolibrary.org/obo/go.owl</code>.</p>
+
+<p>Sometimes classes are adopted by other ontologies, but retain their original IRI. In this case, you can provide the path to a <a href="/examples/source-map.tsv">term-to-source mapping file</a> as CSV or TSV.</p>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>robot --prefix 'GO: http://purl.obolibrary.org/obo/GO_' \
+  extract --method BOT \
+  --input annotated.owl \
+  --term UBERON:0000916 \
+  --annotate-with-source true \
+  --sources source-map.tsv \
+  --output results/changed_source.owl
+</code></pre></div></div>
+
+<p>The mapping file can either use full IRIs:</p>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>http://purl.obolibrary.org/obo/BFO_0000001,http://purl.obolibrary.org/obo/ro.owl
+</code></pre></div></div>
+
+<p>Or prefixes, as long as the <a href="/global#prefixes">prefix is valid</a>:</p>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>BFO:0000001,RO
+</code></pre></div></div>
+
+<hr />
+
+<h2 id="error-messages">Error Messages</h2>
+
+<h3 id="missing-mireot-terms-error">Missing MIREOT Term(s) Error</h3>
+
+<p>MIREOT requires either <code class="language-plaintext highlighter-rouge">--lower-term</code> or <code class="language-plaintext highlighter-rouge">--branch-from-term</code> to proceed. <code class="language-plaintext highlighter-rouge">--upper-term</code> is optional.</p>
+
+<h3 id="missing-lower-terms-error">Missing Lower Term(s) Error</h3>
+
+<p>If an <code class="language-plaintext highlighter-rouge">--upper-term</code> is specified for MIREOT, <code class="language-plaintext highlighter-rouge">--lower-term</code> (or terms) must also be specified.</p>
+
+<h3 id="invalid-imports-error">Invalid Imports Error</h3>
+
+<p>The input for <code class="language-plaintext highlighter-rouge">--imports</code> must be either <code class="language-plaintext highlighter-rouge">exclude</code> or <code class="language-plaintext highlighter-rouge">include</code>.</p>
+
+<h3 id="invalid-method-error">Invalid Method Error</h3>
+
+<p>The <code class="language-plaintext highlighter-rouge">--method</code> option only accepts: MIREOT, STAR, TOP, and BOT.</p>
+
+<h3 id="invalid-option-error">Invalid Option Error</h3>
+
+<p>The following flags <em>should not</em> be used with STAR, TOP, or BOT methods:</p>
+<ul>
+  <li><code class="language-plaintext highlighter-rouge">--upper-term</code> &amp; <code class="language-plaintext highlighter-rouge">--upper-terms</code></li>
+  <li><code class="language-plaintext highlighter-rouge">--lower-term</code> &amp; <code class="language-plaintext highlighter-rouge">--lower-terms</code></li>
+  <li><code class="language-plaintext highlighter-rouge">--branch-from-term</code> &amp; <code class="language-plaintext highlighter-rouge">--branch-from-terms</code></li>
+</ul>
+
+<h3 id="invalid-source-map-error">Invalid Source Map Error</h3>
+
+<p>The input for <code class="language-plaintext highlighter-rouge">--sources</code> must be either CSV or TSV format.</p>
+
+<h3 id="unknown-individuals-error">Unknown Individuals Error</h3>
+
+<p><code class="language-plaintext highlighter-rouge">--individuals</code> must be one of: <code class="language-plaintext highlighter-rouge">include</code>, <code class="language-plaintext highlighter-rouge">minimal</code>, <code class="language-plaintext highlighter-rouge">definitions</code>, or <code class="language-plaintext highlighter-rouge">exclude</code>.</p>
+
+<h3 id="unknown-intermediates-error">Unknown Intermediates Error</h3>
+
+<p><code class="language-plaintext highlighter-rouge">--intermediates</code> must be one of: <code class="language-plaintext highlighter-rouge">all</code>, <code class="language-plaintext highlighter-rouge">minimal</code>, or <code class="language-plaintext highlighter-rouge">none</code>.</p>
+
+
+      </section>
+    </div>
+    <script src="/assets/js/scale.fix.js"></script>
+
+
+  
+  </body>
+</html>

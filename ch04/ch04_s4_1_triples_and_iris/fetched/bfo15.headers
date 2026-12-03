@@ -1,0 +1,9 @@
+HTTP/2 303 
+date: Wed, 02 Dec 2026 09:41:54 GMT
+content-type: text/html; charset=iso-8859-1
+location: http://www.ontobee.org/browser/rdf.php?o=BFO&iri=http://purl.obolibrary.org/obo/BFO_0000015
+server: cloudflare
+set-cookie: __cf_bm=r7X9Z3Kup53inKPPZBNy85eL0NbeQ641s0tvLly5G9U-1796204514.1866283-1.0.1.1-hvGyPQnzUNDM2VyupmzXr30uX64EgcUw75T_yV0keGXsOD7qL7GuyYhGY6pM7WdCwhWgXU.cWQAyqh34EEtSo.0c4YhHN8kgsx355riGVDvjpIefY3Ed6L7L3kpn1RxK; HttpOnly; SameSite=None; Partitioned; Secure; Path=/; Domain=obolibrary.org; Expires=Wed, 02 Dec 2026 10:11:54 GMT
+cf-cache-status: DYNAMIC
+cf-ray: a63960e5ae60fbb3-IAD
+

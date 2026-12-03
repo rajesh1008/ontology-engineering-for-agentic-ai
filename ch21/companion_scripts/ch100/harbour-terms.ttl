@@ -1,0 +1,23 @@
+# A tiny condition vocabulary for Chapter 100. Built for teaching; not a clinical terminology.
+# ICD-10 codes are given as skos:notation for orientation only. Harbour Clinic is fictional.
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix hc:   <https://example.org/harbour#> .
+hc:Conditions a skos:ConceptScheme .
+hc:DiabetesMellitus a skos:Concept ; skos:inScheme hc:Conditions ; skos:prefLabel "diabetes mellitus"@en ; skos:altLabel "diabetes"@en ;
+  skos:narrower hc:Type1Diabetes, hc:Type2Diabetes, hc:GestationalDiabetes .
+hc:Type1Diabetes a skos:Concept ; skos:inScheme hc:Conditions ; skos:prefLabel "type 1 diabetes"@en ; skos:notation "E10" ; skos:altLabel "T1D"@en, "insulin-dependent diabetes"@en .
+hc:Type2Diabetes a skos:Concept ; skos:inScheme hc:Conditions ; skos:prefLabel "type 2 diabetes"@en ; skos:notation "E11" ; skos:altLabel "T2D"@en, "adult-onset diabetes"@en .
+hc:GestationalDiabetes a skos:Concept ; skos:inScheme hc:Conditions ; skos:prefLabel "gestational diabetes"@en ; skos:altLabel "diabetes in pregnancy"@en .
+hc:Hypoglycaemia a skos:Concept ; skos:inScheme hc:Conditions ; skos:prefLabel "hypoglycaemia"@en ; skos:altLabel "low blood sugar"@en, "hypo"@en, "hypoglycemia"@en ;
+  skos:related hc:DiabetesMellitus .
+hc:CardiovascularDisease a skos:Concept ; skos:inScheme hc:Conditions ; skos:prefLabel "cardiovascular disease"@en ; skos:altLabel "heart disease"@en ;
+  skos:narrower hc:IschaemicHeartDisease, hc:Hypertension .
+hc:IschaemicHeartDisease a skos:Concept ; skos:inScheme hc:Conditions ; skos:prefLabel "ischaemic heart disease"@en ; skos:altLabel "coronary heart disease"@en ;
+  skos:narrower hc:Angina, hc:MyocardialInfarction .
+hc:Angina a skos:Concept ; skos:inScheme hc:Conditions ; skos:prefLabel "angina"@en ; skos:notation "I20" ; skos:altLabel "angina pectoris"@en .
+hc:MyocardialInfarction a skos:Concept ; skos:inScheme hc:Conditions ; skos:prefLabel "myocardial infarction"@en ; skos:notation "I21" ; skos:altLabel "heart attack"@en, "MI"@en .
+hc:Hypertension a skos:Concept ; skos:inScheme hc:Conditions ; skos:prefLabel "hypertension"@en ; skos:notation "I10" ; skos:altLabel "high blood pressure"@en .
+hc:RespiratoryDisease a skos:Concept ; skos:inScheme hc:Conditions ; skos:prefLabel "chronic respiratory disease"@en ; skos:altLabel "lung disease"@en ;
+  skos:narrower hc:Asthma, hc:COPD .
+hc:Asthma a skos:Concept ; skos:inScheme hc:Conditions ; skos:prefLabel "asthma"@en ; skos:notation "J45" .
+hc:COPD a skos:Concept ; skos:inScheme hc:Conditions ; skos:prefLabel "chronic obstructive pulmonary disease"@en ; skos:notation "J44" ; skos:altLabel "COPD"@en .

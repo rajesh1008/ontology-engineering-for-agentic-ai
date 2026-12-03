@@ -1,0 +1,4 @@
+implementation,kind,status
+tool:book_visit check cover-not-in-force,tool refusal,tested
+tool:book_visit check technician-not-certified,tool refusal,tested
+shape:TicketConcernsOneAppliance,SHACL shape,tested

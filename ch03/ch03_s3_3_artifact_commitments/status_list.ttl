@@ -1,0 +1,8 @@
+@prefix saf:  <https://example.org/saffron#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+# A controlled list: the ticket statuses a form or a tool parameter may take (fictional teaching data).
+# The IRIs are the ones the Section 3.2 lab uses in its dated status assignments.
+saf:TicketStatusList a skos:ConceptScheme ; skos:prefLabel "Ticket statuses"@en .
+saf:Open           a skos:Concept ; skos:inScheme saf:TicketStatusList ; skos:notation "open" .
+saf:WaitingForPart a skos:Concept ; skos:inScheme saf:TicketStatusList ; skos:notation "waiting-for-part" .
+saf:Closed         a skos:Concept ; skos:inScheme saf:TicketStatusList ; skos:notation "closed" .

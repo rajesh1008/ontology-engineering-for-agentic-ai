@@ -1,0 +1,10 @@
+# Prescriptive part: team rules about the code, written as SHACL. These are not facts about the world.
+@prefix swo: <https://example.org/swo#> .
+@prefix sh:  <http://www.w3.org/ns/shacl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+swo:ToolIsTested a sh:NodeShape ; sh:targetClass swo:AgentTool ;
+  sh:property [ sh:path [ sh:inversePath swo:exercises ] ; sh:minCount 1 ; sh:severity sh:Violation ;
+                sh:message "Every agent tool must be exercised by at least one gold case." ] .
+swo:ToolIsDocumented a sh:NodeShape ; sh:targetClass swo:AgentTool ;
+  sh:property [ sh:path swo:hasDocstring ; sh:hasValue true ; sh:severity sh:Warning ;
+                sh:message "Agent tools need a docstring: the agent reads it as the tool description." ] .

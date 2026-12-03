@@ -1,0 +1,29 @@
+=== PART A: PROPERTY CHAINS, HASVALUE & NON-SIMPLE-ROLE SAFETY (HERMIT) ===
+  Property chain (concerns ∘ ofModel ⊑ concernsModel) entails ticket_521 -> model_FL340: True
+  hasValue (hasStatus value StatusOpen) entails ticket_521 a OpenTicket:                 True
+  Making chained property concernsModel Functional (non-simple violation):               HermiT rc=1 (rejected=True)
+
+=== PART B: OWL:HASKEY IDENTITY MERGING vs SHACL-SPARQL UNIQUENESS ===
+  Duplicate serial FL340-2291 (no differentFrom): HermiT merges unit_521_dup -> Fridge = True
+  Duplicate serial + owl:differentFrom:           HermiT rc=1 (inconsistent=True)
+  SHACL-SPARQL cross-node uniqueness shape:       conforms=False (catches duplicate before merge!)
+
+=== PART C: VACUOUS UNIVERSAL TRAP, CLOSURE PATTERN & OWL:ONEOF ===
+  EmptyVisit (0 assignees) satisfies ∀assignedTo.GasCertifiedTech (OnlyGasTechVisit): True (VACUOUS TRAP!)
+  EmptyVisit satisfies Closure (∃ ⊓ ∀, ClosedGasTechVisit):                           False (fixed!)
+  4th TicketStatus (no AllDifferent): HermiT rc=0 (consistent=True; merges into one of 3)
+  4th TicketStatus (+ AllDifferent):  HermiT rc=1 (inconsistent=True)
+
+=== PART D: ROBOT EXPLAIN MINIMAL JUSTIFICATIONS (MUPS) & SURGICAL REPAIR ===
+  Unsatisfiability justification (BadCombinedEntity) — 3 minimal axioms:
+    * saf:Appliance DisjointWith saf:Party
+    * saf:BadCombinedEntity EquivalentTo saf:Appliance and saf:Technician
+    * saf:Technician SubClassOf saf:Party
+  Inconsistency justification (ETL bug: tech_ravi a Fridge) — 6 minimal axioms:
+    * saf:Appliance DisjointWith saf:Party
+    * saf:Fridge SubClassOf saf:Appliance
+    * saf:GasCertifiedTech SubClassOf saf:Technician
+    * saf:Technician SubClassOf saf:Party
+    * saf:tech_ravi Type saf:Fridge
+    * saf:tech_ravi Type saf:GasCertifiedTech
+  Post-repair HermiT verification (ABox typo retracted): consistent=True

@@ -1,0 +1,9 @@
+@prefix saf: <https://example.org/saffron#> .
+@prefix sh:  <http://www.w3.org/ns/shacl#> .
+# CS1 (contextual statement from the story): every gas visit is led by someone holding a gas certification.
+saf:GasVisitLedByCertified a sh:NodeShape ; sh:targetClass saf:ServiceVisit ;
+  sh:sparql [ sh:message "Gas visit not led by a gas-certified technician" ;
+    sh:select """PREFIX saf: <https://example.org/saffron#>
+      SELECT $this WHERE { $this saf:workType saf:GasIntervention .
+        FILTER NOT EXISTS { ?p saf:atVisit $this ; saf:inRole saf:LeadTechnician ; saf:participant ?who .
+                            ?c saf:holder ?who ; saf:scope saf:GasIntervention } }""" ] .

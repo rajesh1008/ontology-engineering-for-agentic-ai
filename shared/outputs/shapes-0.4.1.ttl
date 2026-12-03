@@ -1,0 +1,173 @@
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+<https://example.org/saffron#ApplianceShape> a sh:NodeShape ;
+    sh:property [ sh:datatype xsd:string ;
+            sh:maxCount 1 ;
+            sh:message "Serial number must look like FL340-2291 (or SN-441 for legacy FlameLine units)." ;
+            sh:minCount 1 ;
+            sh:path <https://example.org/saffron#serialNumber> ;
+            sh:pattern "^([A-Z0-9]+-[0-9]{4}|SN-[0-9]{3})$" ],
+        [ sh:maxCount 1 ;
+            sh:minCount 1 ;
+            sh:path <https://example.org/saffron#ofModel> ] ;
+    sh:targetClass <https://example.org/saffron#Appliance> .
+
+<https://example.org/saffron#BulletinShape> a sh:NodeShape ;
+    sh:property [ sh:in ( "current" "superseded" ) ;
+            sh:maxCount 1 ;
+            sh:minCount 1 ;
+            sh:path <https://example.org/saffron#status> ] ;
+    sh:sparql [ sh:message "Bulletin is marked superseded but names no replacement." ;
+            sh:select """
+            PREFIX saf: <https://example.org/saffron#>
+            PREFIX dct: <http://purl.org/dc/terms/>
+            SELECT $this WHERE { $this saf:status "superseded" .
+                                 FILTER NOT EXISTS { $this dct:isReplacedBy ?r } }""" ] ;
+    sh:targetClass <https://example.org/saffron#ServiceBulletin> .
+
+<https://example.org/saffron#CertificationShape> a sh:NodeShape ;
+    sh:property [ sh:class <https://example.org/saffron#Technician> ;
+            sh:maxCount 1 ;
+            sh:message "A certification has exactly one holder, who is a technician." ;
+            sh:minCount 1 ;
+            sh:path <https://example.org/saffron#holder> ],
+        [ sh:message "A certification's scope must be a concept from the work-type scheme." ;
+            sh:minCount 1 ;
+            sh:node <https://example.org/saffron#WorkTypeConceptShape> ;
+            sh:path <https://example.org/saffron#scope> ],
+        [ sh:datatype xsd:date ;
+            sh:maxCount 1 ;
+            sh:minCount 1 ;
+            sh:path <https://example.org/saffron#validFrom> ],
+        [ sh:datatype xsd:date ;
+            sh:maxCount 1 ;
+            sh:minCount 1 ;
+            sh:path <https://example.org/saffron#validUntil> ],
+        [ sh:lessThan <https://example.org/saffron#validUntil> ;
+            sh:message "A certification must start before it ends." ;
+            sh:path <https://example.org/saffron#validFrom> ],
+        [ sh:message "Record who issued the certification; supervisors cite it in refusals." ;
+            sh:minCount 1 ;
+            sh:path <https://example.org/saffron#issuer> ;
+            sh:severity sh:Warning ] ;
+    sh:targetClass <https://example.org/saffron#Certification> .
+
+<https://example.org/saffron#OpenTicketCoverShape> a sh:NodeShape ;
+    sh:severity sh:Info ;
+    sh:sparql [ sh:message "Open ticket on an appliance with no warranty active on the day it was opened." ;
+            sh:select """
+            PREFIX saf: <https://example.org/saffron#>
+            SELECT $this WHERE {
+              $this saf:status "open" ; saf:openedOn ?o ; saf:concerns ?a .
+              FILTER NOT EXISTS { ?a saf:coveredBy ?w . ?w saf:validFrom ?f ; saf:validUntil ?u .
+                                  FILTER(?f <= ?o && ?u >= ?o) }
+            }""" ] ;
+    sh:targetClass <https://example.org/saffron#ServiceTicket> .
+
+<https://example.org/saffron#PartShape> a sh:NodeShape ;
+    sh:property [ sh:maxCount 1 ;
+            sh:message "Part numbers look like P-CR-340." ;
+            sh:minCount 1 ;
+            sh:path <https://example.org/saffron#partNumber> ;
+            sh:pattern "^P-[A-Z]{2}-[0-9]{2,3}$" ],
+        [ sh:class <https://example.org/saffron#ProductModel> ;
+            sh:minCount 1 ;
+            sh:path <https://example.org/saffron#fitsModel> ] ;
+    sh:targetClass <https://example.org/saffron#Part> .
+
+<https://example.org/saffron#ServiceTicketShape> a sh:NodeShape ;
+    sh:property [ sh:class <https://example.org/saffron#Appliance> ;
+            sh:maxCount 1 ;
+            sh:message "A ticket must concern exactly one appliance." ;
+            sh:minCount 1 ;
+            sh:path <https://example.org/saffron#concerns> ],
+        [ sh:maxCount 1 ;
+            sh:message "A ticket must be raised by exactly one customer." ;
+            sh:minCount 1 ;
+            sh:path <https://example.org/saffron#raisedBy> ],
+        [ sh:in ( "open" "scheduled" "resolved" "cancelled" ) ;
+            sh:message "Status must be open, scheduled, resolved or cancelled." ;
+            sh:minCount 1 ;
+            sh:path <https://example.org/saffron#status> ] ;
+    sh:targetClass <https://example.org/saffron#ServiceTicket> .
+
+<https://example.org/saffron#ServiceVisitShape> a sh:NodeShape ;
+    sh:property [ sh:maxCount 1 ;
+            sh:minCount 1 ;
+            sh:path <https://example.org/saffron#attends> ],
+        [ sh:maxCount 1 ;
+            sh:minCount 1 ;
+            sh:path <https://example.org/saffron#assignedTo> ] ;
+    sh:sparql [ sh:message "Technician {?tech} is not certified for model {?model}." ;
+            sh:select """
+            PREFIX saf: <https://example.org/saffron#>
+            SELECT $this ?tech ?model WHERE {
+              $this saf:assignedTo ?tech ; saf:attends/saf:concerns/saf:ofModel ?model .
+              FILTER NOT EXISTS { ?tech saf:certifiedFor ?model }
+            }""" ],
+        [ sh:message "Technician {?tech} does not serve the customer's city {?city}." ;
+            sh:select """
+            PREFIX saf: <https://example.org/saffron#>
+            SELECT $this ?tech ?city WHERE {
+              $this saf:assignedTo ?tech ; saf:attends/saf:raisedBy/saf:livesIn ?city .
+              FILTER NOT EXISTS { ?tech saf:servesCity ?city }
+            }""" ] ;
+    sh:targetClass <https://example.org/saffron#ServiceVisit> .
+
+<https://example.org/saffron#TicketWorkTypeShape> a sh:NodeShape ;
+    sh:property [ sh:maxCount 1 ;
+            sh:message "A ticket must name exactly one work type from the work-type scheme." ;
+            sh:minCount 1 ;
+            sh:node <https://example.org/saffron#WorkTypeConceptShape> ;
+            sh:path <https://example.org/saffron#requiresWorkType> ] ;
+    sh:targetClass <https://example.org/saffron#ServiceTicket> .
+
+<https://example.org/saffron#VisitCertificationShape> a sh:NodeShape ;
+    sh:sparql [ sh:message "Technician {?tech} needs a {?wt} certification valid on {?day}; none found." ;
+            sh:select """
+            PREFIX saf: <https://example.org/saffron#>
+            SELECT $this ?tech ?wt ?day WHERE {
+              $this saf:assignedTo ?tech ; saf:visitDate ?day ;
+                    saf:attends/saf:requiresWorkType ?wt .
+              FILTER(?wt != saf:GeneralRepair)
+              FILTER NOT EXISTS {
+                ?c saf:holder ?tech ; saf:scope ?wt ; saf:validFrom ?f ; saf:validUntil ?u .
+                FILTER(?f <= ?day && ?u >= ?day) }
+            }""" ] ;
+    sh:targetClass <https://example.org/saffron#ServiceVisit> .
+
+<https://example.org/saffron#VisitCoverShape> a sh:NodeShape ;
+    sh:severity sh:Warning ;
+    sh:sparql [ sh:message "No active warranty covers {?wt} on {?day}: the visit is chargeable and needs written consent." ;
+            sh:select """
+            PREFIX saf: <https://example.org/saffron#>
+            SELECT $this ?wt ?day WHERE {
+              $this saf:visitDate ?day ; saf:attends ?t .
+              ?t saf:requiresWorkType ?wt ; saf:concerns ?a .
+              FILTER NOT EXISTS {
+                ?a saf:coveredBy ?w . ?w saf:coversWorkType ?wt ; saf:validFrom ?f ; saf:validUntil ?u .
+                FILTER(?f <= ?day && ?u >= ?day) }
+            }""" ] ;
+    sh:targetClass <https://example.org/saffron#ServiceVisit> .
+
+<https://example.org/saffron#WarrantyShape> a sh:NodeShape ;
+    sh:property [ sh:datatype xsd:date ;
+            sh:maxCount 1 ;
+            sh:minCount 1 ;
+            sh:path <https://example.org/saffron#validFrom> ],
+        [ sh:datatype xsd:date ;
+            sh:maxCount 1 ;
+            sh:minCount 1 ;
+            sh:path <https://example.org/saffron#validUntil> ],
+        [ sh:lessThan <https://example.org/saffron#validUntil> ;
+            sh:message "A warranty must start before it ends." ;
+            sh:path <https://example.org/saffron#validFrom> ] ;
+    sh:targetClass <https://example.org/saffron#Warranty> .
+
+<https://example.org/saffron#WorkTypeConceptShape> a sh:NodeShape ;
+    sh:property [ sh:hasValue <https://example.org/saffron#WorkTypeScheme> ;
+            sh:path skos:inScheme ] .
+

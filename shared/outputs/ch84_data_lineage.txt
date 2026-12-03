@@ -1,0 +1,17 @@
+1. 108 lab scripts; 76 files read; 108 outputs written
+   most-read inputs: pack/saffron-core.ttl (64); pack/data.ttl (49); pack/bulletins.ttl (38); pack/cqs.yaml (12); pack/shapes.ttl (9); labs/lab11/saffron-core-0.5.0.ttl (9)
+
+2. Scripts that read another script's output (chained labs)
+   ch108_library_check    <- ['ch100_obir', 'ch101_agent', 'ch105_meridian', 'ch106_pedigree', 'ch107_desk', 'ch111_fetch_bulletin', 'ch112_accountability', 'ch113_restore', 'lab08_graphrag', 'lab10_hybrid']
+   ch109_stats            <- ['ch101_agent', 'lab10_hybrid']
+   ch110_cells            <- ['lab08_graphrag']
+   ch70_trace             <- ['lab02_patch']
+   ch85_prov              <- ['lab08_graphrag']
+   lab09_neighbourhood    <- ['lab02_patch']
+
+3. Impact: pack/data.ttl changes. Outputs to regenerate, in a safe order
+   read data.ttl directly: 49; affected through chains: 3; total 52 of 108
+   chained scripts, which must run after their sources: ['ch85_prov', 'ch108_library_check', 'ch109_stats']
+
+4. Outputs that no script writes but some script reads (hand-made or stale inputs)
+   ['outputs/lab12_v0.4.0.txt', 'outputs/lab12_v0.5.0.txt']

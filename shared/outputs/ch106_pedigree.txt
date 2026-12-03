@@ -1,0 +1,64 @@
+Loaded 1066 triples (pedigree trail + Saffron pack data)
+
+1. SHACL on the pedigrees as published: conforms = True
+   ...after someone 'promotes' packing list PL-118 to a Pedigree: conforms = False
+     - A pedigree must certify a consignment.
+     - Unsigned: this is a document, not a certified pedigree.
+     - creationStatus must be exactly one of initial, intermediate, final.
+
+2. Pedigrees reachable upstream from Saffron's final pedigree PED-S03 (hasReceivedPedigree+):
+   PED-C12  intermediate created by Coastline Traders (repacker)
+   PED-D80  initial      created by Delta Spares (supplier)
+   PED-K77  initial      created by Kiran Components (supplier)
+
+3. trace_serial on the recall table
+
+   trace_serial('IGN-8841', as_of=2026-11-28, purpose='quality-investigation') -> pedigree_complete
+     pedigrees       ['PED-S03 (final, Saffron Appliances (Pune dock))', 'PED-C12 (intermediate, Coastline Traders (repacker))', 'PED-K77 (initial, Kiran Components (supplier))']
+     not_authorised  ['PED-D80: ask Delta Spares (supplier) (not needed for this serial)']
+     custody         2026-10-03 ship     Kiran Components (supplier)
+                     2026-10-09 repack   Coastline Traders (repacker)
+                     2026-10-11 carry    BlueLine Freight (carrier)
+                     2026-10-14 receive  Saffron Appliances (Pune dock)
+                     2026-11-02 fit      Saffron Appliances (Pune dock) -> SN-441
+     ownership       ['Kiran Components (supplier)', 'Coastline Traders (repacker)', 'Saffron Appliances (Pune dock)']
+     co_shipped      ['IGN-8842', 'IGN-8850']
+
+   trace_serial('IGN-8842', as_of=2026-11-28, purpose='quality-investigation') -> partial
+     pedigrees       ['PED-S03 (final, Saffron Appliances (Pune dock))', 'PED-C12 (intermediate, Coastline Traders (repacker))']
+     not_authorised  ['PED-D80: ask Delta Spares (supplier)']
+     custody         2026-10-09 repack   Coastline Traders (repacker)
+                     2026-10-11 carry    BlueLine Freight (carrier)
+                     2026-10-14 receive  Saffron Appliances (Pune dock)
+     ownership       ['Coastline Traders (repacker)', 'Saffron Appliances (Pune dock)']
+     co_shipped      ['IGN-8841', 'IGN-8850']
+
+   trace_serial('IGN-9100', as_of=2026-11-28, purpose='quality-investigation') -> uncertified_document
+     note            no official item; a mention is not an event
+     evidence        ['Coastline packing list PL-118 (PDF)']
+
+   trace_serial('the igniter from Tuesday', as_of=2026-11-28, purpose='quality-investigation') -> refused
+     reason          not an official serial; send the mention to review
+
+   trace_serial('IGN-8841', as_of=2026-11-28, purpose='customer-chat') -> partial
+     pedigrees       ['PED-S03 (final, Saffron Appliances (Pune dock))']
+     not_authorised  ['PED-C12: ask Coastline Traders (repacker)']
+     custody         2026-10-11 carry    BlueLine Freight (carrier)
+                     2026-10-14 receive  Saffron Appliances (Pune dock)
+                     2026-11-02 fit      Saffron Appliances (Pune dock) -> SN-441
+     ownership       ['Saffron Appliances (Pune dock)']
+     co_shipped      ['withheld for this purpose']
+
+4. The same serial, asked as of 10 October 2026 (before Saffron received it)
+
+   trace_serial('IGN-8841', as_of=2026-10-10, purpose='quality-investigation') -> pedigree_complete
+     pedigrees       ['PED-C12 (intermediate, Coastline Traders (repacker))', 'PED-K77 (initial, Kiran Components (supplier))']
+     not_authorised  ['PED-D80: ask Delta Spares (supplier) (not needed for this serial)']
+     custody         2026-10-03 ship     Kiran Components (supplier)
+                     2026-10-09 repack   Coastline Traders (repacker)
+     ownership       ['Kiran Components (supplier)', 'Coastline Traders (repacker)']
+     co_shipped      ['IGN-8842', 'IGN-8850']
+
+5. Recall: appliances fitted with a serial from CN-7702, and from CN-5520
+   CN-7702: no fitted serials on record
+   CN-5520: SN-441 (owner Asha Menon)

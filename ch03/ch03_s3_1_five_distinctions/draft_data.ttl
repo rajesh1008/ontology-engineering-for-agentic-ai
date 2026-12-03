@@ -1,0 +1,13 @@
+@prefix saf:  <https://example.org/saffron#> .
+@prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
+# Records loaded under the draft model (fictional teaching data).
+saf:FL340-2291 a saf:Fridge ; saf:model saf:FrostLine340 .
+saf:FL340-2290 a saf:Fridge ; saf:model saf:FrostLine340 .
+saf:FL340-2295 a saf:Fridge ; saf:model saf:FrostLine340 .
+saf:comp_2291  a saf:Compressor ; saf:part saf:FL340-2291 .
+saf:motor_2291 a saf:Motor ; saf:part saf:comp_2291 .
+saf:tech_ravi  a saf:Engineer, saf:Customer ; saf:name "Ravi Deshmukh" .   # lab only: Ravi buys a washer
+saf:cust_anita_k a saf:Customer ; saf:name "Anita Kulkarni" ; saf:firstName "Anita" ; saf:city "Pune" ;
+    saf:owns saf:FL340-2291, saf:AW7-0817 .
+saf:cust_anita_p a saf:Customer ; saf:name "Anita Patil" ; saf:firstName "Anita" ; saf:city "Pune" ;
+    saf:owns saf:FL340-2290 .

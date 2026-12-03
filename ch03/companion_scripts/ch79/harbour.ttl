@@ -1,0 +1,20 @@
+# A tiny, separately built ontology and data for the fictional Harbour Clinic, aligned to DUL 3.34 by its own team.
+@prefix hc:   <https://example.org/harbour#> .
+@prefix dul:  <http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix owl:  <http://www.w3.org/2002/07/owl#> .
+@prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
+hc:Person a owl:Class ; rdfs:subClassOf dul:Agent .
+hc:Clinician a owl:Class ; rdfs:subClassOf hc:Person .
+hc:Patient a owl:Class ; rdfs:subClassOf hc:Person .
+hc:Consultation a owl:Class ; rdfs:subClassOf dul:Event .
+hc:ReferralLetter a owl:Class ; rdfs:subClassOf dul:InformationObject .
+hc:attendedBy a owl:ObjectProperty ; rdfs:subPropertyOf dul:hasParticipant .
+hc:onDate a owl:DatatypeProperty ; rdfs:subPropertyOf dul:hasEventDate .
+hc:concernsConsultation a owl:ObjectProperty ; rdfs:subPropertyOf dul:isAbout .
+hc:dr_rao a hc:Clinician ; rdfs:label "Dr Rao" .
+hc:pt_arjun a hc:Patient ; rdfs:label "Arjun Iyer" .
+hc:pt_lina a hc:Patient ; rdfs:label "Lina Das" .
+hc:c1 a hc:Consultation ; hc:attendedBy hc:dr_rao , hc:pt_arjun ; hc:onDate "2026-04-25"^^xsd:date .
+hc:c2 a hc:Consultation ; hc:attendedBy hc:dr_rao , hc:pt_lina ; hc:onDate "2026-06-23"^^xsd:date .
+hc:letter_7 a hc:ReferralLetter ; hc:concernsConsultation hc:c1 .

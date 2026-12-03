@@ -1,0 +1,18 @@
+A. domain focusing: domain corpus 16 bulletins (621 content words), generic corpus a RAG textbook (70,994 content words)
+   top 25 by relative frequency (domain count / generic count):
+   fictional (16/0), saffron (16/0)*, bulletin (14/0)*, gas (12/0)*, frostline (7/0), flameline (7/0), igniter (7/0), certification (7/0)*, aquawave (6/0), gh-200 (6/0), burner (6/0)*, door (5/0)*, refrigerant (5/0)*, warranty (5/0)*, cooling (3/0)*, fridge (3/0)*, e04 (3/0), panel (3/0), blocked (3/0)*, ignite (3/0)*, g03 (3/0), p-ig-200 (3/0), replacement (3/0), heater (3/0), g09 (3/0)
+   * = a word in an ontology label: 12 of 25 -> ['saffron', 'bulletin', 'gas', 'certification', 'burner', 'door', 'refrigerant', 'warranty', 'cooling', 'fridge', 'blocked', 'ignite']
+   label words never used in the bulletins: 46 of 101 -> ['addresses', 'appliances', 'applies', 'assigned', 'attends', 'categories', 'category', 'codes', 'concerns', 'conditioner', 'cooking', 'cooktop', 'covered', 'covers', 'dishwasher', 'document', 'extended', 'fits', 'holder', 'issued', 'issuer', 'lab', 'laundry', 'lives', 'name', 'number', 'ontology', 'opened', 'owned', 'owns', 'pack', 'party', 'path', 'plan', 'product', 'purchase', 'raised', 'recommends', 'refrigerator', 'scope', 'serial', 'status', 'stove', 'types', 'until', 'washing']
+
+B. Hearst patterns in the bulletins:
+   X such as Y      0 match(es) []
+   Y and other X    0 match(es) []
+   X including Y    1 match(es) [('reason', 'the')]
+   X, especially Y  0 match(es) []
+   total: 1
+   (same patterns in the generic corpus: 105 matches)
+
+C. differentiation rules on saffron-core.ttl (properties by declared rdfs:domain):
+   Customer          < Party     R1 shares with parent: FAIL []  R2 own: PASS ['livesIn', 'owns']  R3 differs from siblings: PASS ['Technician']
+   ExtendedWarranty  < Warranty  R1 shares with parent: PASS ['coversWorkType', 'plan']  R2 own: FAIL []  R3 differs from siblings: n/a (no siblings) []
+   Technician        < Party     R1 shares with parent: FAIL []  R2 own: PASS ['certifiedFor', 'servesCity']  R3 differs from siblings: PASS ['Customer']

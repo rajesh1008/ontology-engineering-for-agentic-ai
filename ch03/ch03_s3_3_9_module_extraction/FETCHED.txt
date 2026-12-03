@@ -1,0 +1,5 @@
+# External artifacts verified for ch03_s3_3_9_module_extraction on 2026-12-03
+0e83a4f28c010b98e2c6acad37c68972a792e96d23adb7c61d0cf12bb56c1fbe  24214 bytes  fetched/robot_extract.html  <- https://robot.obolibrary.org/extract.html
+53cd275c8e4c0dad1fc2c1c34174876795cd7d6b6926e1444adcbb0cb3c7ab26  82708624 bytes  ../../tools/robot/robot.jar  <- https://github.com/ontodev/robot/releases/download/v1.9.11/robot.jar
+7d203989f67b38bca572253942acc5a1bf24ce3ccfece16f072dcb4be2b79a96  68795 bytes  ../ch03_s3_3_artifact_commitments/vendor/prov-o.ttl  <- http://www.w3.org/ns/prov-o-20130430 (vendored in ch03_s3_3_artifact_commitments)
+a7f0385eb859e707fa81bad532ff252427dc3490e3896a929332016fc53d9ece  109253 bytes  ../ch03_s3_4_foundation_hooks/vendor/bfo-core.ttl  <- BFO 2020 commit bd1fb61c (vendored in ch03_s3_4_foundation_hooks)

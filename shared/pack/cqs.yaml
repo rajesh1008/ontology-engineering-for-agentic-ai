@@ -1,0 +1,63 @@
+# Competency-question registry for the Saffron lab pack (fictional data).
+# Each entry: id, the question in business words, a SPARQL SELECT, and the expected answer.
+prefix: |
+  PREFIX saf: <https://example.org/saffron#>
+  PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+  PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+cqs:
+  - id: CQ1
+    question: Which technicians may attend ticket 102 (model certified, city served)?
+    sparql: |
+      SELECT ?name WHERE {
+        saf:ticket_102 saf:concerns/saf:ofModel ?m ; saf:raisedBy/saf:livesIn ?c .
+        ?t saf:certifiedFor ?m ; saf:servesCity ?c ; saf:name ?name }
+    expect: ["Meera Joshi"]
+  - id: CQ2
+    question: Which technicians hold a gas certification that is valid on 2026-12-03?
+    sparql: |
+      SELECT ?name WHERE {
+        ?c a saf:Certification ; saf:scope saf:GasIntervention ; saf:holder ?t ;
+           saf:validFrom ?f ; saf:validUntil ?u .
+        FILTER(?f <= "2026-12-03"^^xsd:date && ?u >= "2026-12-03"^^xsd:date)
+        ?t saf:name ?name }
+    expect: ["Farah Shaikh", "Meera Joshi", "Tara Kulkarni"]
+  - id: CQ3
+    question: Is Asha's hob (SN-441) covered for gas interventions on 2026-12-03?
+    sparql: |
+      SELECT ?plan WHERE {
+        ?a saf:serialNumber "SN-441" ; saf:coveredBy ?w .
+        ?w saf:coversWorkType saf:GasIntervention ; saf:plan ?plan ;
+           saf:validFrom ?f ; saf:validUntil ?u .
+        FILTER(?f <= "2026-12-03"^^xsd:date && ?u >= "2026-12-03"^^xsd:date) }
+    expect: ["Gold"]
+  - id: CQ4
+    question: Which open tickets concern an appliance whose warranty has expired by the day it was opened?
+    sparql: |
+      SELECT ?id WHERE {
+        ?t a saf:ServiceTicket ; saf:status "open" ; saf:openedOn ?o ; saf:concerns ?a .
+        FILTER NOT EXISTS { ?a saf:coveredBy ?w . ?w saf:validFrom ?f ; saf:validUntil ?u .
+                            FILTER(?f <= ?o && ?u >= ?o) }
+        BIND(STRAFTER(STR(?t), "#") AS ?id) }
+    expect: null        # data-dependent; recorded by the first run, then frozen
+  - id: CQ5
+    question: Which current service bulletins address fault G03 on the FlameLine GH-200?
+    sparql: |
+      SELECT ?sb WHERE {
+        ?b a saf:ServiceBulletin ; saf:addressesFault saf:G03 ; saf:appliesToModel saf:GH200 ;
+           saf:status "current" ; saf:name ?sb }
+    expect: ["SB-11"]
+  - id: CQ6
+    question: Which parts fit the model of the appliance on ticket 101?
+    sparql: |
+      SELECT ?pn WHERE { saf:ticket_101 saf:concerns/saf:ofModel ?m . ?p saf:fitsModel ?m ; saf:partNumber ?pn }
+    expect: ["P-CR-340"]
+  - id: CQ7
+    question: What does the fault code a customer calls "fridge warm" mean, by notation?
+    sparql: |
+      SELECT ?code WHERE { ?f skos:altLabel ?l ; skos:notation ?code . FILTER(LCASE(STR(?l)) = "fridge warm") }
+    expect: ["F12"]
+  - id: CQ8
+    question: Which customers own more than one appliance?
+    sparql: |
+      SELECT ?name WHERE { ?c saf:name ?name ; saf:owns ?a } GROUP BY ?name HAVING (COUNT(?a) > 1)
+    expect: null

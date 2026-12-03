@@ -1,0 +1,6 @@
+query                                             Saffron desk   Contractor timesheets   Manufacturer registry   union
+Q1 attendances on 2026-12-03 (core)                          1                       1                       1       3
+Q2 attendances with an agent (core)                          2                       2                       0       4
+Q3 gas interventions (Saffron term)                          1                       0                       0       1
+Q1 answers in the union: ['contractor#s7', 'maker#r55', 'saffron#v1']
+same serial seen by all three, never linked: ['https://example.org/contractor#SN_441', 'https://example.org/maker#SN_441', 'https://example.org/saffron#SN_441']

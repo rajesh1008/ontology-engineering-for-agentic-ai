@@ -1,0 +1,37 @@
+CQ suite: 8 questions; 93 mutants
+
+drop property     killed 22/34  survivors: ['assignedTo', 'attends', 'docPath', 'hasCategory', 'hasFault', 'issuedOn', 'issuer', 'purchaseDate', 'recommendsPart', 'replacedPart', 'requiresWorkType', 'visitDate']
+drop rdf:type     killed  3/12  survivors: ['Appliance', 'City', 'Customer', 'ExtendedWarranty', 'Part', 'ProductModel', 'ServiceVisit', 'Technician', 'Warranty']
+shift date        killed  3/15  survivors: ['validFrom -1d', 'validFrom +1d', 'validUntil -1d', 'validUntil +1d', 'openedOn -1d', 'openedOn +1d', 'visitDate -1d', 'visitDate +1d', 'visitDate +365d', 'issuedOn -1d', 'issuedOn +1d', 'issuedOn +365d']
+swap value        killed  2/2   survivors: []
+TBox drop domain  killed  0/30  survivors: ['addressesFault', 'appliesToModel', 'assignedTo', 'attends', 'certifiedFor', 'concerns', 'coveredBy', 'coversWorkType', 'docPath', 'fitsModel', 'hasCategory', 'hasFault', 'holder', 'issuedOn', 'issuer', 'livesIn', 'ofModel', 'openedOn', 'owns', 'partNumber', 'plan', 'purchaseDate', 'raisedBy', 'recommendsPart', 'replacedPart', 'requiresWorkType', 'scope', 'serialNumber', 'servesCity', 'visitDate']
+
+mutation score: 30/93 = 32%
+data-only mutation score (excluding TBox mutants): 30/63
+mutants killed per CQ: CQ1=7, CQ2=8, CQ3=7, CQ4=11, CQ5=6, CQ6=4, CQ7=0, CQ8=2
+
+Second pass with three targeted CQs (labs/ch72/extra_cqs.yaml):
+   CQ9: 8 rows, e.g. ['Dev Malhotra 2026-01-15', 'Dev Malhotra 2026-11-01']
+   CQ10: 14 rows, e.g. ['ticket_105 Farah Shaikh 2026-09-16 P_TC200', 'ticket_108 Leela Nair 2026-04-25 -']
+   CQ11: 2 rows, e.g. ['ticket_103 G03 2025-12-04', 'ticket_109 G03 2025-08-12']
+   still surviving: drop property docPath
+   still surviving: drop property issuedOn
+   still surviving: drop property issuer
+   still surviving: drop property recommendsPart
+   still surviving: drop rdf:type City
+   still surviving: drop rdf:type ExtendedWarranty
+   still surviving: drop rdf:type Part
+   still surviving: drop rdf:type Warranty
+   still surviving: shift date validFrom -1d
+   still surviving: shift date validUntil +1d
+   still surviving: shift date openedOn -1d
+   still surviving: shift date openedOn +1d
+   still surviving: shift date issuedOn -1d
+   still surviving: shift date issuedOn +1d
+   still surviving: shift date issuedOn +365d
+   drop property     killed 30/34
+   drop rdf:type     killed  8/12
+   shift date        killed  8/15
+   swap value        killed  2/2
+   TBox drop domain  killed  0/30
+   mutation score: 48/93 = 52%; data-only: 48/63

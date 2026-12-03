@@ -1,0 +1,98 @@
+@prefix saf: <https://example.org/saffron#> .
+
+saf:SB_01_md a saf:BulletinFile ;
+    saf:docPath "docs/SB-01.md" ;
+    saf:mediaType "text/markdown" ;
+    saf:realizes saf:SB_01 ;
+    saf:sha256 "dd4e6b9f62cbb6905bf65167c082e0345ed21b22869104232a09f7fc10184fb4" .
+
+saf:SB_02_md a saf:BulletinFile ;
+    saf:docPath "docs/SB-02.md" ;
+    saf:mediaType "text/markdown" ;
+    saf:realizes saf:SB_02 ;
+    saf:sha256 "04798b8b48d50002f13ba3c8d36a8c0cff0381f9e727deada6b1a51de18c75e5" .
+
+saf:SB_03_md a saf:BulletinFile ;
+    saf:docPath "docs/SB-03.md" ;
+    saf:mediaType "text/markdown" ;
+    saf:realizes saf:SB_03 ;
+    saf:sha256 "bf086c75a6fd03db4aaa6953b4982ae04a43ab27a56565b72b30e09478d16df3" .
+
+saf:SB_04_md a saf:BulletinFile ;
+    saf:docPath "docs/SB-04.md" ;
+    saf:mediaType "text/markdown" ;
+    saf:realizes saf:SB_04 ;
+    saf:sha256 "a82f355e257bc642a5bdd46a1b2a211c81586955dbb500ff65aad584a1d164af" .
+
+saf:SB_05_md a saf:BulletinFile ;
+    saf:docPath "docs/SB-05.md" ;
+    saf:mediaType "text/markdown" ;
+    saf:realizes saf:SB_05 ;
+    saf:sha256 "8edfcf7cccf3127223a69014583eb9baa2cf700473a6f7cf687161fec8b39cf9" .
+
+saf:SB_06_md a saf:BulletinFile ;
+    saf:docPath "docs/SB-06.md" ;
+    saf:mediaType "text/markdown" ;
+    saf:realizes saf:SB_06 ;
+    saf:sha256 "e9e965e5095ce11c73c6250d8f6b5dd03f1b422d596319defa2f0c2b1f31c57c" .
+
+saf:SB_07_md a saf:BulletinFile ;
+    saf:docPath "docs/SB-07.md" ;
+    saf:mediaType "text/markdown" ;
+    saf:realizes saf:SB_07 ;
+    saf:sha256 "0b233d733b29c78fb7aba803223dde523a6adcb3ca4560b44e905f25e93926b8" .
+
+saf:SB_08_md a saf:BulletinFile ;
+    saf:docPath "docs/SB-08.md" ;
+    saf:mediaType "text/markdown" ;
+    saf:realizes saf:SB_08 ;
+    saf:sha256 "2d3d641c734e5690e10e3938c56d63f4da08067bb1d63d58dbedb8347b941bb4" .
+
+saf:SB_09_md a saf:BulletinFile ;
+    saf:docPath "docs/SB-09.md" ;
+    saf:mediaType "text/markdown" ;
+    saf:realizes saf:SB_09 ;
+    saf:sha256 "bd6714c641d1f2110c393f93aa2cf8fa54c457da42d3c0433ca75aa7ad932012" .
+
+saf:SB_10_md a saf:BulletinFile ;
+    saf:docPath "docs/SB-10.md" ;
+    saf:mediaType "text/markdown" ;
+    saf:realizes saf:SB_10 ;
+    saf:sha256 "a813de4c9a6922bd3e7e23921174a2e971face0ae707e3a4732acfb7953d954f" .
+
+saf:SB_11_md a saf:BulletinFile ;
+    saf:docPath "docs/SB-11.md" ;
+    saf:mediaType "text/markdown" ;
+    saf:realizes saf:SB_11 ;
+    saf:sha256 "338097df279c8d1a53c8821dc4eeefe14084a06f2260c277360065ca1174cfda" .
+
+saf:SB_12_md a saf:BulletinFile ;
+    saf:docPath "docs/SB-12.md" ;
+    saf:mediaType "text/markdown" ;
+    saf:realizes saf:SB_12 ;
+    saf:sha256 "ca92b8fb70769bf3ae2c56e85d4d87eb72efa33406dadc4702a96d8e51dd4902" .
+
+saf:SB_13_md a saf:BulletinFile ;
+    saf:docPath "docs/SB-13.md" ;
+    saf:mediaType "text/markdown" ;
+    saf:realizes saf:SB_13 ;
+    saf:sha256 "ff2ba033f45e338fcebdfb7ac8b602f68b7d436c46944a77d2cb0ece22f04a2d" .
+
+saf:SB_14_md a saf:BulletinFile ;
+    saf:docPath "docs/SB-14.md" ;
+    saf:mediaType "text/markdown" ;
+    saf:realizes saf:SB_14 ;
+    saf:sha256 "344539288ec9f46144a0496cd76923ae2ed9ac4c65980bcc614265b7141aad74" .
+
+saf:SB_15_md a saf:BulletinFile ;
+    saf:docPath "docs/SB-15.md" ;
+    saf:mediaType "text/markdown" ;
+    saf:realizes saf:SB_15 ;
+    saf:sha256 "91e253120139b30884947fdf56de98a4d6a1203a61f347af82f2a86b88c8ce8c" .
+
+saf:SB_16_md a saf:BulletinFile ;
+    saf:docPath "docs/SB-16.md" ;
+    saf:mediaType "text/markdown" ;
+    saf:realizes saf:SB_16 ;
+    saf:sha256 "b1ba6368d8aacbc8089bc62e5c20716a4ff962c886a38a1c41b2d99d0ea62385" .
+

@@ -1,0 +1,162 @@
+{
+  "part_a_tableau": {
+    "CoveredFridge ⊑ CoveredAppliance": {
+      "satisfiable": false,
+      "entailed": true,
+      "stats": {
+        "branches": 3,
+        "clashes": 3,
+        "witnesses": 1
+      },
+      "model": null
+    },
+    "Technician ⊑ ∃certifiedFor.FridgeModel ⊔ ∃supervisedBy.SeniorTech": {
+      "satisfiable": false,
+      "entailed": true,
+      "stats": {
+        "branches": 42,
+        "clashes": 42,
+        "witnesses": 40
+      },
+      "model": null
+    },
+    "Appliance ⊑ CoveredAppliance (OWA test)": {
+      "satisfiable": true,
+      "entailed": false,
+      "stats": {
+        "branches": 5,
+        "clashes": 1,
+        "witnesses": 0
+      },
+      "model": {
+        "x0": [
+          "Appliance",
+          "¬CoveredAppliance",
+          "¬Fridge"
+        ]
+      }
+    },
+    "Satisfiability of GhostApplianceCustomer": {
+      "satisfiable": false,
+      "entailed": null,
+      "stats": {
+        "branches": 1,
+        "clashes": 1,
+        "witnesses": 0
+      },
+      "model": null
+    }
+  },
+  "part_b_el_consequence": {
+    "passes": 3,
+    "RefrigerantValve_supers": [
+      "FridgeComponent"
+    ],
+    "CoveredFridge_supers": [
+      "Appliance",
+      "CoveredAppliance",
+      "Fridge"
+    ],
+    "partOf_links": [
+      [
+        "Compressor",
+        "Fridge"
+      ],
+      [
+        "RefrigerantValve",
+        "Compressor"
+      ],
+      [
+        "RefrigerantValve",
+        "Fridge"
+      ]
+    ]
+  },
+  "part_c": {
+    "raw_triples": 114,
+    "owlrl_triples": 490,
+    "entailments": {
+      "raw": {
+        "anita_is_Customer": false,
+        "anita_is_Party": false,
+        "fridge_ownedBy_anita": false,
+        "xw_is_Warranty": false,
+        "fridge_is_CoveredAppliance": false,
+        "ticket_is_PriorityCase": false,
+        "valve_is_FridgeComponent": false,
+        "ravi_is_CertifiedTech": false
+      },
+      "hermit": {
+        "anita_is_Customer": true,
+        "anita_is_Party": true,
+        "fridge_ownedBy_anita": true,
+        "xw_is_Warranty": true,
+        "fridge_is_CoveredAppliance": true,
+        "ticket_is_PriorityCase": true,
+        "valve_is_FridgeComponent": true,
+        "ravi_is_CertifiedTech": true
+      },
+      "elk": {
+        "anita_is_Customer": true,
+        "anita_is_Party": true,
+        "fridge_ownedBy_anita": false,
+        "xw_is_Warranty": true,
+        "fridge_is_CoveredAppliance": true,
+        "ticket_is_PriorityCase": true,
+        "valve_is_FridgeComponent": true,
+        "ravi_is_CertifiedTech": false
+      },
+      "owlrl": {
+        "anita_is_Customer": true,
+        "anita_is_Party": true,
+        "fridge_ownedBy_anita": true,
+        "xw_is_Warranty": true,
+        "fridge_is_CoveredAppliance": true,
+        "ticket_is_PriorityCase": true,
+        "valve_is_FridgeComponent": false,
+        "ravi_is_CertifiedTech": true
+      }
+    },
+    "incoherent_detected": true,
+    "inconsistent_detected": true,
+    "ticket_511_shacl_conforms": false,
+    "non_una_hermit_merged_types": true,
+    "non_una_sameAs_inferred": true,
+    "non_una_with_differentFrom_inconsistent": true
+  },
+  "part_d": {
+    "formats": {
+      "ofn": {
+        "lines": 205,
+        "bytes": 6311
+      },
+      "omn": {
+        "lines": 256,
+        "bytes": 3985
+      },
+      "owx": {
+        "lines": 338,
+        "bytes": 12616
+      },
+      "owl": {
+        "lines": 396,
+        "bytes": 12848
+      },
+      "ttl": {
+        "lines": 242,
+        "bytes": 8719
+      }
+    },
+    "excerpts": {
+      "ofn": "EquivalentClasses(saf:CoveredAppliance ObjectIntersectionOf(saf:Appliance ObjectSomeValuesFrom(saf:coveredBy saf:Warranty)))",
+      "omn": "Class: saf:CoveredAppliance | EquivalentTo: | saf:Appliance | and (saf:coveredBy some saf:Warranty)"
+    },
+    "roundtrip_identical": true
+  },
+  "part_e": {
+    "consistent": true,
+    "unit_inherits_class_manual": false,
+    "sameAs_equates_classes_under_direct_semantics": false,
+    "sameAs_propagates_individual_property": true
+  }
+}

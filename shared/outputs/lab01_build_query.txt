@@ -1,0 +1,55 @@
+B1 built module: 19 triples
+B2 same subjects in the shipped file: 21 triples; isomorphic: False
+   in both: 18; only in code: 1; only in file: 3
+   code only: saf:plan rdfs:label "Plan"
+   file only: saf:ExtendedWarranty skos:definition "A paid warranty that starts when the standard warranty ends
+   file only: saf:Warranty skos:definition "A promise to repair an appliance free of charge between two
+   file only: saf:plan rdfs:label "plan"
+B3 Q1 instances per class: 12 rows
+    ServiceTicket  43
+    Appliance  31
+    Warranty  31
+    Customer  22
+    ServiceBulletin  16
+    ServiceVisit  14
+    Technician  10
+    ProductModel  8
+    Part  8
+    Certification  6
+    City  4
+    ExtendedWarranty  1
+B3 Q2 open tickets per customer city: 4 rows
+    Pune  6
+    Nashik  3
+    Nagpur  3
+    Mumbai  1
+B3 Q3 tickets opened after the appliance's warranty ended: 16 rows
+    ticket_102  2026-11-27  2025-08-01
+    ticket_105  2026-09-14  2025-04-01
+    ticket_106  2026-11-08  2025-06-05
+    ticket_108  2026-04-19  2025-01-24
+    ticket_114  2026-10-08  2025-04-30
+    ticket_116  2026-03-26  2025-06-05
+    ticket_119  2026-10-05  2025-10-27
+    ticket_126  2026-11-11  2026-05-08
+    ticket_129  2026-01-05  2025-06-05
+    ticket_130  2026-07-02  2026-01-27
+    ticket_132  2026-07-06  2025-04-30
+    ticket_136  2026-08-31  2025-01-24
+    ticket_137  2026-04-08  2025-05-07
+    ticket_139  2026-09-07  2025-05-07
+B3 Q4 tickets with no warranty valid on the day they were opened: 19 rows
+    ticket_102  2026-11-27
+    ticket_105  2026-09-14
+    ticket_106  2026-11-08
+    ticket_108  2026-04-19
+    ticket_112  2026-03-01
+    ticket_114  2026-10-08
+    ticket_116  2026-03-26
+    ticket_117  2026-03-02
+    ticket_119  2026-10-05
+    ticket_124  2026-01-09
+    ticket_126  2026-11-11
+    ticket_129  2026-01-05
+    ticket_130  2026-07-02
+    ticket_132  2026-07-06

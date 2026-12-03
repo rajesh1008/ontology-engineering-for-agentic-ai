@@ -1,0 +1,22 @@
+ch108_grid_coverage — official coverage of the library grid, from recorded ch108_library_check.txt
+parsed 10 grid rows
+  3/4  Identity, not a name: {'Harbour Clinic': '-', 'Investigations': '107', 'Meridian': '105', 'Saffron': '106'}
+  1/4  Eligibility and official cover, not a brochure: {'Harbour Clinic': '-', 'Investigations': '-', 'Meridian': '105', 'Saffron': '-'}
+  3/4  Consent and purpose, not a tone: {'Harbour Clinic': '101', 'Investigations': '-', 'Meridian': '105', 'Saffron': '111'}
+  1/4  Traceability as pedigree, not a similar shipment: {'Harbour Clinic': '-', 'Investigations': '-', 'Meridian': '-', 'Saffron': '106'}
+  2/4  Evidence, decision and justification, not a fluent brief: {'Harbour Clinic': '-', 'Investigations': '107', 'Meridian': '112', 'Saffron': '-'}
+  2/4  Event, role and time, not a flag on a node: {'Harbour Clinic': '-', 'Investigations': '-', 'Meridian': '105', 'Saffron': '106'}
+  2/4  Capability before action, not a prompt request: {'Harbour Clinic': '-', 'Investigations': '-', 'Meridian': '105', 'Saffron': '111,113'}
+  3/4  Retrieval as a cited passage, not as a record: {'Harbour Clinic': '100', 'Investigations': '107', 'Meridian': '-', 'Saffron': '97,95'}
+  2/4  Memory with time and rights, not a transcript: {'Harbour Clinic': '-', 'Investigations': '-', 'Meridian': '112', 'Saffron': '113'}
+  0/4  Community or structure graphs for retrieval, not a second: {'Harbour Clinic': '-', 'Investigations': '-', 'Meridian': '-', 'Saffron': '-'}
+
+Filled cells: 19/40
+  Harbour Clinic: 2/10 rows evidenced
+  Investigations: 3/10 rows evidenced
+  Meridian: 7/10 rows evidenced
+  Saffron: 7/10 rows evidenced
+Rows with no lab at any desk: ['Community or structure graphs for retrieval, not a second']
+Row-level headline in the recorded check was 9/10 rows evidenced.
+Cell-level coverage is lower, and Harbour's column is the thinnest official coverage.
+The empty row stays empty: 'Community or structure graphs for retrieval, not a second master' still has no lab in this part. Do not invent a PASS to close the grid.

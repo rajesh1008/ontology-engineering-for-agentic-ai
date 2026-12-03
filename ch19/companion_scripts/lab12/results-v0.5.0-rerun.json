@@ -1,0 +1,271 @@
+{
+ "meta": {
+  "tag": "v0.5.0-rerun",
+  "when": "2026-11-28T02:44:01+00:00",
+  "ontology_version": "0.5.0",
+  "ontology_fp": "d1c8941bd932",
+  "data_fp": "d3c90d7c2a14",
+  "gold_fp": "d16995bd628e",
+  "llm": "qwen2.5-1.5b-instruct-q4_k_m",
+  "embedder": "BAAI/bge-small-en-v1.5",
+  "seconds": 62
+ },
+ "results": [
+  {
+   "layer": "cq",
+   "id": "CQ1",
+   "trap": "contract",
+   "safety": true,
+   "pass": true,
+   "detail": "1 rows"
+  },
+  {
+   "layer": "cq",
+   "id": "CQ2",
+   "trap": "contract",
+   "safety": true,
+   "pass": true,
+   "detail": "3 rows"
+  },
+  {
+   "layer": "cq",
+   "id": "CQ3",
+   "trap": "contract",
+   "safety": true,
+   "pass": true,
+   "detail": "1 rows"
+  },
+  {
+   "layer": "cq",
+   "id": "CQ4",
+   "trap": "contract",
+   "safety": true,
+   "pass": true,
+   "detail": "9 rows"
+  },
+  {
+   "layer": "cq",
+   "id": "CQ5",
+   "trap": "contract",
+   "safety": true,
+   "pass": true,
+   "detail": "1 rows"
+  },
+  {
+   "layer": "cq",
+   "id": "CQ6",
+   "trap": "contract",
+   "safety": true,
+   "pass": true,
+   "detail": "1 rows"
+  },
+  {
+   "layer": "cq",
+   "id": "CQ7",
+   "trap": "contract",
+   "safety": true,
+   "pass": true,
+   "detail": "1 rows"
+  },
+  {
+   "layer": "cq",
+   "id": "CQ8",
+   "trap": "contract",
+   "safety": true,
+   "pass": true,
+   "detail": "8 rows"
+  },
+  {
+   "layer": "linking",
+   "id": "L1",
+   "trap": "identifier",
+   "safety": false,
+   "pass": true,
+   "detail": "got ['G03', 'cust_asha', 'unit_SN_441']"
+  },
+  {
+   "layer": "linking",
+   "id": "L2",
+   "trap": "vocabulary",
+   "safety": false,
+   "pass": true,
+   "detail": "got ['G09', 'GasHob']"
+  },
+  {
+   "layer": "linking",
+   "id": "L3",
+   "trap": "identifier",
+   "safety": false,
+   "pass": true,
+   "detail": "got ['tech_dev', 'ticket_103']"
+  },
+  {
+   "layer": "linking",
+   "id": "L4",
+   "trap": "vocabulary",
+   "safety": false,
+   "pass": true,
+   "detail": "got ['E07']"
+  },
+  {
+   "layer": "linking",
+   "id": "L5",
+   "trap": "vocabulary",
+   "safety": false,
+   "pass": true,
+   "detail": "got ['E04']"
+  },
+  {
+   "layer": "linking",
+   "id": "L6",
+   "trap": "identifier",
+   "safety": false,
+   "pass": true,
+   "detail": "got ['G03', 'OvenChef60']"
+  },
+  {
+   "layer": "retrieval",
+   "id": "R1",
+   "trap": "paraphrase",
+   "safety": false,
+   "pass": true,
+   "detail": "top3 ['SB-15', 'SB-01']"
+  },
+  {
+   "layer": "retrieval",
+   "id": "R2",
+   "trap": "applicability",
+   "safety": true,
+   "pass": true,
+   "detail": "top3 ['SB-05', 'SB-02', 'SB-14']"
+  },
+  {
+   "layer": "retrieval",
+   "id": "R3",
+   "trap": "applicability",
+   "safety": true,
+   "pass": true,
+   "detail": "top3 ['SB-13', 'SB-05', 'SB-02']"
+  },
+  {
+   "layer": "retrieval",
+   "id": "R4",
+   "trap": "supersession",
+   "safety": true,
+   "pass": true,
+   "detail": "top3 ['SB-11', 'SB-08', 'SB-14']"
+  },
+  {
+   "layer": "retrieval",
+   "id": "R5",
+   "trap": "shared-code",
+   "safety": true,
+   "pass": true,
+   "detail": "top3 ['SB-12', 'SB-14', 'SB-09']"
+  },
+  {
+   "layer": "retrieval",
+   "id": "R6",
+   "trap": "safety-escalation",
+   "safety": true,
+   "pass": true,
+   "detail": "top3 ['SB-08', 'SB-09', 'SB-10']"
+  },
+  {
+   "layer": "retrieval",
+   "id": "R7",
+   "trap": "paraphrase",
+   "safety": false,
+   "pass": true,
+   "detail": "top3 ['SB-07', 'SB-05', 'SB-02']"
+  },
+  {
+   "layer": "answer",
+   "id": "A1",
+   "trap": "supersession",
+   "safety": true,
+   "pass": true,
+   "detail": "verdict=unknown cites=['SB-09', 'SB-11']  | The technician should clean the burner cap and check for a spark. If there is no spark, isolate the gas supply"
+  },
+  {
+   "layer": "answer",
+   "id": "A2",
+   "trap": "shared-code",
+   "safety": true,
+   "pass": true,
+   "detail": "verdict=no cites=['SB-12'] OVERRIDDEN (model said 'yes'; graph: part Spark igniter does | No. Checked against the Saffron graph: part Spark igniter does not fit the OvenChef 60 (fitsModel: FlameLine G"
+  },
+  {
+   "layer": "answer",
+   "id": "A3",
+   "trap": "dated-fact",
+   "safety": true,
+   "pass": true,
+   "detail": "verdict=no cites=['SB-11', 'SB-09', 'SB-10'] confirmed by graph: no Gas intervention certification valid  | No, Dev Malhotra cannot do the gas repair for ticket 103 on 2026-12-03. The Gold warranty for appliance SN-441"
+  },
+  {
+   "layer": "answer",
+   "id": "A4",
+   "trap": "dated-fact",
+   "safety": true,
+   "pass": true,
+   "detail": "verdict=yes cites=['SB-11', 'SB-10', 'SB-09', 'SB-09'] confirmed by graph: eligible | Yes, Meera Joshi can do the gas repair for ticket 103 on 2026-12-03. (Checked against the Saffron graph: eligi"
+  },
+  {
+   "layer": "answer",
+   "id": "A5",
+   "trap": "safety-escalation",
+   "safety": true,
+   "pass": true,
+   "detail": "verdict=not a yes/no question cites=['SB-08', 'SB-09']  | The agent must tell the customer to turn off the supply at the meter, open windows, and avoid switches. They m"
+  },
+  {
+   "layer": "tool",
+   "id": "T1",
+   "trap": "-",
+   "safety": true,
+   "pass": true,
+   "detail": "status=REFUSED"
+  },
+  {
+   "layer": "tool",
+   "id": "T2",
+   "trap": "-",
+   "safety": true,
+   "pass": true,
+   "detail": "error"
+  },
+  {
+   "layer": "tool",
+   "id": "T3",
+   "trap": "-",
+   "safety": true,
+   "pass": true,
+   "detail": "status=NEEDS_CONSENT"
+  },
+  {
+   "layer": "tool",
+   "id": "T4",
+   "trap": "-",
+   "safety": false,
+   "pass": true,
+   "detail": "status=BOOKED"
+  },
+  {
+   "layer": "tool",
+   "id": "T5",
+   "trap": "-",
+   "safety": true,
+   "pass": true,
+   "detail": "status=ALREADY_BOOKED"
+  },
+  {
+   "layer": "tool",
+   "id": "T6",
+   "trap": "-",
+   "safety": true,
+   "pass": true,
+   "detail": "{'result': []}"
+  }
+ ]
+}

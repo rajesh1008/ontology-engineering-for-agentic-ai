@@ -1,0 +1,22 @@
+1. 18 log lines -> 20 typed steps in 3 visits; lines with no step kind: none
+   V-501: Arrive > Isolate > Open > Repair > Restore > LeakTest > Leave
+   V-502: Arrive > Open > Isolate > Repair > Restore > Leave
+   V-503: Arrive > Isolate > Open > Repair > Restore > LeakTest > Leave
+
+2. CQ: was the gas isolated before the burner was opened?
+   V-501: yes
+   V-502: NO - burner opened before isolation
+   V-503: yes
+   free-text answer: a substring search for 'isolat' matches ['V-501', 'V-502', 'V-503'] -- it cannot say whether isolation came first
+
+3. CQ: which visits restored gas without a recorded leak test after it?
+   ['V-502']
+
+4. CQ: minutes from isolation to restoration (gas off), per visit
+   V-501: 29 min
+   V-502: 28 min
+   V-503: 33 min
+
+5. SHACL on the step graph: conforms = False
+   V-502: Burner opened with no earlier isolation step.
+   V-502: Gas restored with no leak test recorded after it.

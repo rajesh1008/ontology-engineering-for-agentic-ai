@@ -1,0 +1,21 @@
+# Transcribed from Gómez-Pérez, Fernández-López and Corcho, Ontological Engineering (Springer, 2004), Table 3.12
+# "Summary of the ontology development process". DD = described in detail, D = described, P = proposed,
+# NP = not mentioned in public documentation.
+group,activity,Cyc,Uschold & King,Grüninger & Fox,KACTUS,METHONTOLOGY,SENSUS,On-To-Knowledge
+management,Scheduling,NP,NP,NP,NP,P,NP,D
+management,Control,NP,NP,NP,NP,P,NP,D
+management,Quality assurance,NP,NP,NP,NP,P,NP,D
+pre-development,Environment study,NP,NP,NP,NP,NP,NP,P
+pre-development,Feasibility study,NP,NP,NP,NP,NP,NP,D
+development,Specification,NP,P,DD,P,DD,P,DD
+development,Conceptualization,NP,NP,DD,P,DD,NP,P
+development,Formalization,NP,NP,DD,D,D,NP,D
+development,Implementation,P,P,D,P,DD,D,D
+post-development,Maintenance,NP,NP,NP,NP,P,NP,P
+post-development,Use,NP,NP,NP,NP,NP,NP,P
+support,Knowledge acquisition,P,P,P,NP,DD,NP,D
+support,Evaluation,NP,P,DD,NP,DD,NP,P
+support,Integration,P,P,P,P,P,NP,P
+support,Configuration management,NP,NP,NP,NP,D,NP,P
+support,Documentation,P,P,P,NP,DD,NP,D
+support,Merging and alignment,NP,NP,NP,NP,NP,NP,NP

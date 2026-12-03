@@ -1,0 +1,12 @@
+Step 5 - reviewed metadata: conforms=True
+Step 5 - LLM-extracted metadata: conforms=False 
+     SB_11: Recommends P-IG-200, which fits none of the bulletin's models. 
+     SB_12: Recommends P-IG-200, which fits none of the bulletin's models. 
+     SB_14: Recommends P-TC-200, which fits none of the bulletin's models. 
+     SB_15: Recommends P-DF-12, which fits none of the bulletin's models.
+Step 6 - decisions: {'reject': 12, 'altLabel': 2, 'newConcept': 2} | core 298 -> 316 triples, version 0.5.0
+     new concept RinseAid: rdflib.term.Literal('Rinse aid', lang='en') from ['SB_07']
+     new concept SealedSystem: rdflib.term.Literal('Sealed system', lang='en') from ['SB_01']
+Step 7 - CQ answers unchanged: 8/8; matching registry/lock: 8/8
+        link 'The door lock is stuck after the wash': 0.4.0 -> []   0.5.0 -> ['E07']
+        link 'Loud grinding when the drum empties': 0.4.0 -> []   0.5.0 -> ['E04']

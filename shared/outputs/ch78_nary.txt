@@ -1,0 +1,8 @@
+== 1 certification(s) for Meera; question: valid for gas work on 2025-06-01? on 2026-06-01? on 2026-01-20?
+   reification    8 triples   2025-06-01: yes   2026-06-01: no   2026-01-20: no
+   situation      6 triples   2025-06-01: yes   2026-06-01: no   2026-01-20: no
+   name nesting   2 triples   2025-06-01: yes   2026-06-01: no   2026-01-20: no
+== 2 certification(s) for Meera; question: valid for gas work on 2025-06-01? on 2026-06-01? on 2026-01-20?
+   reification   15 triples   2025-06-01: yes   2026-06-01: yes   2026-01-20: no
+   situation     12 triples   2025-06-01: yes   2026-06-01: yes   2026-01-20: no
+   name nesting   4 triples   2025-06-01: yes (2 matches)   2026-06-01: yes (2 matches)   2026-01-20: yes

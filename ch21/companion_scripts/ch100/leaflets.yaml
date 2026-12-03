@@ -1,0 +1,17 @@
+# Fictional patient leaflets from the fictional Harbour Clinic. Written for this chapter; not medical advice.
+L01: {title: "After a myocardial infarction: your first six weeks", text: "Cardiac rehabilitation starts in hospital. Walk a little further each day and attend the rehabilitation class. Ask before returning to driving or work."}
+L02: {title: "Living with angina", text: "Angina pectoris is chest pain caused by reduced blood flow to the heart muscle. Keep your spray with you. Call an ambulance if the pain lasts more than fifteen minutes."}
+L03: {title: "Eating well with type 2 diabetes", text: "Choose high-fibre carbohydrates, spread them through the day and watch portion sizes. Your dietitian can help you plan meals."}
+L04: {title: "Carbohydrate counting for type 1 diabetes", text: "Match your insulin dose to the grams of carbohydrate in each meal. Your diabetes team will teach you the ratio."}
+L05: {title: "Diet and gestational diabetes", text: "Smaller, regular meals help keep blood glucose steady in pregnancy. Most women return to normal glucose levels after birth."}
+L06: {title: "Hypoglycaemia: what to do", text: "If your glucose is below 4 mmol/L, take fifteen grams of glucose tablets or juice, wait fifteen minutes and test again."}
+L07: {title: "Your hypertension medicines", text: "Take blood pressure tablets at the same time each day. Do not stop them without speaking to your doctor, even if you feel well."}
+L08: {title: "Measuring your blood pressure at home", text: "Sit quietly for five minutes, rest your arm at heart level and record two readings morning and evening."}
+L09: {title: "Using your COPD inhaler", text: "Breathe out fully, seal your lips around the mouthpiece and breathe in slowly and deeply. Rinse your mouth after a steroid inhaler."}
+L10: {title: "Asthma action plan", text: "Use your reliever inhaler when symptoms start. If you need it more than three times a week, book an asthma review."}
+L11: {title: "Exercise for people without diabetes or heart disease", text: "Adults should aim for 150 minutes of moderate activity a week. This leaflet is for people with no long-term condition."}
+L12: {title: "Foot care", text: "High glucose can damage nerves in the feet. Check your feet daily and see the podiatrist every year."}
+L13: {title: "Statins and cholesterol", text: "Statins lower cholesterol and reduce the chance of a heart attack or stroke. Report unexplained muscle pain."}
+L14: {title: "Driving after a heart attack", text: "Most people can drive again after one to four weeks, depending on treatment. Check the rules for your licence type."}
+L15: {title: "Pulmonary rehabilitation for chronic obstructive pulmonary disease", text: "A six-week programme of exercise and breathing training can reduce breathlessness."}
+L16: {title: "Salt and blood pressure", text: "Eating less salt lowers blood pressure within weeks. Check food labels and cook from fresh where you can."}

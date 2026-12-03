@@ -1,0 +1,4 @@
+@prefix saf:  <https://example.org/saffron#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+# RDF 1.2 Turtle (Working Draft): a directional language-tagged string (Urdu, right to left).
+saf:Refrigerator skos:prefLabel "ریفریجریٹر"@ur--rtl .

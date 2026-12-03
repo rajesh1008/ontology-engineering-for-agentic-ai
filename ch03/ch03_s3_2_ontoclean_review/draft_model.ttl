@@ -1,0 +1,26 @@
+@prefix saf:  <https://example.org/saffron#> .
+@prefix owl:  <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+# Taxonomy from a Saffron modeling workshop, before review (fictional teaching data).
+saf:Person            rdfs:subClassOf saf:Customer .
+saf:Organization      rdfs:subClassOf saf:Customer .
+saf:Customer          rdfs:subClassOf saf:Party .
+saf:Person            rdfs:subClassOf saf:WarrantyHolder .
+saf:Technician        rdfs:subClassOf saf:OnDutyTechnician .
+saf:Compressor        rdfs:subClassOf saf:Refrigerator .
+saf:Refrigerator      rdfs:subClassOf saf:Appliance .
+saf:WashingMachine    rdfs:subClassOf saf:Appliance .
+saf:Appliance         rdfs:subClassOf saf:Asset .
+saf:Igniter           rdfs:subClassOf saf:Component .
+saf:PartsLot          rdfs:subClassOf saf:Component .
+saf:StandardWarranty  rdfs:subClassOf saf:Warranty .
+saf:Warranty          rdfs:subClassOf saf:Asset , saf:Contract .
+saf:ClosedTicket      rdfs:subClassOf saf:ServiceTicket .
+saf:OpenTicket        rdfs:subClassOf saf:ServiceTicket .
+saf:OpenTicket        owl:disjointWith saf:ClosedTicket .
+saf:ServiceTicket     rdfs:subClassOf saf:Record .
+# Identity policy: an appliance is its serial plus the serial of its compressor.
+saf:Appliance owl:hasKey ( saf:serial saf:compressorSerial ) .
+# Status is recorded by retyping the ticket.
+saf:ticket_304 a saf:ClosedTicket .   # written on 2026-11-20
+saf:ticket_304 a saf:OpenTicket .     # written on 2026-11-30, when the customer called back

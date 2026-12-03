@@ -1,0 +1,10 @@
+# Extension 1 (fictional): a new hob model, GH-300, added at the edge without touching saffron-core.ttl.
+@prefix saf: <https://example.org/saffron#> .
+@prefix dct: <http://purl.org/dc/terms/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+saf:GH300 a saf:ProductModel ; saf:name "FlameLine GH-300" ; saf:hasCategory saf:GasHob .
+saf:P_IG300 a saf:Part ; saf:partNumber "P-IG-300" ; saf:name "Spark igniter (GH-300)" ; saf:fitsModel saf:GH300 .
+saf:unit_SN_900 a saf:Appliance ; saf:serialNumber "GH300-0001" ; saf:ofModel saf:GH300 ; saf:purchaseDate "2026-11-20"^^xsd:date ; saf:coveredBy saf:w_900 .
+saf:w_900 a saf:Warranty ; saf:plan "Gold" ; saf:validFrom "2026-11-20"^^xsd:date ; saf:validUntil "2029-11-19"^^xsd:date ; saf:coversWorkType saf:GeneralRepair , saf:GasIntervention .
+saf:SB_17 a saf:ServiceBulletin ; saf:name "SB-17" ; dct:title "FlameLine GH-300 igniter check" ; saf:appliesToModel saf:GH300 ;
+    saf:addressesFault saf:G03 ; saf:recommendsPart saf:P_IG300 ; saf:issuedOn "2026-11-25"^^xsd:date ; saf:status "current" ; saf:docPath "docs/SB-17.md" .

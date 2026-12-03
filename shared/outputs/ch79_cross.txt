@@ -1,0 +1,26 @@
+closure: 12297 triples in 4.4 s
+
+1. DUL-level CQ: which events on 2026-04-25 had which participants?
+   [harbour] c1         dr_rao
+   [harbour] c1         pt_arjun
+   [saffron] visit_108  tech_leela
+   [saffron] visit_115  tech_tara
+
+2. Counts by source for three DUL classes
+   dul:Event              saffron  14   harbour  2
+   dul:Agent              saffron  33   harbour  3
+   dul:InformationObject  saffron  43   harbour  1
+
+3. DUL-level CQ: which information objects are about an event?
+   [harbour] letter_7 isAbout c1
+   saffron tickets that are dul:InformationObject: 43; with an isAbout link: 0
+
+4. What the shared question cannot say: the participant's role in each event
+   c1         dr_rao       local type: Clinician
+   c1         dr_rao       local type: Person
+   c1         pt_arjun     local type: Patient
+   c1         pt_arjun     local type: Person
+   visit_108  tech_leela   local type: Party
+   visit_108  tech_leela   local type: Technician
+   visit_115  tech_tara    local type: Party
+   visit_115  tech_tara    local type: Technician

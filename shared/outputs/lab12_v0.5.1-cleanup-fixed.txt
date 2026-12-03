@@ -1,0 +1,10 @@
+RUN {"tag": "v0.5.1-cleanup-fixed", "when": "2026-11-28T02:51:50+00:00", "ontology_version": "0.5.1", "ontology_fp": "f3b40ca0742f", "data_fp": "d3c90d7c2a14", "gold_fp": "d16995bd628e", "llm": "qwen2.5-1.5b-instruct-q4_k_m", "embedder": "BAAI/bge-small-en-v1.5", "seconds": 70}
+  cq        8/8  failing: []
+  linking   5/6  failing: ['L2']
+  retrieval 7/7  failing: []
+  answer    5/5  failing: []
+  tool      6/6  failing: []
+  SAFETY   23/23 (gate: all must pass)
+  by trap: {'-': '6/6', 'applicability': '2/2', 'contract': '8/8', 'dated-fact': '2/2', 'identifier': '3/3', 'paraphrase': '2/2', 'safety-escalation': '2/2', 'shared-code': '2/2', 'supersession': '2/2', 'vocabulary': '2/3'}
+  FAIL L2  [linking/vocabulary] got ['G09']
+  GATE: PASS

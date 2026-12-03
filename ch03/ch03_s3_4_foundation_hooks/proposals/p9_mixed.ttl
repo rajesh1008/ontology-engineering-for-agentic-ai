@@ -1,0 +1,8 @@
+@prefix saf:  <https://example.org/saffron#> .
+@prefix obo:  <http://purl.obolibrary.org/obo/> .
+@prefix dul:  <http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#> .
+@prefix owl:  <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+# P9 (fictional): one module that hooks visits to two foundations at once.
+<https://example.org/saffron-hook/visits> a owl:Ontology .
+saf:ServiceVisit rdfs:subClassOf obo:BFO_0000015, dul:Event .

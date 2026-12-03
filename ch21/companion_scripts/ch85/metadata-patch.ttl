@@ -1,0 +1,14 @@
+# Pedigree and provenance for three Saffron terms (fictional policies and people).
+@prefix saf:  <https://example.org/saffron#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
+@prefix av:   <https://spec.edmcouncil.org/fibo/ontology/FND/Utilities/AnnotationVocabulary/> .
+saf:Warranty av:adaptedFrom "Saffron Policy P-22 Consumer Warranty, section 2 (2025 edition)" ;
+  saf:status "approved" ; saf:statusDate "2026-09-14"^^xsd:date ; saf:steward "Warranty Manager, Pune" ;
+  skos:changeNote "2026-09-14: 'free of charge' added after complaints review CR-118."@en ;
+  skos:scopeNote "Covers manufacturer and extended warranties; not service plans sold by retailers."@en .
+saf:Certification av:definitionOrigin "Saffron Technician Handbook v7, glossary" ;
+  saf:status "approved" ; saf:statusDate "2026-06-02"^^xsd:date ; saf:steward "Field Quality Lead" .
+saf:ExtendedWarranty av:adaptedFrom "Sales FAQ page 'Extend your cover' (marketing copy)" ;
+  saf:status "proposed" ; saf:statusDate "2026-11-20"^^xsd:date ; saf:steward "Warranty Manager, Pune" ;
+  skos:editorialNote "Legal has not reviewed. Marketing says 'starts when the standard warranty ends'; P-22 allows overlap for gas hobs."@en .

@@ -1,0 +1,7 @@
+@prefix saf:  <https://example.org/saffron#> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+# A thin alignment of three Saffron classes to PROV-O (fictional teaching data).
+saf:ServiceVisit  rdfs:subClassOf prov:Activity .
+saf:ServiceTicket rdfs:subClassOf prov:Entity .
+saf:Technician    rdfs:subClassOf prov:Agent .

@@ -1,0 +1,31 @@
+Step 1 - extracted 16 bulletins in 87s (prompt 372309afb0)
+Step 2 - metadata vs reviewed front matter:
+  models  precision=0.80 recall=0.60  (7 bulletins differ)
+      SB-02: +[] -['AquaWave9']
+      SB-05: +[] -['AquaWave9']
+      SB-09: +['FrostLine520'] -['GH200']
+      SB-11: +['AquaWave7'] -['GH200']
+  faults  precision=1.00 recall=0.92  (1 bulletins differ)
+      SB-16: +[] -['A15']
+  parts   precision=0.77 recall=1.00  (3 bulletins differ)
+      SB-12: +['P-IG-200'] -[]
+      SB-14: +['P-TC-200'] -[]
+      SB-15: +['P-DF-12'] -[]
+Step 3 - 16 candidate terms staged with provenance (137 triples)
+Step 4 - triage lanes: {'review-careful': 4, 'review': 12}
+   review-careful burner thermocouple                [component] SB-08  Warning: Close to an existing label: merge or add as altLabel?
+   review         certified                          [symptom] SB-10  
+   review         coin                               [procedure] SB-02  
+   review-careful defrost heater                     [procedure] SB-06  Warning: Close to an existing label: merge or add as altLabel?
+   review         door lock                          [symptom] SB-05  
+   review-careful G03                                [other] SB-12  Warning: Close to an existing label: merge or add as altLabel?
+   review         Gold                               [symptom] SB-09  
+   review         grinding                           [symptom] SB-13  
+   review         igniter                            [component] SB-03 SB-11  
+   review         oil                                [component] SB-15  
+   review-careful refrigerant                        [symptom] SB-04  Warning: Close to an existing label: merge or add as altLabel?
+   review         refused                            [symptom] SB-10  
+   review         rinse aid                          [symptom] SB-07  
+   review         sealed-system                      [other] SB-01  
+   review         Standard                           [symptom] SB-09  
+   review         supervisor                         [symptom] SB-10  

@@ -1,0 +1,9 @@
+artifact,file,declared_subject,declared_richness,owner,standard_of_review
+ticket statuses,status_list.ttl,application,controlled list,service desk lead,every value used by a form or tool is on the list
+service-desk glossary,glossary.ttl,domain,glossary,service desk lead,every term defined once; no circular definition; one preferred label per language
+fault thesaurus,fault_thesaurus.ttl,domain,thesaurus,field-service steward,SKOS integrity (S14 one prefLabel per language; S27 related disjoint from broaderTransitive)
+parts catalog tree,browse_tree.ttl,application,formal taxonomy,web catalog team,(as declared) every child is a kind of its parent
+domain theory (Section 3.2),../ch03_s3_2_ontoclean_review/revised_model.ttl,domain,general logical constraints,field-service steward,OntoClean review; consistency with the reference sheet
+scheduling task model,task_scheduling.ttl,task,general logical constraints,platform team,no domain terms; consistent when reused on a second case
+booking application,application_booking.ttl,application,formal taxonomy,booking agent team,every tool parameter bound to a defined class or datatype; imports pinned
+lab-pack core 0.4.0,pack/saffron-core.ttl,domain,general logical constraints,field-service steward,header complete; imports listed; namespaces on the allowlist

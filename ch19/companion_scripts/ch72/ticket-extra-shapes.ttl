@@ -1,0 +1,9 @@
+# Chapter 72: two shapes the pack's ticket shape does not have yet (proposed, not merged into pack/shapes.ttl).
+@prefix sh:  <http://www.w3.org/ns/shacl#> .
+@prefix saf: <https://example.org/saffron#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+saf:TicketMappingShape a sh:NodeShape ; sh:targetClass saf:ServiceTicket ;
+  sh:property [ sh:path saf:openedOn ; sh:datatype xsd:date ; sh:minCount 1 ; sh:maxCount 1 ;
+                sh:message "A ticket needs exactly one well-formed opening date." ] ;
+  sh:property [ sh:path saf:hasFault ; sh:minCount 1 ;
+                sh:message "A ticket needs a fault code from the fault scheme." ] .

@@ -1,0 +1,173 @@
+Mode: example. Drafted 8 CQ queries in 99 s with the local model
+
+CQ1: PARSE ERROR        Expected SelectQuery, found '?'  (at char 399), (line:13, col:5)
+CQ2: RUNS, WRONG ANSWER got [] expected ['Farah Shaikh', 'Meera Joshi', 'Tara Kulkarni']
+CQ3: PARSE ERROR        Expected SelectQuery, found '?'  (at char 1239), (line:31, col:3)
+CQ4: RUNS, WRONG ANSWER got [] expected ['ticket_102', 'ticket_106', 'ticket_119', 'ticket_124', 'ticket_126', 'ticket_130', 'ticket_136', 'ticket_137', 'ticket_139']
+CQ5: RUNS, WRONG ANSWER got [] expected ['SB-11']
+CQ6: PARSE ERROR        Expected SelectQuery, found '?'  (at char 503), (line:13, col:14)
+CQ7: PARSE ERROR        Expected SelectQuery, found 'saf'  (at char 1710), (line:5, col:1543)
+CQ8: PARSE ERROR        Expected SelectQuery, found '?'  (at char 195), (line:6, col:6)
+
+Tally: {'PARSE ERROR': 5, 'RUNS, WRONG ANSWER': 3}
+
+The drafts, for the reviewer:
+--- CQ1 (PARSE ERROR)
+    SELECT ?name WHERE {
+      ?t a saf:Technician ;
+        saf:assignedTo ?visit ;
+        saf:attends ?visit ;
+        saf:ownedBy ?appliance ;
+        saf:certifiedFor ?appliance ;
+        saf:fitsModel ?model ;
+        saf:validFrom ?validFrom ;
+        saf:validUntil ?validUntil ;
+        ?visit a saf:ServiceVisit ;
+        ?appliance a saf:Appliance ;
+        ?model a saf:ProductModel ;
+        ?validFrom a saf:date ;
+        ?validUntil a saf:date ;
+        ?visit a saf:ServiceVisit ;
+        ?visit a saf:ServiceTicket ;
+        ?visit a saf:ServiceVisit ;
+        ?visit a saf:ServiceVisit ;
+        ?visit a saf:ServiceVisit ;
+        ?visit a saf:ServiceVisit ;
+        ?visit a saf:ServiceVisit ;
+        ?visit a saf:ServiceVisit ;
+        ?visit a saf:ServiceVisit ;
+        ?visit a saf:ServiceVisit ;
+        ?visit a saf:ServiceVisit ;
+        ?visit a saf:ServiceVisit ;
+        ?visit a saf:ServiceVisit ;
+        ?visit a saf:ServiceVisit ;
+        ?visit a saf:ServiceVisit ;
+        ?visit a saf:ServiceVisit ;
+        ?visit a saf:ServiceVisit ;
+        ?visit a saf:ServiceVisit ;
+        ?visit a saf:ServiceVisit ;
+        ?visit a saf:ServiceVisit ;
+        ?visit a saf:ServiceVisit ;
+        ?visit a saf:ServiceVisit ;
+        ?visit a saf:ServiceVisit ;
+        ?visit a saf:ServiceVisit ;
+        ?visit a saf:ServiceVisit ;
+        ?visit a saf:ServiceVisit ;
+        ?visit a saf:ServiceVisit ;
+        ?visit a saf:ServiceVisit ;
+        ?visit a saf:ServiceVisit ;
+        ?visit a saf:ServiceVisit ;
+        ?visit a saf:ServiceVisit ;
+        ?
+--- CQ2 (RUNS, WRONG ANSWER)
+    SELECT ?name WHERE {
+      ?t a saf:Technician ;
+        saf:certifiedFor saf:GasIntervention ;
+        saf:validFrom "2026-12-03" ;
+        saf:validUntil "2026-12-03" ;
+        saf:name ?name
+    }
+--- CQ3 (PARSE ERROR)
+    SELECT ?covered WHERE {
+      ?ticket saf:ownedBy ?appliance ;
+             saf:hasFault ?fault ;
+             saf:coveredBy ?warranty ;
+             saf:openedOn "2026-12-03"^^xsd:date .
+      ?appliance saf:serialNumber "SN-441"^^xsd:string .
+      ?warranty saf:coversWorkType ?workType ;
+               saf:validFrom "2026-12-03"^^xsd:date .
+      ?workType saf:ofModel ?model .
+      ?model saf:appliesToModel ?part .
+      ?part saf:partNumber "G03"^^xsd:string .
+      ?part saf:fitsModel ?model .
+      ?model saf:hasCategory ?category .
+      ?category saf:concerns ?ticket .
+      ?ticket saf:hasFault ?fault .
+      ?ticket saf:coveredBy ?warranty .
+      ?warranty saf:coveredBy ?warranty .
+      ?warranty saf:validFrom "2026-12-03"^^xsd:date .
+      ?warranty saf:validUntil "2026-12-03"^^xsd:date .
+      ?warranty saf:issuedOn "2026-12-03"^^xsd:date .
+      ?warranty saf:holder "Asha"^^xsd:string .
+      ?warranty saf:plan "GasIntervention"^^xsd:string .
+      ?warranty saf:plan "G03"^^xsd:string .
+      ?warranty saf:plan "G03"^^xsd:string .
+      ?warranty saf:plan "G03"^^xsd:string .
+      ?warranty saf:plan "G03"^^xsd:string .
+      ?warranty saf:plan "G03"^^xsd:string .
+      ?warranty saf:plan
+--- CQ4 (RUNS, WRONG ANSWER)
+    SELECT ?ticket WHERE {
+      ?ticket a saf:ServiceTicket ;
+        saf:coveredBy ?warranty ;
+        saf:validFrom ?validFrom ;
+        saf:openedOn ?openedOn ;
+        FILTER (?validFrom < ?openedOn)
+    }
+--- CQ5 (RUNS, WRONG ANSWER)
+    SELECT ?docPath WHERE {
+      ?sb a saf:ServiceBulletin ;
+         saf:hasFault "G03" ;
+         saf:coveredBy "FlameLine GH-200" .
+      ?sb a saf:ServiceBulletin ;
+         saf:docPath ?docPath .
+    }
+--- CQ6 (PARSE ERROR)
+    SELECT ?part WHERE {
+      ?appliance a saf:Appliance ;
+                 saf:ownedBy ?customer ;
+                 saf:partNumber ?part ;
+                 saf:purchaseDate ?purchaseDate ;
+                 saf:openedOn ?openedOn ;
+                 saf:serialNumber ?serialNumber ;
+                 saf:purchaseDate ?purchaseDate ;
+                 saf:serialNumber ?serialNumber ;
+                 ?part a saf:Part ;
+                 saf:fitsModel ?model .
+      FILTER(?model = ?appliance)
+    }
+--- CQ7 (PARSE ERROR)
+    SELECT ?notation WHERE {
+      ?ticket a saf:ServiceTicket ; saf:hasFault "fridge warm" ; saf:holder ?certification ; saf:issuedOn ?issuedOn ; saf:holder ?certification ; saf:holder ?certification ; saf:holder ?certification ; saf:holder ?certification ; saf:holder ?certification ; saf:holder ?certification ; saf:holder ?certification ; saf:holder ?certification ; saf:holder ?certification ; saf:holder ?certification ; saf:holder ?certification ; saf:holder ?certification ; saf:holder ?certification ; saf:holder ?certification ; saf:holder ?certification ; saf:holder ?certification ; saf:holder ?certification ; saf:holder ?certification ; saf:holder ?certification ; saf:holder ?certification ; saf:holder ?certification ; saf:holder ?certification ; saf:holder ?certification ; saf:holder ?certification ; saf:holder ?certification ; saf:holder ?certification ; saf:holder ?certification ; saf:holder ?certification ; saf:holder ?certification ; saf:holder ?certification ; saf:holder ?certification ; saf:holder ?certification ; saf:holder ?certification ; saf:holder ?certification ; saf:holder ?certification ; saf:holder ?certification ; saf:holder ?certification ; saf:holder ?certification ; saf:holder ?certification ; saf:holder ?certification ; saf:holder ?certification ; saf:holder ?certification ; saf:holder ?certification ; saf:holder ?certification ; saf:holder ?certification ; saf:holder ?certification ; saf:holder ?certification ; saf:holder ?certification ; saf:holder ?certification ; saf:holder ?certification ; saf:holder ?certification ; saf:holder ?
+--- CQ8 (PARSE ERROR)
+    SELECT ?customer WHERE {
+      ?c a saf:Customer ;
+         ?appliance a saf:Appliance ;
+         ?ticket a saf:ServiceTicket ;
+         ?warranty a saf:Warranty ;
+         ?part a saf:Part ;
+         ?visit a saf:ServiceVisit ;
+         ?serviceBulletin a saf:ServiceBulletin ;
+         ?serviceTicket a saf:ServiceTicket ;
+         ?serviceVisit a saf:ServiceVisit ;
+         ?warranty a saf:Warranty ;
+         ?warranty a saf:Warranty ;
+         ?warranty a saf:Warranty ;
+         ?warranty a saf:Warranty ;
+         ?warranty a saf:Warranty ;
+         ?warranty a saf:Warranty ;
+         ?warranty a saf:Warranty ;
+         ?warranty a saf:Warranty ;
+         ?warranty a saf:Warranty ;
+         ?warranty a saf:Warranty ;
+         ?warranty a saf:Warranty ;
+         ?warranty a saf:Warranty ;
+         ?warranty a saf:Warranty ;
+         ?warranty a saf:Warranty ;
+         ?warranty a saf:Warranty ;
+         ?warranty a saf:Warranty ;
+         ?warranty a saf:Warranty ;
+         ?warranty a saf:Warranty ;
+         ?warranty a saf:Warranty ;
+         ?warranty a saf:Warranty ;
+         ?warranty a saf:Warranty ;
+         ?warranty a saf:Warranty ;
+         ?warranty a saf:Warranty ;
+         ?warranty a saf:Warranty ;
+         ?warranty a saf:Warranty ;
+         ?warranty a saf:Warranty ;
+         ?warranty a saf:Warranty ;
+         ?warranty a saf:Warranty ;
+         ?warranty a saf:Warranty ;
+         ?warranty a saf:Warranty ;
+         ?warranty a saf:Warranty ;

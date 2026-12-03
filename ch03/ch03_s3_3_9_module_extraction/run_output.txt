@@ -1,0 +1,48 @@
+=== A. W3C PROV-O (2013-04-30): Full Import vs ROBOT v1.9.11 MIREOT / BOT / TOP / STAR
+  seed signature (5 terms): prov:Activity, prov:Entity, prov:Agent, prov:SoftwareAgent, prov:wasAssociatedWith
+  method   axioms  logical  classes  obj_props  triples  tokens  clash_on_conflict  sw_agent_sub_agent
+  FULL        973      181       31         44     1146   19493  YES (inconsistent)  YES
+  MIREOT      101        6        5          3      102    2288  NO  (silent miss)   YES
+  BOT         142       19        4          7      181    3522  YES (inconsistent)  YES
+  TOP         821      158       24         42      955   16033  YES (inconsistent)  YES
+  STAR        142       19        4          7      181    3522  YES (inconsistent)  YES
+
+=== B. BFO 2020 Core: Full Import vs ROBOT v1.9.11 MIREOT / BOT / TOP / STAR
+  seed signature (3 terms): BFO_0000015 (process), BFO_0000023 (role), BFO_0000040 (material entity)
+  method   axioms  logical  classes  obj_props  triples  tokens  catches_process_material_clash  keeps_entity_root
+  FULL        602      192       36         40     1014   14545  YES (inconsistent)              YES
+  MIREOT       62        9       10          0       64    1527  NO  (silent miss)               YES
+  BOT          69       11       10          0       77    1756  YES (inconsistent)              YES
+  TOP         588      189       35         40      965   14013  YES (inconsistent)              NO
+  STAR         62        9        9          0       70    1638  YES (inconsistent)              NO
+
+=== C. Saffron Enterprise Ontology: Warranty Eligibility Agent Projection (ROBOT v1.9.11 + HermiT + SPARQL)
+  seed signature Sigma_elig (9 terms): WarrantyClaim, CoveredClaim, InForceWarranty, Warranty, Appliance, Component, backedByWarranty, concernsAsset, coversAppliance
+  method   axioms  logical  classes  obj_props  triples  tokens  Q1_covered_claims  Q2_bad_claim_clash  Q3_appliance_subtypes
+  FULL        334      148       60         23      351    3920  claim_391          YES (inconsistent)  3 (GasHob,Refrigerator,WashingMachine)
+  MIREOT       44       14       12          4       46     591  NONE (missed)      NO  (silent miss)   0 (none)
+  BOT          48       20       11          3       61     689  claim_391          YES (inconsistent)  0 (none)
+  TOP         260      111       43         21      273    3006  claim_391          YES (inconsistent)  3 (GasHob,Refrigerator,WashingMachine)
+  STAR         36       14        8          3       49     567  claim_391          YES (inconsistent)  0 (none)
+  token reduction (cl100k_base): STAR cuts 3920 -> 567 tokens (-85.5%); BOT cuts 3920 -> 689 tokens (-82.4%), both with 100% preservation of Q1 and Q2.
+
+=== D. Syntactic Locality Algorithm from First Principles (Miniature ALC Saffron TBox)
+  seed without property {WarrantyClaim, Component}:
+    BOT  module (1/7 axioms): ax3  (ax5 is bot-local because concernsAsset -> bot makes All(bot,bot) == Top!)
+  seed with property Sigma = {WarrantyClaim, concernsAsset, Component}:
+    BOT  module (4/7 axioms): ax3, ax5, ax2, ax4
+    TOP  module (3/7 axioms): ax4, ax5, ax1
+    STAR module (2/7 axioms): ax5, ax4
+    note: BOT pulls WarrantyClaim<=All(concernsAsset,Appliance), Appliance<=Asset, Component<=Asset, Appliance⊥Component (drops Refrigerator, ServiceVan, Invoice).
+    note: STAR eliminates Asset superclasses (ax2, ax3) because Asset is not in Sigma and entails nothing new over Sigma, keeping only {ax4, ax5}.
+
+=== E. Import Closure, Cyclic Imports and Diamond Version-Skew Detection
+  1) cyclic pair (dispatch-cyclic <-> warranty-cyclic): nodes=2, outcomes=['import_cycle_detected']
+  2) diamond version skew (booking-app-skew): nodes=5, outcomes=['import_version_conflict'], conflict={'https://example.org/saffron-mod/kernel': ['https://example.org/saffron-mod/kernel/1.0.0', 'https://example.org/saffron-mod/kernel/2.0.0']}
+  3) refactored clean DAG (booking-app-clean): nodes=4, outcomes=['ok'], topo_order=['kernel/1.0.0', 'dispatch/1.0.0', 'warranty/1.0.0', 'booking-app-clean/1.0.0']
+
+=== F. Module Contract and Conservative-Extension Compatibility Check (HermiT Entailment Diff)
+  exported signature Sigma_exp (6 classes): DomainEntity, Agreement, ServiceRecord, Warranty, InForceWarranty, ExpiredWarranty
+  v1.0.0 atomic subsumptions over Sigma_exp: 5 pairs
+  v1.0.0 -> v2.0.0 (adds saf:ExtendedWarranty outside Sigma_exp): new entailments over Sigma_exp = [] -> CONSERVATIVE (PASS)
+  v1.0.0 -> v2.1.0-breaking (adds saf:Warranty <= saf:ServiceRecord): new entailments over Sigma_exp = [('Warranty', 'ServiceRecord')] -> NON-CONSERVATIVE (FAIL)

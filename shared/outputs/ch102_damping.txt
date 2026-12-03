@@ -1,0 +1,24 @@
+
+hypertension: 68 known treatments, 885 compounds with a CbGaD path
+   worked paths for Amiloride (binds 12 genes; hypertension has 496 genes):
+      Amiloride -binds-> AOC1 -associates-> hypertension: degrees [12, 2, 1, 496], path-degree product at W=0.4 = 0.0234
+      Amiloride -binds-> SCNN1A -associates-> hypertension: degrees [12, 2, 3, 496], path-degree product at W=0.4 = 0.0151
+      Amiloride -binds-> SCNN1B -associates-> hypertension: degrees [12, 2, 1, 496], path-degree product at W=0.4 = 0.0234
+      Amiloride -binds-> SCNN1G -associates-> hypertension: degrees [12, 2, 1, 496], path-degree product at W=0.4 = 0.0234
+      Amiloride -binds-> SLC9A1 -associates-> hypertension: degrees [12, 1, 4, 496], path-degree product at W=0.4 = 0.0178
+   W=0    AUROC 0.741  known in top 10:  1  in top 25:  1  mean genes bound by top 10:  30.8  top 3: Carvedilol*, Mirtazapine, Loxapine
+   W=0.2  AUROC 0.745  known in top 10:  2  in top 25:  3  mean genes bound by top 10:  36.1  top 3: Carvedilol*, Amiloride*, Sunitinib
+   W=0.4  AUROC 0.742  known in top 10:  3  in top 25:  4  mean genes bound by top 10:  12.1  top 3: Amiloride*, Triamterene*, L-Citrulline
+   W=0.5  AUROC 0.741  known in top 10:  2  in top 25:  4  mean genes bound by top 10:   5.5  top 3: Amiloride*, Triamterene*, Carglumic Acid
+   W=0.7  AUROC 0.740  known in top 10:  2  in top 25:  3  mean genes bound by top 10:   4.6  top 3: Carglumic Acid, Triamterene*, Carbetocin
+   W=1.0  AUROC 0.738  known in top 10:  2  in top 25:  2  mean genes bound by top 10:   5.0  top 3: Carglumic Acid, Carbetocin, Norelgestromin
+
+multiple sclerosis: 11 known treatments, 262 compounds with a CbGaD path
+   W=0    AUROC 0.729  known in top 10:  0  in top 25:  0  mean genes bound by top 10:   8.8  top 3: Glucosamine, Ergocalciferol, Calcidiol
+   W=0.2  AUROC 0.736  known in top 10:  0  in top 25:  1  mean genes bound by top 10:   8.5  top 3: Calcidiol, Ergocalciferol, Alfacalcidol
+   W=0.4  AUROC 0.737  known in top 10:  1  in top 25:  1  mean genes bound by top 10:   7.2  top 3: Calcidiol, Ergocalciferol, Raltegravir
+   W=0.5  AUROC 0.737  known in top 10:  1  in top 25:  1  mean genes bound by top 10:   4.7  top 3: Calcidiol, Raltegravir, Ergocalciferol
+   W=0.7  AUROC 0.738  known in top 10:  1  in top 25:  1  mean genes bound by top 10:   4.7  top 3: Calcidiol, Raltegravir, S-Adenosylmethionine
+   W=1.0  AUROC 0.738  known in top 10:  1  in top 25:  1  mean genes bound by top 10:   4.7  top 3: Raltegravir, Calcidiol, S-Adenosylmethionine
+
+(* = a known treatment in Hetionet's CtD edges)

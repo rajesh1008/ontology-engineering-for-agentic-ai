@@ -1,0 +1,69 @@
+@prefix saf:  <https://example.org/saffron#> .
+@prefix ref:  <https://example.org/saffron-ref#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
+# The Saffron reference sheet as data (fictional teaching data; Saffron Appliances is invented).
+
+# ---- people
+saf:cust_anita_k a saf:Customer ; saf:name "Anita Kulkarni" ; saf:livesIn saf:KoregaonPark ;
+    saf:owns saf:FL340-2291, saf:AW7-0817 .
+saf:cust_anita_p a saf:Customer ; saf:name "Anita Patil" ; saf:livesIn saf:Kothrud ;
+    saf:owns saf:FL340-2290 ; ref:scope ref:LabOnly .
+saf:tech_meera a saf:Technician ; saf:name "Meera Joshi" ; saf:serves saf:Pune ;
+    saf:certifiedFor saf:FrostLine340, saf:AquaWave7 .
+saf:tech_ravi a saf:Technician ; saf:name "Ravi Deshmukh" ; saf:serves saf:Pune ;
+    saf:certifiedFor saf:FrostLine340 .
+saf:KoregaonPark a saf:Locality ; saf:inCity saf:Pune .
+saf:Kothrud a saf:Locality ; saf:inCity saf:Pune .
+
+# ---- things and their cover
+saf:FL340-2291 a saf:Refrigerator ; saf:ofModel saf:FrostLine340 ; saf:coveredBy saf:W-std-2291 .
+saf:FL340-2290 a saf:Refrigerator ; saf:ofModel saf:FrostLine340 ; saf:coveredBy saf:W-std-2290 .
+saf:AW7-0817 a saf:WashingMachine ; saf:ofModel saf:AquaWave7 ; saf:coveredBy saf:W-std-0817 .
+saf:FL340-2295 a saf:Refrigerator ; saf:ofModel saf:FrostLine340 ; ref:scope ref:LabOnly .
+saf:W-std-2291 a saf:StandardWarranty ; saf:validFrom "2025-03-10"^^xsd:date ; saf:validUntil "2027-03-09"^^xsd:date .
+saf:W-std-2290 a saf:StandardWarranty ; saf:validFrom "2024-07-01"^^xsd:date ; saf:validUntil "2026-06-30"^^xsd:date .
+saf:W-std-0817 a saf:StandardWarranty ; saf:validFrom "2025-08-18"^^xsd:date ; saf:validUntil "2027-08-17"^^xsd:date .
+
+# ---- tickets: one id, one situation
+saf:ticket_101 a saf:ServiceTicket ; saf:concerns saf:FL340-2291 ; ref:block ref:shared .
+saf:ticket_102 a saf:ServiceTicket ; saf:concerns saf:AW7-0817 ; ref:block ref:shared .
+saf:ticket_201 a saf:ServiceTicket ; saf:concerns saf:FL340-2290 ; ref:block ref:ch2 .
+saf:ticket_202 a saf:ServiceTicket ; saf:concerns saf:FL340-2291 ; ref:block ref:ch2 .
+saf:ticket_203 a saf:ServiceTicket ; ref:block ref:ch2 ; ref:scope ref:DefectFixture .
+ref:pack a ref:IdBlock ; ref:idPrefix "ticket_1" ; rdfs:label "Part VIII domain pack (Lab 0, Section 22.1)" .
+ref:ch2 a ref:IdBlock ; ref:idPrefix "ticket_2" ; rdfs:label "Chapter 2 labs" .
+ref:shared a ref:IdBlock ; rdfs:label "pack ids that keep the same meaning in Chapter 2" .
+# pack excerpt: ids the domain pack already uses for other situations
+saf:ticket_103 ref:block ref:pack ; rdfs:comment "Asha Menon's FlameLine GH200 hob, SN-441, fault G03" .
+saf:ticket_104 ref:block ref:pack ; rdfs:comment "Bhavna's gas hob in Nagpur" .
+saf:ticket_105 ref:block ref:pack ; rdfs:comment "gas visit attended by Farah Shaikh, 16 September 2026" .
+
+# ---- named outcomes: tool refusals are kebab-case, duty outcomes are snake_case
+ref:ticket-not-found a ref:ToolRefusal .
+ref:unknown-unit a ref:ToolRefusal .
+ref:cover-not-in-force a ref:ToolRefusal .
+ref:missing-as-of a ref:ToolRefusal .
+ref:unpinned-model a ref:ToolRefusal .
+ref:serial-not-bound-to-ticket a ref:ToolRefusal .
+ref:technician-not-certified a ref:ToolRefusal .
+ref:certification-not-current a ref:ToolRefusal .
+ref:bulletin-not-in-force a ref:ToolRefusal .
+ref:bulletin-requirement-unmet a ref:ToolRefusal .
+ref:limit-reached a ref:StopReason .
+ref:ambiguous_entity a ref:DutyOutcome .
+ref:unknown_entity a ref:DutyOutcome .
+ref:job_not_run a ref:DutyOutcome .
+ref:no_covering_warranty a ref:DutyOutcome .
+
+# ---- case floors and the unit types each one owns
+ref:Saffron a ref:Case ; rdfs:label "Saffron Appliances (field service)" ; ref:sections "1.1-30.1" .
+ref:Harbour a ref:Case ; rdfs:label "Harbour Clinic (healthcare)" ; ref:sections "25.1-25.2" ;
+    ref:ownsUnit ref:ClinicEncounter .
+ref:Northline a ref:Case ; rdfs:label "Northline Engineering (software and IT service)" ; ref:sections "26.1" ;
+    ref:ownsUnit ref:ServiceDependency .
+ref:Meridian a ref:Case ; rdfs:label "Meridian Savings (retail banking)" ; ref:sections "26.3" ;
+    ref:ownsUnit ref:ConsentRecord, ref:LoanAccount .
+ref:Investigations a ref:Case ; rdfs:label "Investigations desk (public sector)" ; ref:sections "26.5" ;
+    ref:ownsUnit ref:ChainOfCustody .
+ref:steward_field_service a ref:Steward ; rdfs:label "field-service steward" .

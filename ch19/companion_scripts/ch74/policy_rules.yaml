@@ -1,0 +1,11 @@
+# Three policy sentences for the Step 7 template (fictional Saffron policy), each with a probe that should violate it.
+rules:
+  - id: R1
+    text: Every service ticket records exactly one opening date (saf:openedOn), as an xsd:date.
+    probe: drop saf:openedOn from saf:ticket_106
+  - id: R2
+    text: Every warranty has exactly one start date (saf:validFrom) and exactly one end date (saf:validUntil).
+    probe: add a second saf:validUntil "2029-12-03"^^xsd:date to saf:w_19
+  - id: R3
+    text: Every certification has exactly one holder (saf:holder), who must be a saf:Technician.
+    probe: add saf:holder saf:cust_asha to saf:cert_C88

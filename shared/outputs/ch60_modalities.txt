@@ -1,0 +1,25 @@
+Appliance        extensional physical continuous identity=serialNumber individuals=31
+Part             intensional symbolic continuous identity=partNumber   individuals=8
+ProductModel     intensional symbolic continuous identity=name         individuals=8
+Customer         extensional physical continuous identity=social       individuals=22
+Technician       extensional physical continuous identity=social       individuals=10
+ServiceTicket    logical     digital  span       identity=none         individuals=43
+ServiceVisit     extensional physical instant    identity=none         individuals=14
+Warranty         intensional symbolic span       identity=none         individuals=32
+Certification    intensional symbolic span       identity=name         individuals=6
+ServiceBulletin  intensional symbolic instant    identity=name         individuals=16
+
+findings (13):
+ - Customer: identity is social; the pack holds only a name for 22 individuals (0 repeated), so two people with one name could not be told apart
+ - Technician: identity is social; the pack holds only a name for 10 individuals (0 repeated), so two people with one name could not be told apart
+ - ServiceTicket: committed to span, but the ontology has no end property
+ - unit_BM_5530 is coveredBy 2 warranties: [('w_5530', '2026-05-21', '2027-05-20'), ('xw_5530', '2027-05-21', '2030-05-20')]
+ - tech_dev certifiedFor GH200 (continuous), but GasIntervention certification: expired 2026-11-01
+ - tech_dev certifiedFor OvenChef60 (continuous), but GasIntervention certification: expired 2026-11-01
+ - tech_imran certifiedFor BreezeMax15 (continuous), but RefrigerantHandling certification: expired 2026-02-28
+ - tech_imran certifiedFor FrostLine520 (continuous), but RefrigerantHandling certification: expired 2026-02-28
+ - tech_imran certifiedFor FrostLine340 (continuous), but RefrigerantHandling certification: expired 2026-02-28
+ - tech_leela certifiedFor FrostLine520 (continuous), but RefrigerantHandling certification: no Certification record
+ - tech_meera certifiedFor FrostLine340 (continuous), but RefrigerantHandling certification: no Certification record
+ - tech_ravi certifiedFor FrostLine340 (continuous), but RefrigerantHandling certification: no Certification record
+ - tech_tara certifiedFor FrostLine340 (continuous), but RefrigerantHandling certification: no Certification record

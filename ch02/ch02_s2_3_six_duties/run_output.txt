@@ -1,0 +1,57 @@
+=== Part A: describe (RDFS / OWL RL) versus check (SHACL)
+  RDFS entails ticket_203 a Appliance: True
+  OWL RL error: Disjoint classes saf:ServiceTicket and saf:Appliance have a common individual saf:ticket_203
+  FL340-2295 has a warranty asserted or entailed: False
+  SHACL (inference=none): conforms=False; 2 violation(s)
+    - saf:FL340-2295 saf:coveredBy MinCountConstraintComponent
+    - saf:ticket_203 (node) ClassConstraintComponent
+  SHACL (inference=rdfs): conforms=False; 2 violation(s)
+    - saf:FL340-2295 saf:coveredBy MinCountConstraintComponent
+    - saf:ticket_203 saf:ofModel MinCountConstraintComponent
+
+=== Part B: an ontology-based check of generated queries
+  Q1 (as intended): rows=1 check=PASS
+  Q2 (direction reversed): rows=0 check=FAIL
+    explanation for repair: property saf:coveredBy has domain saf:Appliance, but ?w is a saf:Warranty
+    explanation for repair: property saf:coveredBy has range saf:Warranty, but ?a is a saf:Refrigerator
+
+=== Part C: six duties on one request
+--- S1 full message
+  J1 ground customer    ok saf:cust_anita_k
+  J1 ground unit        ok saf:FL340-2291 (saf:Refrigerator from 'fridge')
+  J2 resolve tomorrow   ok 2026-12-01 Tuesday (Asia/Calcutta)
+  J3 cover on date      ok in force saf:W-std-2291 2025-03-10..2027-03-09
+  J3 qualified tech     ok saf:tech_ravi
+  J4 book covered visit ok proposal
+  proposal: {"tool": "book_service_visit", "unit": "saf:FL340-2291", "technician": "saf:tech_ravi", "date": "2026-12-01"}
+  J5 explain: covered by saf:W-std-2291 2025-03-10..2027-03-09; saf:tech_ravi certified for saf:FrostLine340, free 2026-12-01
+  J6 same ids: warranty check and booking use saf:FL340-2291 -> True
+--- S2 no locality
+  J1 ground customer    ambiguous_entity saf:cust_anita_k saf:cust_anita_p
+  J1 ground unit        blocked by J1 ground customer
+  J2 resolve tomorrow   ok 2026-12-01 Tuesday (Asia/Calcutta)
+  J3 cover on date      blocked by J1 ground unit
+  J3 qualified tech     blocked by J1 ground unit
+  J4 book covered visit blocked by J3 cover on date, J3 qualified tech
+  write: NOT EXECUTED; ask the customer to confirm her locality or serial
+--- S3 cover check skipped
+  J1 ground customer    ok saf:cust_anita_k
+  J1 ground unit        ok saf:FL340-2291 (saf:Refrigerator from 'fridge')
+  J2 resolve tomorrow   ok 2026-12-01 Tuesday (Asia/Calcutta)
+  J3 cover on date      job_not_run
+  J3 qualified tech     ok saf:tech_ravi
+  J4 book covered visit blocked by J3 cover on date
+  write: NOT EXECUTED; required duty missing
+--- S4 the other Anita
+  J1 ground customer    ok saf:cust_anita_p
+  J1 ground unit        ok saf:FL340-2290 (saf:Refrigerator from 'fridge')
+  J2 resolve tomorrow   ok 2026-12-01 Tuesday (Asia/Calcutta)
+  J3 cover on date      no_covering_warranty saf:W-std-2290 2024-07-01..2026-06-30
+  J3 qualified tech     ok saf:tech_ravi
+  J4 book covered visit blocked by J3 cover on date
+  write: NOT EXECUTED; named refusal; offer a paid diagnostic visit
+
+=== Part D: eight-question readiness test
+  drafting assistant         1/8 -> prompt + glossary
+  single-system report bot   3/8 -> lightweight ontology
+  Saffron service desk       8/8 -> core architecture

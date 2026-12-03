@@ -1,0 +1,12 @@
+fault codes from the service spreadsheet, linked to a reused DUL hook
+   yes to scenarios [2, 7, 3] -> scenarios [1, 2, 3, 7]
+   model: 6-phase waterfall; phases: initiation > reuse > reengineering > design > implementation > maintenance
+merge the dealer's appliance taxonomy with ours and redesign it
+   yes to scenarios [6] -> scenarios [1, 3, 5, 6]
+   model: iterative-incremental, each iteration a 6+merging-phase waterfall; phases: initiation > reuse > merging > reengineering > design > implementation > maintenance
+Hindi and Marathi labels for the desk vocabulary
+   yes to scenarios [9] -> scenarios [1, 9]
+   model: iterative-incremental, each iteration a 4-phase waterfall; phases: initiation > design > implementation > maintenance
+a brand-new module for refrigerant handling, no resources
+   yes to scenarios - -> scenarios [1]
+   model: 4-phase waterfall; phases: initiation > design > implementation > maintenance

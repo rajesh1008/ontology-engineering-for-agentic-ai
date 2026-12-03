@@ -1,0 +1,16 @@
+# Fictional Saffron core extract for the Section 1.4 lab: OWL + SKOS, pinned, no imports.
+@prefix owl:  <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
+@prefix saf:  <https://example.org/saffron#> .
+
+<https://example.org/saffron> a owl:Ontology ;
+    owl:versionIRI <https://example.org/saffron/0.4.0> .
+
+saf:Warranty a owl:Class .
+saf:ExtendedWarranty a owl:Class ; rdfs:subClassOf saf:Warranty .
+saf:Party a owl:Class ; owl:disjointWith saf:Appliance .
+saf:Appliance a owl:Class .
+saf:covers a owl:ObjectProperty ; rdfs:domain saf:Warranty ; rdfs:range saf:Appliance .
+saf:faultCodes a skos:ConceptScheme ; skos:prefLabel "Fault codes"@en .

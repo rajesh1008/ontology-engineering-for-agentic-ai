@@ -1,0 +1,6 @@
+@prefix saf:  <https://example.org/saffron#> .
+@prefix obo:  <http://purl.obolibrary.org/obo/> .
+@prefix owl:  <http://www.w3.org/2002/07/owl#> .
+# P6 (fictional): "every appliance is a BFO object, and every BFO object is an appliance".
+<https://example.org/saffron-hook/bfo-eq> a owl:Ontology .
+saf:Appliance owl:equivalentClass obo:BFO_0000030 .

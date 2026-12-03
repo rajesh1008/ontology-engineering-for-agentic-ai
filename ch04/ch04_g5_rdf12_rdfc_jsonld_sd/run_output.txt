@@ -1,0 +1,21 @@
+=== PART A: W3C RDFC-1.0 CANONICALISATION (pyoxigraph + pyld) ===
+  isomorphic relabelled datasets equal (RDFC-1.0) = True | sha256=20c7ce216054e79f... (4 quads)
+  tampered dataset (90 -> 95) differs  (RDFC-1.0) = True | sha256=a79d055ab6320e51...
+  pyld URDNA2015 cross-check equal                = True
+
+=== PART B: JSON-LD 1.1 SCOPED CONTEXTS, @protected & FRAMING ===
+  scoped 'status' on ServiceTicket -> https://example.org/saffron#ticketStatus
+  scoped 'status' on Warranty      -> https://example.org/saffron#warrantyStatus
+  @protected override blocked      = True (JsonLdError (protected term redefinition))
+  framed root=saf:cust_anita_k -> nested warranty=saf:W-std-2291 | round-trip isomorphic=True
+
+=== PART C: W3C RDF 1.2 TRIPLE TERMS, REIFIERS & DIRECTIONAL STRINGS ===
+  pyoxigraph 0.5.13 loaded_quads=11 | asserted(anita_k)=True | asserted(anita_p)=False
+  SPARQL 1.2 reifiers: claim_501(cust_anita_k<-ref_sheet_2_4_2, conf=1.0), claim_ext_a(cust_anita_p<-bulletin_501, conf=0.62), claim_ext_b(cust_anita_p<-invoice_2291, conf=0.94)
+  directional language tag (@ar--rtl) preserved in N-Triples 1.2 = True
+  rdflib 7.6.0 fails early on VERSION "1.2" (BadSyntax)          = True
+
+=== PART D: LIVE HTTP SERVED SPARQL SD + VoID + DCAT 3 (DUAL PARSER) ===
+  HTTP GET /sparql -> 200 (text/turtle; charset=utf-8)
+  rdflib=26 triples vs pyoxigraph=26 triples (match=True)
+  DCAT 3 version=0.5.4 (prev=saffron_dataset_0_5_3) | VoID counts={'master': 111, 'ontology': 11} | sum_ok=True

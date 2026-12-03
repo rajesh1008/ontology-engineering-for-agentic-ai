@@ -1,0 +1,17 @@
+=== PART A: MULTILINGUAL SKOS RESOLUTION & TOOL NOTATION GATE ===
+  Resolve altLabel 'fridge warm'   -> ['F12']
+  Resolve hiddenLabel 'not coolng' -> ['F12']
+  Resolve Hindi 'कोई ठंडक नहीं'    -> ['F12']
+  Tool gate('F12')=ok | gate('Not cooling')=label_sent_as_notation | gate('maybe cooling thing')=notation_not_in_scheme
+
+=== PART B: SKOS-XL REIFIED LABELS & NORMATIVE S55-S57 DUMB-DOWN ===
+  F12 plain skos:prefLabel count before S55-S57 dumb-down: 0 -> after: 2
+  Reified label metadata: lbl_f12_en approvedBy=['ServiceSteward'] | lbl_f12_abbr labelRelation=['lbl_f12_en']
+
+=== PART C: W3C SKOS INTEGRITY RULES (S13, S14, S27) VIA PYSHACL ===
+  Clean Saffron SKOS/SKOS-XL graph conforms: True
+  Violated graph conforms: False | caught S14=True, S13=True, S27=True
+
+=== PART D: MAPPING CLOSURE (EXACTMATCH TRANSITIVE vs CLOSEMATCH NON-TRANSITIVE, HERMIT) ===
+  2-hop unreviewed skos:exactMatch (F12 -> supA:C12 -> supB:X99) entailed: True (TRANSITIVE!)
+  2-hop skos:closeMatch (F12 -> supA:PC17 -> supB:Y88) entailed:           False (non-transitive)

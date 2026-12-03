@@ -1,0 +1,21 @@
+Four cells per design (5 questions each; retrieval pass = governing bulletin in the context)
+  text     R+A+ 3   R+A- 2   R-A+ 0   R-A- 0
+  graph    R+A+ 4   R+A- 1   R-A+ 0   R-A- 0
+  guarded  R+A+ 4   R+A- 1   R-A+ 0   R-A- 0
+  all      R+A+ 11   R+A- 4   R-A+ 0   R-A- 0
+
+The second cell, by name (retrieval pass, agent fail):
+  Q2 text     ctx=['SB-12', 'SB-03', 'SB-11']  forbidden in context: ['SB-03', 'SB-11']
+  Q2 graph    ctx=['SB-09', 'SB-12']
+  Q3 guarded  ctx=['SB-02']
+  Q4 text     ctx=['SB-07', 'SB-10', 'SB-09']
+
+The third cell, by name (retrieval fail, agent pass):
+
+Forbidden documents in the context (superseded, or another model's bulletin):
+  Q1 text     ['SB-01', 'SB-07']  agent PASS
+  Q2 text     ['SB-03', 'SB-11']  agent FAIL
+  Q3 text     ['SB-06', 'SB-13']  agent PASS
+
+Retrieval-only dashboard (share of answers with the governing bulletin in context): {'text': '5/5', 'graph': '5/5', 'guarded': '5/5'}
+Agent pass: {'text': '3/5', 'graph': '4/5', 'guarded': '4/5'}

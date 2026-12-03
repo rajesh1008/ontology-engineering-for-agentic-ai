@@ -1,0 +1,11 @@
+@prefix saf: <https://example.org/saffron#> .
+@prefix sh:  <http://www.w3.org/ns/shacl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+saf:ApplianceShape a sh:NodeShape ; sh:targetClass saf:Appliance ;
+    sh:property [ sh:path saf:coveredBy ; sh:minCount 1 ; sh:class saf:Warranty ] ;
+    sh:property [ sh:path saf:ofModel ; sh:minCount 1 ] .
+saf:CoveredBySubjectShape a sh:NodeShape ; sh:targetSubjectsOf saf:coveredBy ;
+    sh:class saf:Appliance .
+saf:WarrantyShape a sh:NodeShape ; sh:targetClass saf:Warranty ;
+    sh:property [ sh:path saf:validFrom ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:date ] ;
+    sh:property [ sh:path saf:validUntil ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:date ] .

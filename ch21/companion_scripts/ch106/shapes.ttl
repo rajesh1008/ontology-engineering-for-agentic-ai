@@ -1,0 +1,8 @@
+@prefix sh:  <http://www.w3.org/ns/shacl#> .
+@prefix ped: <https://example.org/saffron/pedigree#> .
+ped:PedigreeShape a sh:NodeShape ; sh:targetClass ped:Pedigree ;
+  sh:property [ sh:path ped:createdBy ; sh:minCount 1 ; sh:message "A pedigree needs a creator." ] ;
+  sh:property [ sh:path ped:signedBy ; sh:minCount 1 ; sh:message "Unsigned: this is a document, not a certified pedigree." ] ;
+  sh:property [ sh:path ped:creationStatus ; sh:minCount 1 ; sh:maxCount 1 ; sh:in ( ped:initial ped:intermediate ped:final ) ;
+                sh:message "creationStatus must be exactly one of initial, intermediate, final." ] ;
+  sh:property [ sh:path ped:certifiesConsignment ; sh:minCount 1 ; sh:message "A pedigree must certify a consignment." ] .

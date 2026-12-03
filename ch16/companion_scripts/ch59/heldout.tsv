@@ -1,0 +1,17 @@
+# Held-out teaching data (fictional), written after the keyword rules in ch59_cascade.py were frozen; new wording on purpose.
+Are they entitled to a free repair on this one?	cover
+Oven light flickers and the element is barely warm.	fault
+Get an engineer to the Kapoor flat on Monday.	booking
+The cooker hood rattles; would their membership handle that?	cover,fault
+Pilot flame goes out within a minute, can someone attend today?	fault,booking
+Is labour included or just parts?	cover
+Display shows F3 and the drum will not turn.	fault
+Reschedule Dev's appointment to the afternoon.	booking
+What tier is the customer on?	cover
+The gas ring makes a popping sound when lit.	fault
+Arrange a visit and tell me if the replacement is chargeable.	cover,booking
+Knob is loose and the flame is uneven.	fault
+Pencil us in for a maintenance check.	booking
+Did the renewal lapse before the fault was reported?	cover,fault
+Fridge is warm and the compressor hums constantly.	fault
+Earliest slot for a gas-safe engineer please, the hob won't ignite and they say it's under guarantee.	cover,fault,booking

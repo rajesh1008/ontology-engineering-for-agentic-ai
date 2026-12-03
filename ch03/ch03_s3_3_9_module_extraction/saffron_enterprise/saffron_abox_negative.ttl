@@ -1,0 +1,12 @@
+@prefix saf:  <https://example.org/saffron#> .
+@prefix owl:  <http://www.w3.org/2002/07/owl#> .
+@prefix rdf:  <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
+
+# Negative ABox fixture (inconsistent under full / BOT / TOP / STAR because
+# WarrantyClaim <= allValuesFrom concernsAsset Appliance, comp_2291 is a Component,
+# and Appliance disjointWith Component; SILENTLY CONSISTENT under MIREOT!)
+saf:comp_2291 a saf:Compressor , saf:Component .
+saf:claim_392 a saf:WarrantyClaim ;
+    saf:concernsAsset saf:comp_2291 .

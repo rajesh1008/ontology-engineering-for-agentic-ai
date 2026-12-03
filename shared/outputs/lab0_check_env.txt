@@ -1,0 +1,23 @@
+[OK] Python >= 3.10         3.13.5
+[OK] rdflib                 7.6.0
+[OK] pyshacl                0.40.2
+[OK] owlrl                  7.6.2
+[OK] owlready2              installed
+[OK] mcp                    installed
+[OK] pytest                 9.2.0
+[OK] neo4j                  6.4.1
+[OK] numpy                  2.5.5
+[OK] fastembed              0.9.1
+[OK] rank_bm25              installed
+[OK] yaml                   6.0.4
+[OK] llama_cpp              0.3.38
+[OK] Java (for HermiT)      openjdk version "21.0.13.1" 2026-11-17
+[OK] pack/saffron-core.ttl  
+[OK] pack/data.ttl          
+[OK] pack/bulletins.ttl     
+[OK] pack/shapes.ttl        
+[OK] pack/cqs.yaml          
+[OK] local LLM (GGUF)       qwen2.5-1.5b-instruct-q4_k_m.gguf
+[OK] Neo4j server           5.26.0 community, 55 n10s procedures
+
+All checks passed.

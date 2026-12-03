@@ -1,0 +1,17 @@
+=== PART A: MEREOLOGY TAXONOMY & TRANSITIVITY FALLACY (HERMIT) ===
+  Transitive functional parthood (valve_321 componentOf unit_FL340_2291): True
+  Non-transitive membership (igniter_321 memberOf warehouse_pune):        False (fallacy prevented!)
+  Cross-kind isolation (ravi_arm_321 partOf/memberOf team_pune):          False (fallacy prevented!)
+  Irreflexive proper part (comp_321 directComponentOf comp_321):          HermiT rc=1 (rejected=True)
+
+=== PART B: ONTOLOGICAL DEPENDENCE (SPECIFIC vs GENERIC, HERMIT + SHACL) ===
+  Orphan Quality (orphan_q_321 missing inheresIn): HermiT consistent=True (OWA) | pySHACL conforms=False
+  Quality migrating across two distinct bearers:   HermiT rc=1 (rejected=True; non-migration enforced!)
+
+=== PART C: WORKED ONTOUML -> GUFO OWL 2 DL + SHACL COMPILATION ===
+  Compiled OWL 2 DL axioms: 86 triples | Clean ABox HermiT consistent = True
+  RoleMixin + Category inference (cust_anita_k -> Customer & Party):   True
+  Phase overlap clash (InServiceAppliance + ScrappedAppliance):        HermiT rc=1 (rejected=True)
+  Dual-Kind identity clash (Person + Appliance):                       HermiT rc=1 (rejected=True)
+  Compiled SHACL on clean model:                                       conforms=True
+  Compiled SHACL on 1-entity Relator + phaseless Washer:               conforms=False (violations=2)

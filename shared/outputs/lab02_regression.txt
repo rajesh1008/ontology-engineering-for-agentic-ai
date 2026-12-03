@@ -1,0 +1,6 @@
+$ sed "s/saf:certifiedFor/saf:isCertifiedFor/g" pack/data.ttl > /tmp/data-renamed.ttl
+$ SAFFRON_DATA=/tmp/data-renamed.ttl pytest -q labs/test_cqs.py
+E       AssertionError: CQ1 returned nothing: 'Which technicians may attend ticket 102 (model certified, city served)?'
+E       assert []
+FAILED labs/test_cqs.py::test_cq[CQ1] - AssertionError: CQ1 returned nothing:...
+1 failed, 7 passed in 0.21s

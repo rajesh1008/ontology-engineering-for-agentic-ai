@@ -1,0 +1,24 @@
+=== PART A: CRYPTOGRAPHIC ARTIFACT SIGNING (ED25519 + IN-TOTO/SLSA ATTESTATION) ===
+  Artifact SHA-256:                   3653f8e53f034b4808df6825bb119a2fd6264616a46fec639eff4f31db1a4ef4
+  Deterministic Ed25519 sig (prefix): de2d86f8ee0c5108969b00dcad23217c... (64 bytes)
+  Verify intact attestation + key1:   PASS=True
+  1-byte tampered ontology digest OK: False (gate: artifact_hash_mismatch)
+  1-byte tampered attestation verify: PASS=False (gate: signature_invalid)
+  Wrong public key (key2) verify:     PASS=False (gate: signer_untrusted)
+
+=== PART B: OASIS XML CATALOG, LOCKFILE & DIAMOND VERSION CONFLICT GATE ===
+  Resolve pinned versionIRI (kernel/1.0.0):   ok
+  Resolve unpinned bare IRI (saffron-kernel): import_not_pinned
+  Diamond version conflicts detected:         1 -> {'https://example.org/saffron-kernel': ['https://example.org/saffron-kernel/1.0.0', 'https://example.org/saffron-kernel/2.0.0']}
+
+=== PART C: SEMANTIC COMPATIBILITY GATE (HERMIT REGRESSION DIFF) ===
+  Baseline v1.0.0: consistent=True | anita_is_Party=True, fridge_is_Appliance=True
+  Upgrade v1.0.0 -> v1.1.0 (+Washer):        COMPATIBLE (all baseline entailments preserved, consistent)
+  Upgrade v1.0.0 -> v2.0.0 (drop subClass):  BREAKING (entailment dropped: ['anita_is_Party'])
+  Upgrade v1.0.0 -> v2.0.1 (Customer⊥Party): BREAKING (HermiT inconsistency introduced)
+
+=== PART D: FOUR-VECTOR ONTOLOGY SUPPLY-CHAIN THREAT MITIGATION ===
+  Attack 1 (Unpinned IRI hijack):         blocked by Part B catalog gate (import_not_pinned)
+  Attack 2 (Axiom privilege escalation):  HermiT consistent=True | BLOCKED findings=['privilege_escalation:cust_anita_k->ApprovedRefundRecipient']
+  Attack 3 (Denial-of-Reasoning bomb):    static pre-reasoner gate | BLOCKED findings=['dor_cardinality_bomb:50000']
+  Attack 4 (rdfs:comment prompt inject):  HermiT consistent=True (BLIND under Direct Semantics!) | BLOCKED findings=['annotation_prompt_injection:Fridge']

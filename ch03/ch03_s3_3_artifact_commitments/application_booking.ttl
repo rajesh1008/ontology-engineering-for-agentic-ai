@@ -1,0 +1,18 @@
+@prefix saf:  <https://example.org/saffron#> .
+@prefix task: <https://example.org/task-scheduling#> .
+@prefix app:  <https://example.org/saffron-app#> .
+@prefix owl:  <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
+# The booking agent's application ontology (fictional teaching data): binds the scheduling task to the
+# Saffron domain and describes one tool's parameters. One parameter is bound to a class nobody defines (planted).
+<https://example.org/saffron-app> a owl:Ontology ;
+    owl:imports <https://example.org/task-scheduling/1.0.0> , <https://example.org/saffron-domain> .
+saf:ServiceTicket rdfs:subClassOf task:Request .
+saf:Technician    rdfs:subClassOf task:Resource .
+saf:ServiceVisit  rdfs:subClassOf task:Assignment .
+app:book_visit a app:Tool ; rdfs:label "book_visit" ; app:parameter app:p_ticket , app:p_technician , app:p_date , app:p_slot .
+app:p_ticket     app:name "ticket"     ; app:boundTo saf:ServiceTicket .
+app:p_technician app:name "technician" ; app:boundTo saf:Technician .
+app:p_date       app:name "date"       ; app:boundTo xsd:date .
+app:p_slot       app:name "slot"       ; app:boundTo app:VisitSlot .

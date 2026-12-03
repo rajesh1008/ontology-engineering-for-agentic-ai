@@ -1,0 +1,161 @@
+@prefix dct: <http://purl.org/dc/terms/> .
+@prefix saf: <https://example.org/saffron#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+saf:SB_01 a saf:ServiceBulletin ;
+    dct:title "FrostLine 340 not cooling after power cut" ;
+    saf:addressesFault saf:F12 ;
+    saf:appliesToModel saf:FrostLine340 ;
+    saf:docPath "docs/SB-01.md" ;
+    saf:issuedOn "2025-04-14"^^xsd:date ;
+    saf:name "SB-01" ;
+    saf:recommendsPart saf:P_CR340 ;
+    saf:status "current" .
+
+saf:SB_02 a saf:ServiceBulletin ;
+    dct:title "AquaWave drain blocked (E04) diagnosis" ;
+    saf:addressesFault saf:E04 ;
+    saf:appliesToModel saf:AquaWave7,
+        saf:AquaWave9 ;
+    saf:docPath "docs/SB-02.md" ;
+    saf:issuedOn "2025-06-02"^^xsd:date ;
+    saf:name "SB-02" ;
+    saf:recommendsPart saf:P_DP07 ;
+    saf:status "current" .
+
+saf:SB_04 a saf:ServiceBulletin ;
+    dct:title "BreezeMax blowing warm air (A15)" ;
+    saf:addressesFault saf:A15 ;
+    saf:appliesToModel saf:BreezeMax15 ;
+    saf:docPath "docs/SB-04.md" ;
+    saf:issuedOn "2025-05-11"^^xsd:date ;
+    saf:name "SB-04" ;
+    saf:recommendsPart saf:P_RG15 ;
+    saf:status "current" .
+
+saf:SB_05 a saf:ServiceBulletin ;
+    dct:title "AquaWave door will not open (E07)" ;
+    saf:addressesFault saf:E07 ;
+    saf:appliesToModel saf:AquaWave7,
+        saf:AquaWave9 ;
+    saf:docPath "docs/SB-05.md" ;
+    saf:issuedOn "2025-09-03"^^xsd:date ;
+    saf:name "SB-05" ;
+    saf:recommendsPart saf:P_DL07 ;
+    saf:status "current" .
+
+saf:SB_06 a saf:ServiceBulletin ;
+    dct:title "FrostLine 520 ice on the back wall (F21)" ;
+    saf:addressesFault saf:F21 ;
+    saf:appliesToModel saf:FrostLine520 ;
+    saf:docPath "docs/SB-06.md" ;
+    saf:issuedOn "2026-01-20"^^xsd:date ;
+    saf:name "SB-06" ;
+    saf:recommendsPart saf:P_DH520 ;
+    saf:status "current" .
+
+saf:SB_07 a saf:ServiceBulletin ;
+    dct:title "DishPro 12 dishes not drying" ;
+    saf:addressesFault saf:D02 ;
+    saf:appliesToModel saf:DishPro12 ;
+    saf:docPath "docs/SB-07.md" ;
+    saf:issuedOn "2026-02-09"^^xsd:date ;
+    saf:name "SB-07" ;
+    saf:recommendsPart saf:P_DF12 ;
+    saf:status "current" .
+
+saf:SB_08 a saf:ServiceBulletin ;
+    dct:title "Smell of gas near a FlameLine hob (G09)" ;
+    saf:addressesFault saf:G09 ;
+    saf:appliesToModel saf:GH200 ;
+    saf:docPath "docs/SB-08.md" ;
+    saf:issuedOn "2026-03-02"^^xsd:date ;
+    saf:name "SB-08" ;
+    saf:recommendsPart saf:P_TC200 ;
+    saf:status "current" .
+
+saf:SB_09 a saf:ServiceBulletin ;
+    dct:title "Warranty cover for gas work under Gold plans" ;
+    saf:appliesToModel saf:GH200,
+        saf:OvenChef60 ;
+    saf:docPath "docs/SB-09.md" ;
+    saf:issuedOn "2026-04-15"^^xsd:date ;
+    saf:name "SB-09" ;
+    saf:status "current" .
+
+saf:SB_10 a saf:ServiceBulletin ;
+    dct:title "Booking rules for field visits" ;
+    saf:docPath "docs/SB-10.md" ;
+    saf:issuedOn "2026-05-05"^^xsd:date ;
+    saf:name "SB-10" ;
+    saf:status "current" .
+
+saf:SB_12 a saf:ServiceBulletin ;
+    dct:title "OvenChef 60 burner will not ignite" ;
+    saf:addressesFault saf:G03 ;
+    saf:appliesToModel saf:OvenChef60 ;
+    saf:docPath "docs/SB-12.md" ;
+    saf:issuedOn "2026-07-08"^^xsd:date ;
+    saf:name "SB-12" ;
+    saf:status "current" .
+
+saf:SB_13 a saf:ServiceBulletin ;
+    dct:title "AquaWave 9kg drain pump noise" ;
+    saf:addressesFault saf:E04 ;
+    saf:appliesToModel saf:AquaWave9 ;
+    saf:docPath "docs/SB-13.md" ;
+    saf:issuedOn "2026-08-21"^^xsd:date ;
+    saf:name "SB-13" ;
+    saf:recommendsPart saf:P_DP07 ;
+    saf:status "current" .
+
+saf:SB_14 a saf:ServiceBulletin ;
+    dct:title "Customer-facing wording for refusals" ;
+    saf:docPath "docs/SB-14.md" ;
+    saf:issuedOn "2026-09-10"^^xsd:date ;
+    saf:name "SB-14" ;
+    saf:status "current" .
+
+saf:SB_15 a saf:ServiceBulletin ;
+    dct:title "FrostLine fridge warm after moving house" ;
+    saf:addressesFault saf:F12 ;
+    saf:appliesToModel saf:FrostLine340,
+        saf:FrostLine520 ;
+    saf:docPath "docs/SB-15.md" ;
+    saf:issuedOn "2026-10-02"^^xsd:date ;
+    saf:name "SB-15" ;
+    saf:status "current" .
+
+saf:SB_16 a saf:ServiceBulletin ;
+    dct:title "Refrigerant certification lapses" ;
+    saf:addressesFault saf:A15 ;
+    saf:appliesToModel saf:BreezeMax15,
+        saf:FrostLine340,
+        saf:FrostLine520 ;
+    saf:docPath "docs/SB-16.md" ;
+    saf:issuedOn "2026-10-20"^^xsd:date ;
+    saf:name "SB-16" ;
+    saf:status "current" .
+
+saf:SB_03 a saf:ServiceBulletin ;
+    dct:isReplacedBy saf:SB_11 ;
+    dct:title "FlameLine GH-200 igniter replacement (superseded)" ;
+    saf:addressesFault saf:G03 ;
+    saf:appliesToModel saf:GH200 ;
+    saf:docPath "docs/SB-03.md" ;
+    saf:issuedOn "2025-08-19"^^xsd:date ;
+    saf:name "SB-03" ;
+    saf:recommendsPart saf:P_IG200 ;
+    saf:status "superseded" .
+
+saf:SB_11 a saf:ServiceBulletin ;
+    dct:replaces saf:SB_03 ;
+    dct:title "FlameLine GH-200 igniter replacement (current)" ;
+    saf:addressesFault saf:G03 ;
+    saf:appliesToModel saf:GH200 ;
+    saf:docPath "docs/SB-11.md" ;
+    saf:issuedOn "2026-06-30"^^xsd:date ;
+    saf:name "SB-11" ;
+    saf:recommendsPart saf:P_IG200 ;
+    saf:status "current" .
+

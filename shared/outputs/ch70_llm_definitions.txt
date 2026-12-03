@@ -1,0 +1,17 @@
+properties without a definition: 34; drafted in 35s (1.0s each)
+   not circular  9/34
+   names domain  31/34
+   names range   34/34
+   8-35 words    34/34
+pass all four checks -> to human review: 8/34
+examples that passed:
+   applies to model: The product model on which a service bulletin applies.
+   covered by: The warranty on an appliance covers the product's performance and reliability during the specified period.
+   fits model: The range on which a part fits a product model.
+   issued on: The date on which a service bulletin is issued.
+examples that failed:
+   addresses fault: The concept of 'addresses fault' relates a service bulletin to the range of diagnostic information or repair instructions provided by a manufacturer to identify and correct malfunctions in a vehicle's systems.  [failed: not circular]
+   assigned to: The technician is assigned to the service visit.  [failed: not circular]
+   attends: Attends relates a service visit to the service ticket that...  [failed: not circular]
+   certified for: The range on which a technician is certified for a product model is the set of skills, knowledge, and experience required to repair, maintain, and diagnose issues with that specific model.  [failed: not circular]
+   concerns: The range on which a service ticket concerns an appliance is the product or device that requires repair or maintenance.  [failed: not circular]

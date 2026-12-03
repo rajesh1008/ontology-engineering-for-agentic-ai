@@ -1,0 +1,21 @@
+# Chapter 73, FCA-Merge in miniature. Each ontology finds its own concepts in the text with its own lexicon.
+# "saf" = the Saffron booking ontology (labels from saffron-core.ttl and its altLabels).
+# "wty" = a FICTIONAL warranty-team vocabulary invented for this exercise (Engineer, GasTicket ...).
+saf:
+  Technician: [technician]
+  Certification: [certification, certificate]
+  GasIntervention: [gas intervention, gas supply, gas certification, gas work, gas safety]
+  RefrigerantHandling: [refrigerant]
+  Part: [part ]
+  Warranty: [warranty, cover]
+  Customer: [customer]
+  ServiceVisit: [visit]
+  ServiceBulletin: [bulletin]
+wty:
+  Engineer: [engineer, technician]
+  GasTicket: [gas certification, gas ticket]
+  SparePart: [part , spare]
+  Cover: [warranty, cover, guarantee]
+  Policyholder: [customer, policyholder]
+  CallOut: [visit, call-out]
+  Booking: [booking, book ]

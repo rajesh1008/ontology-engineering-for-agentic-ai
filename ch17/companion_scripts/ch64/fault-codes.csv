@@ -1,0 +1,15 @@
+code,description,product_line,severity,notes
+R01,Compressor does not start,FrostLine,High,check start relay P-CR-340
+R02,Compressor runs but no cooling,FrostLine,High,
+R03,Frost build-up on rear panel,FrostLine,Medium,defrost heater P-DH-520
+R04,Door gasket leaking,FrostLine,Low,
+R05,Compr. won't start,FrostLine,High,duplicate of R01? entered by Nashik depot
+W01,Drum does not spin,AquaWave,High,
+W02,Water not draining,AquaWave,Medium,
+W03,Door lock fault,AquaWave,Medium,
+E07,Thermistor reading out of range,FrostLine,Medium,
+E07,Inlet valve not opening,AquaWave,Medium,
+G01,No hot water,GH200,High,
+G02,Thermostat cut-out tripping,GH200,Call back within 24h,
+A01,Unit blows warm air,BreezeMax,High,
+A02,Defrost heater P-DH-520,FrostLine,,listed here by mistake: this is a part

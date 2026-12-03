@@ -1,0 +1,8 @@
+@prefix task: <https://example.org/task-scheduling#> .
+@prefix hc:   <https://example.org/harbour-clinic#> .
+@prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
+# Reuse test for the task ontology on the Harbour Clinic case (Section 2.4.3); all identifiers are lab-only.
+hc:req_301 a task:Request ; task:requires hc:q_phlebotomy .
+hc:nurse_301 a task:Resource ; task:holds hc:q_phlebotomy .
+hc:slot_301 a task:Slot ; task:onDate "2026-12-01"^^xsd:date .
+hc:asg_301 a task:Assignment ; task:forRequest hc:req_301 ; task:toResource hc:nurse_301 ; task:inSlot hc:slot_301 .

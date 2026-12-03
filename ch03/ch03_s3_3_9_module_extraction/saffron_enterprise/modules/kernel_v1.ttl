@@ -1,0 +1,18 @@
+@prefix saf:  <https://example.org/saffron#> .
+@prefix owl:  <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix dct:  <http://purl.org/dc/terms/> .
+
+<https://example.org/saffron-mod/kernel>
+    a owl:Ontology ;
+    owl:versionIRI <https://example.org/saffron-mod/kernel/1.0.0> ;
+    owl:versionInfo "1.0.0" ;
+    dct:license <https://creativecommons.org/licenses/by/4.0/> .
+
+saf:DomainEntity a owl:Class .
+saf:Asset a owl:Class ; rdfs:subClassOf saf:DomainEntity .
+saf:Appliance a owl:Class ; rdfs:subClassOf saf:Asset .
+saf:Component a owl:Class ; rdfs:subClassOf saf:Asset .
+saf:Appliance owl:disjointWith saf:Component .
+saf:ServiceRecord a owl:Class ; rdfs:subClassOf saf:DomainEntity .
+saf:Agreement a owl:Class ; rdfs:subClassOf saf:DomainEntity .

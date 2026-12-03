@@ -1,0 +1,9 @@
+import_iri,local_file,sha256
+http://purl.obolibrary.org/obo/bfo/2020/bfo-core.ttl,vendor/bfo-core.ttl,a7f0385eb859e707fa81bad532ff252427dc3490e3896a929332016fc53d9ece
+http://purl.obolibrary.org/obo/bfo.owl,vendor/bfo-core.ttl,
+http://www.ontologydesignpatterns.org/ont/dul/DUL.owl,vendor/DUL-3.34.owl,
+http://purl.org/nemo/gufo#/1.0.0,vendor/gufo.ttl,ebbe6c9fc4170bb1a81a5c7ba65dabcf16487db2cd04b715c916fdd4fbde56ef
+http://purl.org/nemo/gufo#,vendor/gufo.ttl,
+https://example.org/saffron-hook/bfo/1.0.0,hooks/hook_bfo.ttl,
+https://example.org/saffron-hook/dul/1.0.0,hooks/hook_dul.ttl,
+https://example.org/saffron-hook/gufo/1.0.0,hooks/hook_gufo.ttl,

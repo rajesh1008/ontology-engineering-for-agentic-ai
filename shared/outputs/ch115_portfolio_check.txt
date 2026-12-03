@@ -1,0 +1,15 @@
+portfolio check of lab-pack: 271 files
+
+1   PASS  domain stated, cases labelled      README.md: mentions fictional/charter/scope
+2   PASS  competency questions + expected    8 CQs with 8 expected answers in ['cqs.yaml']
+3   PASS  reuses a standard vocabulary       ['dcterms', 'prov', 'skos'] used in ['saffron-core.ttl', 'saffron-core-0.5.0.ttl', 'saffron-core-0.5.1-cleanup.ttl']
+4a  PASS  SHACL shapes                       30 NodeShapes across shape files
+4b  PASS  automated CQ tests                 ['test_cqs.py']
+4c  FAIL  tests run in CI                    no CI configuration found
+5   PASS  ontology exposed through tools/MCP ['labs/lab09/saffron_mcp.py']
+6   PASS  a guarded action (write after check) ['labs/lab09/saffron_mcp.py']
+7   PART  evaluation vs a baseline           [('lab10_hybrid.txt', 12)]
+          recommended 30-50 questions
+8   PASS  decisions and limitations written  ['README.md']
+
+PASS 8, PART 1, FAIL 1 of 10 checks

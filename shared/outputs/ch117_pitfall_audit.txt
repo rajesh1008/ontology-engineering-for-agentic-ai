@@ -1,0 +1,27 @@
+TBox: 48 named classes and properties in saffron-core.ttl
+
+Pitfall 2 - no competency questions
+  8 CQs; 6 with an expected answer in cqs.yaml
+  terms touched by at least one CQ: 25/48
+  untouched (first 12): ['Appliance', 'City', 'Customer', 'ExtendedWarranty', 'Part', 'Party', 'ProductModel', 'ServiceVisit', 'Technician', 'Warranty', 'assignedTo', 'attends']
+
+Pitfall 3 - definitions nobody owns
+  terms with skos:definition: 14/48
+  ownership recorded: ontology-level dct:creator = rdflib.term.Literal('Saffron data and AI team (fictional)'); per-term owner: 0 terms
+
+Pitfall 4 - confusing inference with validation
+  ticket_999, SHACL, no inference          conforms=False  ['A ticket must concern exactly one appliance.']
+  ticket_999, SHACL after RDFS inference   conforms=True  []
+  cust_asha, SHACL after RDFS inference    conforms=False  ['Less than 1 values on saf:cust_asha->saf:ofModel', 'Serial number must look like FL340-2291.']
+  (rdfs:range saf:Appliance lets the reasoner conclude Asha is an appliance: the ticket check passes, and the error resurfaces as a customer without a serial number)
+
+Pitfall 7 - ignoring identity
+  individuals with a saf:name: 75; names shared by two or more: none
+
+Pitfall 8 - ignoring time
+  Warranty       31 instances; missing a validity window: none
+  Certification  6 instances; missing a validity window: none
+  relationships stated with no time at all: ['certifiedFor', 'livesIn', 'owns', 'servesCity']
+
+Pitfall 9 - untested releases
+  CI configuration found: none; test files: ['test_cqs.py']

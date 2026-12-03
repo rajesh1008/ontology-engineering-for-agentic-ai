@@ -1,0 +1,46 @@
+=== Part A: intake forms (SHACL, pySHACL)
+  Bulletin                     ADMIT
+  Certification (the holding)  ADMIT
+  Clinic encounter             HOLD
+      - 9 scope: unit ref:ClinicEncounter belongs to another case floor (ref:Harbour)
+  Gold plan                    HOLD
+      - 2 needed by: must name a competency question or use case
+      - 3 identifier scheme: must be a Saffron IRI template with a key
+      - 8 question that can fail: missing
+      - 10 owner: owner must be a named steward, not a team string
+      - 10 review date: missing
+  Part                         ADMIT
+  conforms=False; 6 violation(s) on 2 form(s)
+
+=== Part B: lab fixtures against the reference sheet
+  2.1 saffron_desk.ttl        32 triples  CONSISTENT  errors=0 warnings=0
+  2.2 saffron_policies.ttl    18 triples  CONSISTENT  errors=0 warnings=0
+  2.3 saffron_2_3.ttl         81 triples  CONSISTENT  errors=0 warnings=4
+      warn  KoregaonPark: inCity "Pune" is a string; the sheet uses saf:Pune
+      warn  Kothrud: inCity "Pune" is a string; the sheet uses saf:Pune
+      warn  tech_meera: serves "Pune" is a string; the sheet uses saf:Pune
+      warn  tech_ravi: serves "Pune" is a string; the sheet uses saf:Pune
+  2.3 defects.ttl              4 triples  CONSISTENT  errors=0 warnings=0
+  draft_fixture.ttl           12 triples  INCONSISTENT  errors=3 warnings=0
+      ERROR W-std-2291: validUntil 2027-03-10, sheet says 2027-03-09
+      ERROR cust_anita_k: name Anita Sharma, sheet says Anita Kulkarni
+      ERROR ticket_103: id collision; the domain pack uses it for Asha Menon's FlameLine GH200 hob, SN-441, fault G03
+
+=== Part C: named outcomes exercised by the Chapter 1 and 2 labs
+  ambiguous_entity             DutyOutcome  style=ok  exercised by: 2.3
+  bulletin-not-in-force        ToolRefusal  style=ok  exercised by: none yet
+  bulletin-requirement-unmet   ToolRefusal  style=ok  exercised by: none yet
+  certification-not-current    ToolRefusal  style=ok  exercised by: 1.3
+  cover-not-in-force           ToolRefusal  style=ok  exercised by: 1.3
+  job_not_run                  DutyOutcome  style=ok  exercised by: 2.3
+  limit-reached                StopReason   style=ok  exercised by: 2.1
+  missing-as-of                ToolRefusal  style=ok  exercised by: 1.3
+  no_covering_warranty         DutyOutcome  style=ok  exercised by: 2.3
+  serial-not-bound-to-ticket   ToolRefusal  style=ok  exercised by: 2.1
+  technician-not-certified     ToolRefusal  style=ok  exercised by: 2.1
+  ticket-not-found             ToolRefusal  style=ok  exercised by: 2.1
+  unknown-unit                 ToolRefusal  style=ok  exercised by: 1.3
+  unknown_entity               DutyOutcome  style=ok  exercised by: none yet
+  unpinned-model               ToolRefusal  style=ok  exercised by: 1.3
+  15 codes on the sheet; 12 exercised; 3 named but untested: bulletin-not-in-force, bulletin-requirement-unmet, unknown_entity
+  codes in lab output missing from the sheet: none

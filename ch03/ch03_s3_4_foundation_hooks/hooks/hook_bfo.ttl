@@ -1,0 +1,20 @@
+@prefix saf:  <https://example.org/saffron#> .
+@prefix hk:   <https://example.org/saffron-hook#> .
+@prefix obo:  <http://purl.obolibrary.org/obo/> .
+@prefix owl:  <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+# A thin hook from Saffron classes to BFO 2020 (fictional teaching data). Names only: this file does not
+# import BFO. Which BFO axioms the reasoner sees is a configuration choice, measured in Part C.
+<https://example.org/saffron-hook/bfo> a owl:Ontology ;
+    owl:versionIRI <https://example.org/saffron-hook/bfo/1.0.0> ;
+    hk:foundation <http://purl.obolibrary.org/obo/bfo/2020/bfo-core.ttl> ;
+    rdfs:comment "Reviewed subclass links from Saffron classes to BFO 2020 classes. No equivalences." .
+saf:Appliance     rdfs:subClassOf obo:BFO_0000030 .  # object
+saf:Component     rdfs:subClassOf obo:BFO_0000030 .  # object: a compressor can be removed and fitted elsewhere
+saf:Person        rdfs:subClassOf obo:BFO_0000030 .  # object
+saf:ServiceVisit  rdfs:subClassOf obo:BFO_0000015 .  # process
+saf:ServiceTicket rdfs:subClassOf obo:BFO_0000031 .  # generically dependent continuant (a record that can be copied)
+saf:Warranty      rdfs:subClassOf obo:BFO_0000031 .  # generically dependent continuant (the terms, not the PDF)
+saf:ProductModel  rdfs:subClassOf obo:BFO_0000031 .  # generically dependent continuant (a design)
+# Left local: saf:CustomerRelationship, saf:Technician (a role
+# is borne by a person in BFO; the class of technicians is a class of persons, already under saf:Person).

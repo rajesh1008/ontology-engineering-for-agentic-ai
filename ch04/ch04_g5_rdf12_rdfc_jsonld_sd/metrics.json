@@ -1,0 +1,61 @@
+{
+  "part_a_rdfc10": {
+    "rdfc10_equal_isomorphic": true,
+    "rdfc10_differs_on_tamper": true,
+    "rdfc10_sha256_prefix": "20c7ce216054e79f",
+    "rdfc10_tamper_prefix": "a79d055ab6320e51",
+    "urdna2015_equal_isomorphic": true,
+    "canonical_quads": 4
+  },
+  "part_b_jsonld11": {
+    "ticket_status_iri": "https://example.org/saffron#ticketStatus",
+    "warranty_status_iri": "https://example.org/saffron#warrantyStatus",
+    "protected_override_blocked": true,
+    "protected_error": "JsonLdError (protected term redefinition)",
+    "framed_root_id": "saf:cust_anita_k",
+    "framed_nested_warranty_id": "saf:W-std-2291",
+    "framed_roundtrip_isomorphic": true
+  },
+  "part_c_rdf12": {
+    "oxigraph_version": "0.5.13",
+    "loaded_quads": 11,
+    "asserted_anita_k": true,
+    "asserted_anita_p": false,
+    "reifiers": [
+      {
+        "reifier": "claim_501",
+        "subject": "cust_anita_k",
+        "source": "ref_sheet_2_4_2",
+        "confidence": 1.0
+      },
+      {
+        "reifier": "claim_ext_a",
+        "subject": "cust_anita_p",
+        "source": "bulletin_501",
+        "confidence": 0.62
+      },
+      {
+        "reifier": "claim_ext_b",
+        "subject": "cust_anita_p",
+        "source": "invoice_2291",
+        "confidence": 0.94
+      }
+    ],
+    "rtl_dir_lang_preserved": true,
+    "rdflib_version_directive_rejected": true
+  },
+  "part_d_served_sd_void_dcat": {
+    "http_status": 200,
+    "content_type": "text/turtle; charset=utf-8",
+    "rdflib_triples": 26,
+    "oxigraph_triples": 26,
+    "dual_parser_count_match": true,
+    "dcat_version": "0.5.4",
+    "dcat_previous_version": "saffron_dataset_0_5_3",
+    "named_graph_void_counts": {
+      "master": 111,
+      "ontology": 11
+    },
+    "sum_matches_dataset_total": true
+  }
+}

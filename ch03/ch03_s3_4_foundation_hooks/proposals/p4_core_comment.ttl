@@ -1,0 +1,6 @@
+@prefix saf:  <https://example.org/saffron#> .
+@prefix owl:  <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+# P4 (fictional): a comment added to the core, repeated in the agent prompt.
+<https://example.org/saffron> a owl:Ontology .
+saf:ServiceVisit rdfs:comment "a saf:ServiceVisit is a bfo:Process" .

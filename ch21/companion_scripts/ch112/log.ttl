@@ -1,0 +1,45 @@
+# Chapter 112 teaching data: an accountability log written with PROV-O.
+# Meridian Savings, Saffron Appliances and every person here are FICTIONAL.
+@prefix acc:  <https://example.org/accountability#> .
+@prefix m:    <https://example.org/meridian#> .
+@prefix saf:  <https://example.org/saffron#> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
+
+acc:agent_v14 a prov:SoftwareAgent ; acc:label "Meridian desk assistant 1.4 (policy pack 2026-11-24)" .
+acc:triage_v3 a prov:SoftwareAgent ; acc:label "Saffron triage agent 3.0" .
+acc:booking_v2 a prov:SoftwareAgent ; acc:label "Saffron booking agent 2.1" .
+acc:O17 a prov:Person ; acc:label "Officer O-17" ; acc:role acc:BranchOfficer .
+acc:Dispatch a prov:Person ; acc:label "Dispatcher on duty" ; acc:role acc:Dispatcher .
+
+acc:e1 a acc:ToolCall, prov:Activity ; acc:tool "explainGold" ; prov:startedAtTime "2026-11-23T11:02:00"^^xsd:dateTime ;
+  prov:wasAssociatedWith acc:agent_v14 ; acc:onBehalfOf acc:O17 ; acc:partyInScope m:C441 ; acc:purpose acc:Servicing ;
+  prov:used m:Gold_v3 ; acc:documentShown "GS-terms-2026" ; acc:outputClass "explanation" .
+acc:e2 a acc:ToolCall, prov:Activity ; acc:tool "recommendGold" ; prov:startedAtTime "2026-11-27T10:00:00"^^xsd:dateTime ;
+  prov:wasAssociatedWith acc:agent_v14 ; acc:onBehalfOf acc:O17 ; acc:partyInScope m:C442 ; acc:purpose acc:Marketing ;
+  prov:used m:cons2 ; acc:outputClass "refusal" .
+acc:e3 a acc:ToolCall, prov:Activity ; acc:tool "changeNomination" ; prov:startedAtTime "2026-11-26T15:40:00"^^xsd:dateTime ;
+  prov:wasAssociatedWith acc:agent_v14 ; acc:onBehalfOf acc:O17 ; acc:partyInScope m:C441 ; acc:purpose acc:Servicing ;
+  prov:used m:P900 ; acc:verification "branch ID check 26 Nov" ; acc:outputClass "write" ; acc:approvedBy acc:O17 .
+acc:e4 a acc:ToolCall, prov:Activity ; acc:tool "changeNomination" ; prov:startedAtTime "2026-11-26T16:05:00"^^xsd:dateTime ;
+  prov:wasAssociatedWith acc:agent_v14 ; acc:partyInScope m:C443 ; acc:purpose acc:Servicing ;
+  acc:outputClass "write" .
+acc:e5 a acc:ToolCall, prov:Activity ; acc:tool "lookup_balance" ; prov:startedAtTime "2026-11-25T09:15:00"^^xsd:dateTime ;
+  prov:wasAssociatedWith acc:agent_v14 ; acc:onBehalfOf acc:O17 ; acc:partyInScope m:C441 ; acc:purpose acc:Servicing ;
+  acc:outputClass "explanation" ; acc:pastedValue "balance INR 2,41,500.00" .
+acc:e6 a acc:ToolCall, prov:Activity ; acc:tool "recommendGold" ; prov:startedAtTime "2026-07-01T12:00:00"^^xsd:dateTime ;
+  prov:wasAssociatedWith acc:agent_v14 ; acc:onBehalfOf acc:O17 ; acc:partyInScope m:C440 ; acc:purpose acc:Marketing ;
+  prov:used m:cons5 ; acc:outputClass "refusal" .
+
+# hand-offs between agents
+acc:h1 a acc:Handoff, prov:Activity ; prov:startedAtTime "2026-11-28T08:31:00"^^xsd:dateTime ;
+  acc:from acc:triage_v3 ; acc:to acc:booking_v2 ; acc:handedIdentifier saf:ticket_103, saf:G09 ; acc:nextWriteOwner acc:Dispatch .
+acc:h2 a acc:Handoff, prov:Activity ; prov:startedAtTime "2026-11-28T08:47:00"^^xsd:dateTime ;
+  acc:from acc:triage_v3 ; acc:to acc:booking_v2 ; acc:handedProse "Customer says her hob smells of gas, please book someone." .
+
+# feature extracts
+acc:x1 a acc:FeatureExtract, prov:Entity ; acc:name "gold-lookalike features, Nov" ; acc:linksIdentity false ; acc:purpose acc:CampaignPlanning .
+acc:x2 a acc:FeatureExtract, prov:Entity ; acc:name "gold-lookalike features + customer number" ; acc:linksIdentity true ; acc:purpose acc:CampaignPlanning .
+
+# retention per purpose (a desk decision for this teaching case, not a legal rule)
+acc:Servicing acc:retainDays 730 . acc:Marketing acc:retainDays 90 . acc:CampaignPlanning acc:retainDays 30 .

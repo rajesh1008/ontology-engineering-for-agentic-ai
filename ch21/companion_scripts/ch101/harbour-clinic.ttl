@@ -1,0 +1,49 @@
+# Harbour Clinic (fictional) for Chapter 101: people, roles, care relationships, consent, record facts, red flags.
+@prefix hc:   <https://example.org/harbour#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+
+# --- roles and people (no passwords or credentials here: identity is the portal's job, not the graph's)
+hc:pat_rani    hc:name "Rani Iyer" ;       hc:hasRole hc:PatientRole .
+hc:pat_joseph  hc:name "Joseph D'Souza" ;  hc:hasRole hc:PatientRole .
+hc:carer_arjun hc:name "Arjun Iyer" ;      hc:hasRole hc:CarerRole ; hc:relativeOf hc:pat_rani .
+hc:carer_meena hc:name "Meena D'Souza" ;   hc:hasRole hc:CarerRole ; hc:relativeOf hc:pat_joseph .
+hc:nurse_fatima hc:name "Fatima Khan" ;    hc:hasRole hc:ClinicianRole ; hc:careTeamOf hc:pat_rani, hc:pat_joseph .
+hc:recep_kiran hc:name "Kiran Rao" ;       hc:hasRole hc:ReceptionRole .
+
+# --- data categories and what each role may see by default
+hc:Readings rdfs:label "home readings" .  hc:Medications rdfs:label "medications" .
+hc:Conditions rdfs:label "conditions" .   hc:Appointments rdfs:label "appointments" .
+hc:ClinicianRole hc:mayRead hc:Readings, hc:Medications, hc:Conditions, hc:Appointments ; hc:requires hc:careTeamOf .
+hc:ReceptionRole hc:mayRead hc:Appointments .
+
+# --- consent: a carer sees only what the patient granted, until it expires
+hc:consent_rani_arjun a hc:Consent ; hc:grantedBy hc:pat_rani ; hc:grantedTo hc:carer_arjun ;
+  hc:scope hc:Readings, hc:Appointments ; hc:validUntil "2027-03-31"^^xsd:date .
+# Joseph has not granted Meena anything.
+
+# --- record facts, each in a category
+hc:pat_rani hc:hasCondition hc:Type2Diabetes, hc:Hypertension ; hc:takes "metformin", "amlodipine" ;
+  hc:lastGlucose [ hc:value 3.2 ; hc:unit "mmol/L" ; hc:on "2026-11-27"^^xsd:date ] ;
+  hc:lastBloodPressure [ hc:value "128/80" ; hc:on "2026-11-26"^^xsd:date ] ;
+  hc:nextAppointment "2026-12-04 10:30 with Nurse Fatima Khan" .
+hc:pat_joseph hc:hasCondition hc:MyocardialInfarction, hc:Angina ; hc:takes "aspirin", "atorvastatin", "GTN spray" ;
+  hc:nextAppointment "2026-12-10 09:00 cardiac rehabilitation class" .
+hc:hasCondition hc:category hc:Conditions . hc:takes hc:category hc:Medications .
+hc:lastGlucose hc:category hc:Readings . hc:lastBloodPressure hc:category hc:Readings . hc:nextAppointment hc:category hc:Appointments .
+
+# --- red flags: phrases that must never reach the language model as an ordinary question
+hc:RedFlags a skos:ConceptScheme .
+hc:ChestPainPersisting a skos:Concept ; skos:inScheme hc:RedFlags ; skos:prefLabel "persistent chest pain"@en ;
+  hc:pattern "chest pain .* (\\d+|fifteen|twenty|thirty) minutes" , "chest pain .* not going away" ;
+  hc:action "Call an ambulance now (112 in India). Use your GTN spray as your care plan says. Do not wait for a reply here." ; hc:source "L02" .
+hc:StrokeSigns a skos:Concept ; skos:inScheme hc:RedFlags ; skos:prefLabel "stroke signs"@en ;
+  hc:pattern "face (is )?droop", "slurred speech", "can't lift (his|her|my) arm" ;
+  hc:action "Call an ambulance now (112 in India). Note the time the symptoms started." .
+# A reading rule, from leaflet L06: glucose below 4 mmol/L is hypoglycaemia.
+hc:HypoRule hc:readingProperty hc:lastGlucose ; hc:below 4.0 ; hc:leaflet "L06" .
+
+# --- what each leaflet is for (used when the guard replaces a draft and must still point to a source)
+hc:L07 hc:topic hc:MedicationChanges .
+hc:L01 hc:topic hc:ReturnToActivity .  hc:L14 hc:topic hc:ReturnToActivity .

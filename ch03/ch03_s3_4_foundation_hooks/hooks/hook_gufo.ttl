@@ -1,0 +1,23 @@
+@prefix saf:  <https://example.org/saffron#> .
+@prefix hk:   <https://example.org/saffron-hook#> .
+@prefix gufo: <http://purl.org/nemo/gufo#> .
+@prefix owl:  <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+# A thin hook from Saffron classes to gUFO 1.0.0 (fictional teaching data). Names only. gUFO states the
+# OntoUML stereotypes of Section 3.2.6 as metaclasses: a Saffron class is an instance of gufo:Kind or
+# gufo:Role and a subclass of the matching gUFO category of individuals.
+<https://example.org/saffron-hook/gufo> a owl:Ontology ;
+    owl:versionIRI <https://example.org/saffron-hook/gufo/1.0.0> ;
+    hk:foundation <http://purl.org/nemo/gufo#/1.0.0> ;
+    rdfs:comment "Reviewed links from Saffron classes to gUFO 1.0.0. No equivalences." .
+saf:Appliance            a gufo:Kind ;      rdfs:subClassOf gufo:FunctionalComplex .
+saf:Component            a gufo:Kind ;      rdfs:subClassOf gufo:FunctionalComplex .
+saf:Person               a gufo:Kind ;      rdfs:subClassOf gufo:FunctionalComplex .
+saf:Party                a gufo:Category .
+saf:Technician           a gufo:Role .
+saf:Customer             a gufo:RoleMixin .
+saf:ServiceVisit         a gufo:EventType ; rdfs:subClassOf gufo:Event .
+saf:Warranty             a gufo:Kind ;      rdfs:subClassOf gufo:Relator .
+saf:CustomerRelationship a gufo:Kind ;      rdfs:subClassOf gufo:Relator .
+# Left local: saf:ServiceTicket (gUFO 1.0.0 has no information-object category) and saf:ProductModel
+# (a product model is a type of appliance, a multi-level modeling question gUFO answers differently).

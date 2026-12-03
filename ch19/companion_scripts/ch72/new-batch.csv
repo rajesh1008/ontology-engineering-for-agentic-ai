@@ -1,0 +1,4 @@
+ticket,customer,serial,fault,status,opened
+T-144,cust_bhavna,gh200-2570,G03, Pending,2026-11-27
+T-145,cust_uday,AW7-9159,X99,open,2026-11-27
+T-146,cust_mira,DP12 1780,D02,open,28/11/2026

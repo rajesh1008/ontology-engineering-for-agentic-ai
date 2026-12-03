@@ -1,0 +1,49 @@
+Mode: naive. Drafted 8 CQ queries in 127 s with the local model
+
+CQ1: PARSE ERROR        Expected {SelectQuery | ConstructQuery | DescribeQuery | AskQuery}, fo
+CQ2: PARSE ERROR        Expected ConstructQuery, found '?'  (at char 221), (line:4, col:79)
+CQ3: PARSE ERROR        Expected SelectQuery, found '?'  (at char 727), (line:4, col:585)
+CQ4: PARSE ERROR        Expected {SelectQuery | ConstructQuery | DescribeQuery | AskQuery}, fo
+CQ5: PARSE ERROR        Expected {SelectQuery | ConstructQuery | DescribeQuery | AskQuery}, fo
+CQ6: PARSE ERROR        Expected SelectQuery, found 'FILTER'  (at char 343), (line:4, col:201)
+CQ7: PARSE ERROR        Expected SelectQuery, found 'FILTER'  (at char 236), (line:4, col:94)
+CQ8: PARSE ERROR        Expected ConstructQuery, found '?'  (at char 155), (line:4, col:13)
+
+Tally: {'PARSE ERROR': 8}
+
+The drafts, for the reviewer:
+--- CQ1 (PARSE ERROR)
+    {"sparql":"prefix saf: <https://example.org/saffron#> 
+    
+    SELECT ?technician WHERE { 
+    ?saf:ticket_102 saf:certifiedFor ?productModel .
+    ?saf:ticket_102 saf:assignedTo ?technician .
+    ?saf:ticket_102 saf:fitsModel ?productModel .
+    ?saf:ticket_102 saf:owns ?appliance .
+    ?saf:appliance saf:ownedBy ?technician .
+    ?saf:appliance saf:validFrom ?validFrom .
+    ?saf:appliance saf:validUntil ?validUntil .
+    ?saf:appliance saf:serialNumber ?serialNumber .
+    ?saf:ticket_102 saf:status ?status .
+    ?saf:ticket_102 saf:issuedOn ?issuedOn .
+    ?saf:ticket_102 saf:holder ?certification .
+    ?saf:certification saf:validFrom ?validFrom .
+    ?saf:certification saf:validUntil ?validUntil .
+    ?saf:certification saf:issuedOn ?issuedOn .
+    ?saf:certification saf:holder ?technician .
+    ?saf:ticket_102 saf:replacedPart ?part .
+    ?saf
+--- CQ2 (PARSE ERROR)
+    CONSTRUCT { ?certification ?certificationLabel ?certificationStatus } WHERE { ?certification skos:notation
+--- CQ3 (PARSE ERROR)
+    prefix saf: <https://example.org/saffron#> select ?ticket ?ticketStatus where { ?ticket a saf:ServiceTicket . ?ticket saf:coveredBy ?warranty . ?warranty saf:coversWorkType ?workType . ?workType saf:ofModel ?appliance . ?appliance saf:hasFault ?fault . ?fault saf:hasCategory ?category . ?fault saf:attends ?ticket . ?ticket saf:validFrom ?validFrom . ?ticket saf:validUntil ?validUntil . ?ticket saf:openedOn ?openedOn . ?ticket saf:holder ?certification . ?certification saf:issuedOn ?issuedOn . ?certification saf:validFrom ?validFrom . ?certification saf:validUntil ?validUntil . ?ticket saf:serialNumber
+--- CQ4 (PARSE ERROR)
+    {"sparql":"prefix saf: <https://example.org/saffron#> select ?ticket ?warranty ?warrantyEndDate where { ?ticket saf:coveredBy ?warranty . ?warranty saf:validFrom ?warrantyStartDate . ?warranty saf:validUntil ?warrantyEndDate . ?ticket saf:openedOn ?ticketOpenedOn . ?ticket saf:coveredBy ?warranty . ?warranty saf:validFrom ?warrantyStartDate . ?warranty saf:validUntil ?warrantyEndDate . FILTER (?warrantyStartDate < ?ticketOpenedOn) FILTER (?warrantyEndDate > ?ticketOpenedOn) FILTER (?warrantyEndDate < ?warrantyStartDate) FILTER (?ticketOpenedOn < ?warrantyEndDate) FILTER (?ticketOpenedOn > ?warrantyStartDate) FILTER (?ticketOpenedOn < ?warrantyEndDate) FILTER (?ticketOpenedOn > ?warrantyStartDate) FILTER (?ticketOpenedOn < ?warrantyEndDate) FILTER (?ticketOpenedOn > ?warrantyStartDate) FILTER (?ticketOpenedOn < ?warrantyEndDate) FILTER (?ticketOpenedOn > ?warrantyStartDate) FILTER (?ticketOpenedOn < ?warrantyEndDate) FILTER (?ticketOpenedOn > ?warrantyStartDate) FILTER (?ticketOpenedOn < ?warrantyEndDate) FILTER (?ticketOpenedOn > ?warrantyStartDate) FILTER (?ticketOpenedOn < ?warrantyEndDate) FILTER (?ticketOpenedOn > ?warrantyStartDate) FILTER (?ticketOpenedOn
+--- CQ5 (PARSE ERROR)
+    {"sparql":"CONSTRUCT { ?serviceBulletin saf:hasFault ?fault . ?serviceBulletin saf:attends ?visit . ?visit saf:coveredBy ?appliance . ?appliance saf:coveredBy ?warranty . ?warranty saf:coversWorkType ?workType . ?workType saf:requiresWorkType ?fault . ?serviceBulletin saf:issuedOn ?date . ?serviceBulletin saf:docPath ?path . ?serviceBulletin saf:holder ?certification . ?certification saf:issuedOn ?date . ?certification saf:holder ?technician . ?serviceBulletin saf:fitsModel ?model . ?serviceBulletin saf:hasCategory ?category . ?serviceBulletin saf:partNumber ?partNumber . ?serviceBulletin saf:serialNumber ?serialNumber . ?serviceBulletin saf:assignedTo ?visit . ?visit saf:attends ?serviceTicket . ?serviceTicket saf:coveredBy ?appliance . ?appliance saf:coveredBy ?warranty . ?warranty saf:coversWorkType ?workType . ?workType saf:requiresWorkType ?fault . ?serviceTicket saf:openedOn ?date . ?serviceTicket saf:holder ?customer . ?customer saf:owns ?appliance . ?serviceTicket saf:hasCategory ?category . ?serviceTicket saf:partNumber ?partNumber . ?serviceTicket saf:serialNumber ?serialNumber . ?serviceTicket saf:assignedTo ?visit . ?visit
+--- CQ6 (PARSE ERROR)
+    SELECT ?partNumber WHERE { ?ticket saf:ownedBy ?appliance . ?ticket saf:hasFault ?fault . ?fault saf:fitsModel ?model . ?model saf:appliesToModel ?appliance . ?partNumber saf:partNumber ?partNumber . FILTER(?ticket =
+--- CQ7 (PARSE ERROR)
+    SELECT ?faultCode WHERE { ?ticket saf:raisedBy ?customer . ?ticket saf:hasFault ?faultCode . FILTER (STRSTARTS(?faultCode,
+--- CQ8 (PARSE ERROR)
+    CONSTRUCT { ?customer ?appliance . } WHERE { ?customer ?appliance ?appliance . FILTER (COUNT(?appliance) > 1) . }

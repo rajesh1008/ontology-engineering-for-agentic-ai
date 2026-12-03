@@ -1,0 +1,6 @@
+@prefix saf:  <https://example.org/saffron#> .
+@prefix qudt: <http://qudt.org/schema/qudt/> .
+@prefix unit: <http://qudt.org/vocab/unit/> .
+# The Section 3.1 lab's visit_301 quantities: each is a blank node (fictional teaching data).
+saf:visit_301 saf:duration [ qudt:numericValue 90 ; qudt:unit unit:MIN ] ;
+    saf:distance [ qudt:numericValue 12 ; qudt:unit unit:KiloM ] .

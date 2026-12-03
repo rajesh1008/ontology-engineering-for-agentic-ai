@@ -1,0 +1,28 @@
+@prefix saf:  <https://example.org/saffron#> .
+@prefix owl:  <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+# The same taxonomy after an OntoClean review (fictional teaching data).
+# Backbone: rigid classes only.
+saf:Person            rdfs:subClassOf saf:Party .
+saf:Organization      rdfs:subClassOf saf:Party .
+saf:Refrigerator      rdfs:subClassOf saf:Appliance .
+saf:WashingMachine    rdfs:subClassOf saf:Appliance .
+saf:Appliance         rdfs:subClassOf saf:Asset .
+saf:Compressor        rdfs:subClassOf saf:Component .
+saf:Igniter           rdfs:subClassOf saf:Component .
+saf:StandardWarranty  rdfs:subClassOf saf:Warranty .
+saf:Warranty          rdfs:subClassOf saf:Contract .
+saf:ServiceTicket     rdfs:subClassOf saf:Record .
+saf:Component owl:disjointWith saf:Appliance .
+saf:Asset     owl:disjointWith saf:Contract .
+saf:PartsLot  owl:disjointWith saf:Component .
+# Roles under the kinds they always belong to (anti-rigid under rigid is allowed).
+saf:Customer          rdfs:subClassOf saf:Party .
+saf:Technician        rdfs:subClassOf saf:Person .
+# Relators carry what changes: dated customer relationships, duty, status and part installation.
+saf:CustomerRelationship rdfs:subClassOf saf:Relationship .
+saf:DutyAssignment       rdfs:subClassOf saf:Relationship .
+saf:StatusAssignment     rdfs:subClassOf saf:Relationship .
+saf:PartInstallation     rdfs:subClassOf saf:Relationship .
+# Identity policy: the serial alone identifies an appliance; parts can be replaced.
+saf:Appliance owl:hasKey ( saf:serial ) .

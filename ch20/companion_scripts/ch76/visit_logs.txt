@@ -1,0 +1,19 @@
+# Three fictional work logs for gas visits (Saffron is fictional). Format: visit | time | free text, as typed on a phone.
+V-501 | 10:02 | arrived, customer present
+V-501 | 10:09 | gas isolated at meter valve
+V-501 | 10:15 | opened burner, igniter cracked
+V-501 | 10:31 | replaced igniter P-IG-200
+V-501 | 10:38 | gas restored, leak test ok
+V-501 | 10:44 | left site
+V-502 | 14:20 | arrived
+V-502 | 14:24 | opened burner assembly to inspect
+V-502 | 14:30 | isolated gas supply
+V-502 | 14:52 | cleaned burner cap, refitted
+V-502 | 14:58 | gas back on
+V-502 | 15:03 | left
+V-503 | 09:40 | arrived, smell of gas reported
+V-503 | 09:41 | isolated gas, ventilated kitchen
+V-503 | 09:55 | opened burner, loose fitting
+V-503 | 10:10 | tightened fitting
+V-503 | 10:14 | restored gas, leak test ok
+V-503 | 10:20 | left site

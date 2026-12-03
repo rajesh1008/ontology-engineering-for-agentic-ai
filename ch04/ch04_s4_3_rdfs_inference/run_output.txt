@@ -1,0 +1,39 @@
+=== A. Formal RDFS Entailment Rules (rdfs2, rdfs3, rdfs7, rdfs9, rdfs11) & Multiple Domains
+  asserted triples: 80 | RDFS closure total: 212 (+132 inferred: 39 saf:-domain, 93 RDF/RDFS vocabulary/axiomatic)
+  rdfs9 + rdfs11 (FL340-2291 types): ['saf:Appliance', 'saf:Product', 'saf:Refrigerator']
+  rdfs2 + rdfs3  (W-std-2291 via saf:covers domain): ['saf:Warranty']
+  rdfs7          (W-std-2291 saf:relatesToAsset FL340-2291 entailed?): True
+  conjunctive multi-domain (ticket_201 via saf:assignedTo): ['saf:DispatchRecord', 'saf:ServiceTicket']  (BOTH ServiceTicket AND DispatchRecord!)
+  rdfs3 + rdfs9  (tech_ravi via saf:assignedTo range): ['saf:Party', 'saf:Technician']
+
+=== B. Materialised Inference vs Query-Time Property Paths & Retraction Persistence
+  Appliance query — simple entailment (asserted only):       []
+  Appliance query — query-time path (a/rdfs:subClassOf*):    ['saf:AW7-0817', 'saf:FL340-2291']
+  Appliance query — RDFS materialised closure:               ['saf:AW7-0817', 'saf:FL340-2291']
+  Warranty query (untyped W-std-2291, domain-only) — path:   []  (path misses rdfs:domain!)
+  Warranty query (untyped W-std-2291, domain-only) — mat.:   ['saf:W-std-2291']  (materialisation catches rdfs2)
+  Deleting inferred FL340-2291 a Appliance: present right after delete=False; present after recompute=True (supporting axioms restore it!)
+
+=== C. Four Misleading RDFS Fixtures (Domain/Range Promotion, Subproperty Leak, Typo Predicate)
+  Trap 1 (wrong subject): note_431 promoted to saf:ServiceTicket?           True
+  Trap 2a (wrong object): tech_ravi promoted to saf:Appliance?              True
+  Trap 2b (wrong object): leaflet_431 promoted to saf:EligibilitySituation? True
+  Trap 3 (subPropertyOf): retracted note leaked into saf:hasCurrentTerms?   True
+  Trap 4 (typo predicate): saf:ownss silently loaded by RDFS?               True | registry audit flags: ['saf:ownss'] -> typo_property_loaded
+
+=== D. RDFS + SHACL Interaction: Range-Masking Hazard & In-Place Mutation (pySHACL 0.40.2)
+  Good fixture (FL340-2291 a Refrigerator) with inference='none' + subClassOf: conforms=True (SHACL Core traverses rdfs:subClassOf*!)
+  Bad fixture (cust_anita_k owns tech_ravi) with inference='none':             conforms=False, violations=1 (CAUGHT: range_used_as_guard; graph 6->6)
+  Bad fixture with inference='rdfs', inplace=False:                            conforms=True, violations=0 (MASKED FALSE GREEN TICK! data_graph 5->5, mutated=False)
+  Bad fixture with inference='rdfs', inplace=True:                             conforms=True (MASKED FALSE GREEN TICK! data_graph mutated IN PLACE 5->192, mutated=True)
+
+=== E. RDF Lists vs Repeated Predicates vs Explicit N-ary Memberships (Saffron Crew)
+  rdf:List graph:     8 triples | direct saf:crew query returns blank-node head=True | rdf:rest*/rdf:first names=['Meera Joshi', 'Ravi Deshmukh']
+  repeated predicate: 5 triples | direct saf:crewMember/saf:name names=['Meera Joshi', 'Ravi Deshmukh']
+  n-ary CrewSlot:     11 triples | ordered durable slots=[(1, 'lead', 'Ravi Deshmukh'), (2, 'assistant', 'Meera Joshi')]
+
+=== F. Where RDFS Stops and OWL Begins: Comment vs owl:disjointWith (RDFS vs HermiT)
+  W-std-2291 typed as BOTH StandardWarranty and ExtendedWarranty:
+    1) RDFS with owl:disjointWith triple present:         clash detected=False (RDFS ignores owl:disjointWith!)
+    2) OWL 2 DL (HermiT) with rdfs:comment only:          consistent=True (comments are annotations, not axioms!)
+    3) OWL 2 DL (HermiT) with owl:disjointWith axiom:     consistent=False (INCONSISTENT — clash caught!)

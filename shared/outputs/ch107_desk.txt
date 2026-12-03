@@ -1,0 +1,22 @@
+1. What does a naive retriever put in the context for officer A's question?
+   m1  case K101  marking official
+   m3  case K102  marking official
+   m4  case K207  marking restricted
+
+2. The briefing tool for case K101, officer A (cleared: official)
+   case             K101
+   officer          officer_A
+   completeness     3/5 competency questions answered
+   missing          ['Is there an accepted inspection event?', 'Is the permit status for the site recorded?']
+   documents        ['m1 (2026-10-03)', 'm2 (2026-10-21)']
+   identity         ['PROPOSED, not accepted: d:C19 ~ d:C23 (similar names; same trade licence prefix)']
+   proposed_events  ['ev1 Inspection on 2026-10-20 is proposed, not accepted']
+
+3. 'How many open referrals mention contractor C-19?' as a defined count
+   accepted subject = C19, status = open: 2 (K101, K103)
+   if the proposed C19 ~ C23 link were treated as identity: 3  <- includes a restricted case
+
+4. 'Are Riverside Builders and Riverside Build Co the same company?'
+   accepted identity link: False
+   proposal pl1: status in review; evidence: similar names; same trade licence prefix
+   answer: not established; a proposal is in review; the tool does not merge

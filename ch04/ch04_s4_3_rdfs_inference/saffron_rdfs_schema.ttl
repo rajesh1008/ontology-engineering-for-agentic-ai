@@ -1,0 +1,109 @@
+@prefix rdf:  <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
+@prefix saf:  <https://example.org/saffron#> .
+
+### Minimal Saffron RDFS Schema (aligned with Section 2.4.2 reference sheet)
+saf:Product a rdfs:Class ;
+    rdfs:label "Product"@en .
+
+saf:Appliance a rdfs:Class ;
+    rdfs:subClassOf saf:Product ;
+    rdfs:label "Appliance"@en ;
+    rdfs:comment "A numbered Saffron machine installed at a customer site."@en .
+
+saf:Refrigerator a rdfs:Class ;
+    rdfs:subClassOf saf:Appliance ;
+    rdfs:label "Refrigerator"@en .
+
+saf:WashingMachine a rdfs:Class ;
+    rdfs:subClassOf saf:Appliance ;
+    rdfs:label "Washing machine"@en .
+
+saf:Component a rdfs:Class ;
+    rdfs:subClassOf saf:Product ;
+    rdfs:label "Component"@en .
+
+saf:Compressor a rdfs:Class ;
+    rdfs:subClassOf saf:Component ;
+    rdfs:label "Compressor"@en .
+
+saf:Party a rdfs:Class ;
+    rdfs:label "Party"@en .
+
+saf:Customer a rdfs:Class ;
+    rdfs:subClassOf saf:Party ;
+    rdfs:label "Customer"@en .
+
+saf:Technician a rdfs:Class ;
+    rdfs:subClassOf saf:Party ;
+    rdfs:label "Technician"@en .
+
+saf:Warranty a rdfs:Class ;
+    rdfs:label "Warranty"@en .
+
+saf:StandardWarranty a rdfs:Class ;
+    rdfs:subClassOf saf:Warranty ;
+    rdfs:label "Standard warranty"@en ;
+    rdfs:comment "A standard warranty is never also an extended warranty."@en .
+
+saf:ExtendedWarranty a rdfs:Class ;
+    rdfs:subClassOf saf:Warranty ;
+    rdfs:label "Extended warranty"@en .
+
+saf:ServiceTicket a rdfs:Class ;
+    rdfs:label "Service ticket"@en .
+
+saf:DispatchRecord a rdfs:Class ;
+    rdfs:label "Dispatch record"@en .
+
+saf:ServiceVisit a rdfs:Class ;
+    rdfs:label "Service visit"@en .
+
+saf:Note a rdfs:Class ;
+    rdfs:label "Free-text note"@en .
+
+saf:Leaflet a rdfs:Class ;
+    rdfs:label "Marketing leaflet"@en .
+
+saf:EligibilitySituation a rdfs:Class ;
+    rdfs:label "Eligibility situation"@en .
+
+### Property hierarchy & domain/range declarations
+saf:relatesToAsset a rdf:Property ;
+    rdfs:label "relates to asset"@en .
+
+saf:covers a rdf:Property ;
+    rdfs:subPropertyOf saf:relatesToAsset ;
+    rdfs:label "covers"@en ;
+    rdfs:domain saf:Warranty ;
+    rdfs:range saf:Appliance .
+
+saf:concerns a rdf:Property ;
+    rdfs:subPropertyOf saf:relatesToAsset ;
+    rdfs:label "concerns"@en ;
+    rdfs:domain saf:ServiceTicket ;
+    rdfs:range saf:Appliance .
+
+saf:owns a rdf:Property ;
+    rdfs:label "owns"@en ;
+    rdfs:domain saf:Customer ;
+    rdfs:range saf:Appliance .
+
+saf:hasEligibilitySituation a rdf:Property ;
+    rdfs:label "has eligibility situation"@en ;
+    rdfs:domain saf:Customer ;
+    rdfs:range saf:EligibilitySituation .
+
+# Multiple domain declarations (CONJUNCTIVE intersection in RDFS!)
+saf:assignedTo a rdf:Property ;
+    rdfs:label "assigned to"@en ;
+    rdfs:domain saf:ServiceTicket , saf:DispatchRecord ;
+    rdfs:range saf:Technician .
+
+# Historical vs current terms subproperty trap (tested in Part C)
+saf:hasCurrentTerms a rdf:Property ;
+    rdfs:label "has current terms"@en .
+
+saf:hasHistoricalNote a rdf:Property ;
+    rdfs:label "has historical note"@en .

@@ -1,0 +1,5 @@
+# Error-provocation data for CS1: a gas visit led by someone with no gas certification (Ravi), Meera only assisting.
+@prefix saf: <https://example.org/saffron#> .
+saf:visit_882 a saf:ServiceVisit ; saf:workType saf:GasIntervention .
+saf:q1 a saf:VisitParticipation ; saf:participant saf:tech_ravi  ; saf:inRole saf:LeadTechnician ; saf:atVisit saf:visit_882 .
+saf:q2 a saf:VisitParticipation ; saf:participant saf:tech_meera ; saf:inRole saf:Assistant      ; saf:atVisit saf:visit_882 .

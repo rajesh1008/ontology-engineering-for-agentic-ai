@@ -1,0 +1,95 @@
+{
+  "part_a": {
+    "asserted": 80,
+    "closure_total": 212,
+    "inferred_total": 132,
+    "inferred_domain": 39,
+    "inferred_vocab": 93,
+    "fl340_types": [
+      "saf:Appliance",
+      "saf:Product",
+      "saf:Refrigerator"
+    ],
+    "w_types": [
+      "saf:Warranty"
+    ],
+    "ticket_201_types": [
+      "saf:DispatchRecord",
+      "saf:ServiceTicket"
+    ],
+    "ravi_types": [
+      "saf:Party",
+      "saf:Technician"
+    ],
+    "subprop_entailed": true
+  },
+  "part_b": {
+    "simple_app": [],
+    "path_app": [
+      "saf:AW7-0817",
+      "saf:FL340-2291"
+    ],
+    "mat_app": [
+      "saf:AW7-0817",
+      "saf:FL340-2291"
+    ],
+    "path_war": [],
+    "mat_war": [
+      "saf:W-std-2291"
+    ],
+    "after_delete": false,
+    "after_recompute": true
+  },
+  "part_c": {
+    "note_is_ticket": true,
+    "ravi_is_appliance": true,
+    "leaflet_is_elig": true,
+    "retracted_leaked": true,
+    "typo_present": true,
+    "unapproved_preds": [
+      "saf:ownss"
+    ]
+  },
+  "part_d": {
+    "good_none_conforms": true,
+    "bad_none_conforms": false,
+    "bad_none_violations": 1,
+    "bad_rdfs_conforms": true,
+    "bad_rdfs_violations": 0,
+    "sep_mutated_graph": false,
+    "inp_mutated_graph": true,
+    "inp_triples_before": 5,
+    "inp_triples_after": 192
+  },
+  "part_e": {
+    "list_triples": 8,
+    "direct_is_bnode": true,
+    "path_names": [
+      "Meera Joshi",
+      "Ravi Deshmukh"
+    ],
+    "rep_triples": 5,
+    "rep_names": [
+      "Meera Joshi",
+      "Ravi Deshmukh"
+    ],
+    "nary_triples": 11,
+    "nary_ordered": [
+      [
+        1,
+        "lead",
+        "Ravi Deshmukh"
+      ],
+      [
+        2,
+        "assistant",
+        "Meera Joshi"
+      ]
+    ]
+  },
+  "part_f": {
+    "rdfs_notices_clash": false,
+    "hermit_comment_only_consistent": true,
+    "hermit_with_disjoint_consistent": false
+  }
+}

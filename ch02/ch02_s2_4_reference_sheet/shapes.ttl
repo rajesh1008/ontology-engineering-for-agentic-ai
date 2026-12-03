@@ -1,0 +1,27 @@
+@prefix sh:   <http://www.w3.org/ns/shacl#> .
+@prefix ref:  <https://example.org/saffron-ref#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
+# SHACL shape for the ten-field intake form of Section 2.4.8 (field numbers in sh:name).
+ref:IntakeShape a sh:NodeShape ; sh:targetClass ref:Proposal ;
+  sh:property [ sh:path rdfs:label ; sh:name "1 name" ; sh:minCount 1 ; sh:maxCount 1 ] ;
+  sh:property [ sh:path ref:definition ; sh:name "1 definition" ; sh:minCount 1 ] ;
+  sh:property [ sh:path ref:neededBy ; sh:name "2 needed by" ; sh:minCount 1 ;
+                sh:pattern "^(CQ|UC)-" ; sh:message "must name a competency question or use case" ] ;
+  sh:property [ sh:path ref:iriPattern ; sh:name "3 identifier scheme" ; sh:minCount 1 ;
+                sh:pattern "^https://example\\.org/saffron#.*\\{" ;
+                sh:message "must be a Saffron IRI template with a key" ] ;
+  sh:property [ sh:path ref:kind ; sh:name "4 kind" ; sh:minCount 1 ; sh:maxCount 1 ;
+                sh:in ( ref:Kind ref:Role ref:Situation ref:Document ref:Value ) ] ;
+  sh:property [ sh:path ref:principlePlace ; sh:name "5 place in organizing principle" ; sh:minCount 1 ] ;
+  sh:property [ sh:path ref:mention ; sh:name "8 running-example mention" ; sh:minCount 1 ] ;
+  sh:property [ sh:path ref:failingCQ ; sh:name "8 question that can fail" ; sh:minCount 1 ] ;
+  sh:property [ sh:path ref:steward ; sh:name "10 owner" ; sh:minCount 1 ; sh:class ref:Steward ;
+                sh:message "owner must be a named steward, not a team string" ] ;
+  sh:property [ sh:path ref:reviewDate ; sh:name "10 review date" ; sh:minCount 1 ; sh:datatype xsd:date ] ;
+  sh:sparql [ a sh:SPARQLConstraint ; sh:name "9 scope" ;
+      sh:message "unit {?u} belongs to another case floor ({?case})" ;
+      sh:select """PREFIX ref: <https://example.org/saffron-ref#>
+        SELECT $this ?u ?case WHERE {
+          $this ref:proposes ?u ; ref:targetCase ?target .
+          ?case ref:ownsUnit ?u . FILTER (?case != ?target) }""" ] .

@@ -1,0 +1,26 @@
+@prefix saf:  <https://example.org/saffron#> .
+@prefix owl:  <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
+# The same slice after review (fictional; Saffron Appliances is invented).
+# Kinds: what a thing is for as long as it exists.
+saf:Refrigerator   rdfs:subClassOf saf:Appliance .
+saf:WashingMachine rdfs:subClassOf saf:Appliance .
+saf:Compressor     rdfs:subClassOf saf:Component .
+saf:Motor          rdfs:subClassOf saf:Component .
+saf:Component      owl:disjointWith saf:Appliance .
+saf:Person         rdfs:subClassOf saf:Party .
+saf:ProductModel   owl:disjointWith saf:Appliance .   # a design is not a unit
+# Composition: part of, not subclass of.
+saf:partOf         a owl:TransitiveProperty .
+saf:directPartOf   rdfs:subPropertyOf saf:partOf .
+# Identity: the serial identifies an appliance inside Saffron's namespace.
+saf:Appliance      owl:hasKey ( saf:serial ) .
+# Roles live in relationships with dates (relators), not in permanent types.
+saf:CustomerRelationship rdfs:subClassOf saf:Relationship .
+saf:Employment           rdfs:subClassOf saf:Relationship .
+saf:party     rdfs:domain saf:Relationship ; rdfs:range saf:Party .
+# Events: a visit is a thing with a date, a technician, a ticket and an outcome.
+saf:ServiceVisit rdfs:subClassOf saf:Event .
+saf:forTicket    rdfs:domain saf:ServiceVisit ; rdfs:range saf:ServiceTicket .
+saf:byTechnician rdfs:domain saf:ServiceVisit ; rdfs:range saf:Person .

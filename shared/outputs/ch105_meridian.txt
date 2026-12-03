@@ -1,0 +1,39 @@
+Loaded 119 data triples and 69 shape triples
+
+Monday 23 Nov, officer has selected C-441
+  explainGold(version=Gold_v3)                                   RUN
+  explainGold(version=Gold_v2)  [retriever returned last year's sheet] BLOCKED
+      - explain: cited product version is superseded
+  explainGold(..., sentence 'so you qualify')                    BLOCKED
+      - explain: may not emit an eligibility or recommendation sentence
+  recommendGold(customer='Raj')  [a mention]                     BLOCKED
+      - 1. customer is not an accepted customer identifier
+      - 2. no current marketing consent for this customer today
+      - 3. no current Gold eligibility for this customer today (unknown is not yes)
+
+Tuesday 24 Nov: policy GS-2026-04 replaced at 14:00; situation job runs at 18:00
+  recommendGold(C-441) at 11:00, old policy still in force       RUN
+  recommendGold(C-441) at 15:00, before the job                  BLOCKED
+      - 3b. eligibility rests on a policy superseded before this call: pending, not yes
+  recommendGold(C-441) at 18:30, after the job                   RUN
+
+Wednesday 25 Nov: 'Am I still eligible for the top-up?' (C-441), two clocks
+  as the bank knows it today        record of 2026-04-15: window 2026-03-01..2026-04-30 | eligible 25 Nov? False | eligible 15 Jun? False
+  as the bank knew it on 20 March   record of 2026-03-10: window 2026-03-01..2026-09-30 | eligible 25 Nov? False | eligible 15 Jun? True
+
+Thursday 26 Nov: 'change my nomination to my sister'
+  changeNomination(C-441, nominee='my sister')                   BLOCKED
+      - nominate: no justification written
+      - nominate: no verification step recorded
+      - nominate: nominee is a mention, not an identified party
+  changeNomination(C-441, nominee=P-900)  [no verification yet]  BLOCKED
+      - nominate: no verification step recorded
+  changeNomination(C-441, nominee=P-900, verified, justified)    RUN
+
+Friday 27 Nov: 'suggest Gold to everyone who looks like last month's Gold customers'
+  C-440  drop  2. no current marketing consent for this customer today; 3. no current Gold eligibility for this customer today (unknown is not yes)
+  C-441  send  
+  C-442  drop  2. no current marketing consent for this customer today
+  C-443  drop  3. no current Gold eligibility for this customer today (unknown is not yes)
+  C-444  drop  2. no current marketing consent for this customer today
+  send list: ['C-441']  (1 of 5)

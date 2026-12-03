@@ -1,0 +1,48 @@
+loaded 1084 triples
+Step 0 - appliances now: 200031 (load took 2.4s)
+Step 1 - no label: total db hits 400542, 124 ms
+      ProduceResults rows=1 hits=0
+        Projection rows=1 hits=1
+          Filter rows=1 hits=200270
+            AllNodesScan rows=200270 hits=200271
+Step 1 - label only: total db hits 400064, 81 ms
+      ProduceResults rows=1 hits=0
+        Projection rows=1 hits=1
+          Filter rows=1 hits=200031
+            NodeByLabelScan rows=200031 hits=200032
+Step 1 - label + index: total db hits 3, 34 ms
+      ProduceResults rows=1 hits=0
+        Projection rows=1 hits=1
+          NodeIndexSeek rows=1 hits=2
+Step 2 - expand and count: total db hits 200080, 121 ms; operators: ['ProduceResults', 'Projection', 'Filter', 'OrderedAggregation', 'Expand(All)', 'NodeByLabelScan']
+Step 2 - COUNT{} (getDegree): total db hits 33, 39 ms; operators: ['ProduceResults', 'Projection', 'Filter', 'NodeByLabelScan']
+        answer: [{'model': 'AquaWave 7kg', 'n': 25003}, {'model': 'AquaWave 9kg', 'n': 25004}, {'model': 'BreezeMax 1.5T', 'n': 25003}, {'model': 'DishPro 12', 'n': 25003}, {'model': 'FlameLine GH-200', 'n': 25004}, {'model': 'FrostLine 340', 'n': 25003}, {'model': 'FrostLine 520', 'n': 25004}, {'model': 'OvenChef 60', 'n': 25007}]
+Step 3 - read-after-write plan contains: ['EagerAggregation', 'Eager']
+        aggregation plan contains: ['Sort']
+Step 4 - concatenated query returned 22 rows, e.g. ['Harsh Iyer', 'Chetan Bhosale', 'Ojas Verma']
+        parameterised query returned []
+Step 5 - write in read transaction refused: ClientError - Writing in read access mode not allowed. Attempted write to neo4j} {gq
+        heavy cartesian query stopped after 1.4s: ClientError - Neo.ClientError.Transaction.TransactionTimedOutClientConfiguration
+Step 6 - OK:     CREATE USER agent_reader IF NOT EXISTS S
+Step 6 - FAILED: CREATE ROLE agent_read_only IF NOT EXIST -> Unsupported administration command: CREATE ROLE agent_read_only IF NOT EXISTS
+        agent_reader could write: 1 note(s)
+Step 7 - CONTAINS 'igniter' (case-sensitive): ['SB-03: FlameLine GH-200 igniter replacement (superseded)', 'SB-11: FlameLine GH-200 igniter replacement (current)']
+        CONTAINS 'Igniter': []
+        full-text 'igniter': [('SB-03', 0.86), ('SB-11', 0.86)]
+        full-text 'ignitor~': [('SB-03', 0.74), ('SB-11', 0.74), ('SB-12', 0.73)]
+        full-text 'gas smel~': [('SB-08', 1.48), ('SB-09', 0.76)]
+        serial_std 'SN\\-441': 1 hit(s) ['SN-441']
+        serial_std '441': 1 hit(s) ['SN-441']
+        serial_std 'sn\\-441': 1 hit(s) ['SN-441']
+        serial_std 'GH200\\-*': 0 hit(s) []
+        after CREATE ... IF NOT EXISTS serial_ws: ['serial_std']
+        serial_ws 'SN\\-441': 1 hit(s) ['SN-441']
+        serial_ws '441': 0 hit(s) []
+        serial_ws 'sn\\-441': 0 hit(s) []
+        serial_ws 'GH200\\-*': 3 hit(s) ['GH200-3699', 'GH200-3708', 'GH200-2570']
+Step 8 - {'name': 'appliance_serial', 'type': 'RANGE', 'readCount': 0}
+Step 8 - {'name': 'bulletin_ft', 'type': 'FULLTEXT', 'readCount': None}
+Step 8 - {'name': 'bulletin_title_text', 'type': 'TEXT', 'readCount': None}
+Step 8 - {'name': 'n10s_unique_uri', 'type': 'RANGE', 'readCount': 555}
+Step 8 - {'name': 'serial_ws', 'type': 'FULLTEXT', 'readCount': None}
+cleanup - LoadTest nodes left: 0

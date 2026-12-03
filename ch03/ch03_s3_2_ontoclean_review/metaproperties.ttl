@@ -1,0 +1,66 @@
+@prefix saf:  <https://example.org/saffron#> .
+@prefix oc:   <https://example.org/ontoclean#> .
+@prefix ic:   <https://example.org/ontoclean/ic#> .
+@prefix uc:   <https://example.org/ontoclean/uc#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+# OntoClean tags agreed with Saffron's field-service steward (fictional teaching data).
+# rigidity: Rigid (+R), SemiRigid (-R), AntiRigid (~R); identity: Own (+O, supplies an IC),
+# Carries (+I), NoIdentity (-I); unity: Unity (+U), NoUnity (-U), AntiUnity (~U);
+# dependence: Dependent (+D, on the classes listed in oc:dependsOn), Independent (-D).
+# oc:ic and oc:uc name the identity and unity criteria a class carries.
+
+saf:Party        oc:rigidity oc:Rigid ; oc:identity oc:NoIdentity ; oc:unity oc:NoUnity ; oc:dependence oc:Independent ;
+    rdfs:comment "category: persons and organizations are told apart in different ways" .
+saf:Person       oc:rigidity oc:Rigid ; oc:identity oc:Own ; oc:ic ic:person ; oc:unity oc:Unity ; oc:uc uc:organism ;
+    oc:dependence oc:Independent .
+saf:Organization oc:rigidity oc:Rigid ; oc:identity oc:Own ; oc:ic ic:legalEntity ; oc:unity oc:Unity ; oc:uc uc:institution ;
+    oc:dependence oc:Independent .
+saf:Customer     oc:rigidity oc:AntiRigid ; oc:identity oc:NoIdentity ; oc:unity oc:NoUnity ;
+    oc:dependence oc:Dependent ; oc:dependsOn saf:CustomerRelationship ;
+    rdfs:comment "role mixin: persons and organizations can be customers, and can stop being customers" .
+saf:WarrantyHolder oc:rigidity oc:AntiRigid ; oc:identity oc:NoIdentity ; oc:unity oc:NoUnity ;
+    oc:dependence oc:Dependent ; oc:dependsOn saf:Warranty .
+saf:Technician   oc:rigidity oc:AntiRigid ; oc:identity oc:Carries ; oc:ic ic:person ; oc:unity oc:Unity ; oc:uc uc:organism ;
+    oc:dependence oc:Dependent ; oc:dependsOn saf:Employment .
+saf:OnDutyTechnician oc:rigidity oc:AntiRigid ; oc:identity oc:Carries ; oc:ic ic:person ; oc:unity oc:Unity ; oc:uc uc:organism ;
+    oc:dependence oc:Dependent ; oc:dependsOn saf:DutyAssignment .
+saf:Asset        oc:rigidity oc:Rigid ; oc:identity oc:Own ; oc:ic ic:assetTag ; oc:unity oc:Unity ; oc:uc uc:physicalWhole ;
+    oc:dependence oc:Independent ; rdfs:comment "a physical item on Saffron's service register" .
+saf:Appliance    oc:rigidity oc:Rigid ; oc:identity oc:Own ; oc:ic ic:assetTag , ic:applianceSerial ;
+    oc:unity oc:Unity ; oc:uc uc:physicalWhole , uc:applianceFunction ; oc:dependence oc:Independent .
+saf:Refrigerator oc:rigidity oc:Rigid ; oc:identity oc:Carries ; oc:ic ic:assetTag , ic:applianceSerial ;
+    oc:unity oc:Unity ; oc:uc uc:physicalWhole , uc:applianceFunction ; oc:dependence oc:Independent .
+saf:WashingMachine oc:rigidity oc:Rigid ; oc:identity oc:Carries ; oc:ic ic:assetTag , ic:applianceSerial ;
+    oc:unity oc:Unity ; oc:uc uc:physicalWhole , uc:applianceFunction ; oc:dependence oc:Independent .
+saf:Component    oc:rigidity oc:Rigid ; oc:identity oc:Own ; oc:ic ic:componentSerial ;
+    oc:unity oc:Unity ; oc:uc uc:physicalWhole , uc:componentFunction ; oc:dependence oc:Independent .
+saf:Compressor   oc:rigidity oc:Rigid ; oc:identity oc:Carries ; oc:ic ic:componentSerial ;
+    oc:unity oc:Unity ; oc:uc uc:physicalWhole , uc:componentFunction ; oc:dependence oc:Independent .
+saf:Igniter      oc:rigidity oc:Rigid ; oc:identity oc:Carries ; oc:ic ic:componentSerial ;
+    oc:unity oc:Unity ; oc:uc uc:physicalWhole , uc:componentFunction ; oc:dependence oc:Independent .
+saf:PartsLot     oc:rigidity oc:Rigid ; oc:identity oc:Own ; oc:ic ic:lotNumber ; oc:unity oc:NoUnity ;
+    oc:dependence oc:Independent ; rdfs:comment "whatever was packed together; no unifying relation" .
+saf:Contract     oc:rigidity oc:Rigid ; oc:identity oc:Own ; oc:ic ic:contractNo ; oc:unity oc:NoUnity ;
+    oc:dependence oc:Dependent ; oc:dependsOn saf:Party .
+saf:Warranty     oc:rigidity oc:Rigid ; oc:identity oc:Carries ; oc:ic ic:contractNo ; oc:unity oc:NoUnity ;
+    oc:dependence oc:Dependent ; oc:dependsOn saf:Party , saf:Appliance .
+saf:StandardWarranty oc:rigidity oc:Rigid ; oc:identity oc:Carries ; oc:ic ic:contractNo ; oc:unity oc:NoUnity ;
+    oc:dependence oc:Dependent ; oc:dependsOn saf:Party , saf:Appliance .
+saf:Record       oc:rigidity oc:Rigid ; oc:identity oc:Own ; oc:ic ic:recordNo ; oc:unity oc:NoUnity ;
+    oc:dependence oc:Independent .
+saf:ServiceTicket oc:rigidity oc:Rigid ; oc:identity oc:Carries ; oc:ic ic:recordNo ; oc:unity oc:NoUnity ;
+    oc:dependence oc:Dependent ; oc:dependsOn saf:Appliance .
+saf:ClosedTicket oc:rigidity oc:AntiRigid ; oc:identity oc:Carries ; oc:ic ic:recordNo ; oc:unity oc:NoUnity ;
+    oc:dependence oc:Dependent ; oc:dependsOn saf:Appliance .
+saf:OpenTicket   oc:rigidity oc:AntiRigid ; oc:identity oc:Carries ; oc:ic ic:recordNo ; oc:unity oc:NoUnity ;
+    oc:dependence oc:Dependent ; oc:dependsOn saf:Appliance .
+saf:Relationship oc:rigidity oc:Rigid ; oc:identity oc:Own ; oc:ic ic:relationshipId ; oc:unity oc:NoUnity ;
+    oc:dependence oc:Dependent ; rdfs:comment "relator: depends on whatever it relates" .
+saf:CustomerRelationship oc:rigidity oc:Rigid ; oc:identity oc:Carries ; oc:ic ic:relationshipId ; oc:unity oc:NoUnity ;
+    oc:dependence oc:Dependent ; oc:dependsOn saf:Party .
+saf:DutyAssignment oc:rigidity oc:Rigid ; oc:identity oc:Carries ; oc:ic ic:relationshipId ; oc:unity oc:NoUnity ;
+    oc:dependence oc:Dependent ; oc:dependsOn saf:Person .
+saf:StatusAssignment oc:rigidity oc:Rigid ; oc:identity oc:Carries ; oc:ic ic:relationshipId ; oc:unity oc:NoUnity ;
+    oc:dependence oc:Dependent ; oc:dependsOn saf:ServiceTicket .
+saf:PartInstallation oc:rigidity oc:Rigid ; oc:identity oc:Carries ; oc:ic ic:relationshipId ; oc:unity oc:NoUnity ;
+    oc:dependence oc:Dependent ; oc:dependsOn saf:Component , saf:Appliance .

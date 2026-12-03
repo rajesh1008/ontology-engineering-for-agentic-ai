@@ -1,0 +1,19 @@
+loaded 1084 triples
+Step 1 - top hubs by degree:
+   {'node': 'GeneralRepair', 'labels': ['Class'], 'deg': 64}
+   {'node': 'FlameLine GH-200', 'labels': ['ProductModel'], 'deg': 15}
+   {'node': 'G03', 'labels': ['Class'], 'deg': 15}
+   {'node': 'AquaWave 9kg', 'labels': ['ProductModel'], 'deg': 13}
+   {'node': 'FrostLine 340', 'labels': ['ProductModel'], 'deg': 12}
+Step 2 - stage 1 coexistence: [{'type': 'FOR_APPLIANCE', 'n': 43}, {'type': 'concerns', 'n': 43}] | same answer after switching query: True [{'serial': 'SN-441', 'model': 'FlameLine GH-200'}]
+        stage 3 remaining types: {'t': ['FOR_APPLIANCE']}
+Step 3 - issuers: [{'issuer': 'Gas Safety Register (fictional)', 'holders': ['Farah Shaikh', 'Tara Kulkarni', 'Dev Malhotra', 'Meera Joshi']}, {'issuer': 'Refrigerant Handling Board (fictional)', 'holders': ['Sunil Patil', 'Imran Qureshi']}]
+Step 4 - fittings: [{'part': 'P-DF-12', 'fittings': 2}, {'part': 'P-CR-340', 'fittings': 1}, {'part': 'P-DP-07', 'fittings': 1}, {'part': 'P-RG-15', 'fittings': 1}]
+        recall query: [{'serial': 'AW7-9159', 'fitted': neo4j.time.Date(2026, 1, 10)}]
+Step 5 - ticket_103 status as of 2026-11-28: open
+Step 5 - ticket_103 status as of 2026-12-01: scheduled
+Step 5 - ticket_103 status as of 2026-12-05: resolved
+        history: [{'status': 'open', 'from': '2026-11-28', 'until': '2026-11-29'}, {'status': 'scheduled', 'from': '2026-11-29', 'until': '2026-12-03'}, {'status': 'resolved', 'from': '2026-12-03', 'until': None}]
+Step 6 - owns edges: {'n': 31} | Asha's hob owner via reverse traversal: {'owner': 'Asha Menon'}
+Step 7 - FAILED: ticket_state IF NOT EXISTS FOR (s:TicketState) REQUI -> Property existence constraint requires Neo4j Enterprise Edition. Note that only 
+Step 7 - OK:    part_number IF NOT EXISTS FOR (p:Part) REQUIRE p.par

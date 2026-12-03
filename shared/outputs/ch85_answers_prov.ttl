@@ -1,0 +1,56 @@
+@prefix ans: <https://example.org/saffron/answers#> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix saf: <https://example.org/saffron#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+ans:answer_Q1 a prov:Entity ;
+    prov:wasDerivedFrom saf:SB_09,
+        saf:SB_11 ;
+    prov:wasGeneratedBy ans:lab08_guarded_run ;
+    ans:contentCheck "PASS" ;
+    ans:hadInContext saf:SB_09,
+        saf:SB_11 .
+
+ans:answer_Q2 a prov:Entity ;
+    prov:wasDerivedFrom saf:SB_12 ;
+    prov:wasGeneratedBy ans:lab08_guarded_run ;
+    ans:contentCheck "PASS" ;
+    ans:hadInContext saf:SB_09,
+        saf:SB_12 .
+
+ans:answer_Q3 a prov:Entity ;
+    prov:wasDerivedFrom saf:SB_02 ;
+    prov:wasGeneratedBy ans:lab08_guarded_run ;
+    ans:contentCheck "FAIL" ;
+    ans:hadInContext saf:SB_02 .
+
+ans:answer_Q4 a prov:Entity ;
+    prov:wasDerivedFrom saf:SB_09,
+        saf:SB_10,
+        saf:SB_11 ;
+    prov:wasGeneratedBy ans:lab08_guarded_run ;
+    ans:contentCheck "PASS" ;
+    ans:hadInContext saf:SB_09,
+        saf:SB_10,
+        saf:SB_11 .
+
+ans:answer_Q5 a prov:Entity ;
+    prov:wasDerivedFrom saf:SB_08,
+        saf:SB_09 ;
+    prov:wasGeneratedBy ans:lab08_guarded_run ;
+    ans:contentCheck "PASS" ;
+    ans:hadInContext saf:SB_08,
+        saf:SB_09 .
+
+ans:guarded_wiring a prov:SoftwareAgent .
+
+ans:lab08_guarded_run a prov:Activity ;
+    prov:endedAtTime "2026-11-28T02:15:51+00:00"^^xsd:dateTime ;
+    prov:used saf:SB_02,
+        saf:SB_08,
+        saf:SB_09,
+        saf:SB_10,
+        saf:SB_11,
+        saf:SB_12 ;
+    prov:wasAssociatedWith ans:guarded_wiring .
+

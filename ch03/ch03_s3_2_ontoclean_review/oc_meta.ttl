@@ -1,0 +1,28 @@
+@prefix oc:   <https://example.org/ontoclean#> .
+@prefix owl:  <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+# OntoClean constraints as OWL 2 RL axioms over classes treated as individuals (after Welty's
+# OntOWLClean, 2006). Each reviewed class becomes an individual typed by its meta-properties;
+# oc:subClassOf mirrors rdfs:subClassOf. A violated constraint shows up as an individual that is
+# typed with two disjoint meta-classes, or with a meta-class and its complement.
+oc:subClassOf a owl:ObjectProperty , owl:TransitiveProperty .
+oc:hasSubClass a owl:ObjectProperty ; owl:inverseOf oc:subClassOf .
+
+oc:AntiRigidClass rdfs:subClassOf oc:NonRigidClass .
+oc:NonRigidClass  owl:disjointWith oc:RigidClass .
+oc:NonSortalClass owl:disjointWith oc:SortalClass .
+oc:AntiUnityClass rdfs:subClassOf oc:NonUnityClass .
+oc:NonUnityClass  owl:disjointWith oc:UnityClass .
+oc:NonDependentClass owl:disjointWith oc:DependentClass .
+
+# ~R cannot subsume +R: a rigid class has no anti-rigid superclass.
+oc:RigidClass rdfs:subClassOf [ a owl:Restriction ; owl:onProperty oc:subClassOf ;
+                                owl:allValuesFrom [ owl:complementOf oc:AntiRigidClass ] ] .
+# +I cannot subsume -I: every subclass of a sortal is a sortal.
+oc:SortalClass rdfs:subClassOf [ a owl:Restriction ; owl:onProperty oc:hasSubClass ; owl:allValuesFrom oc:SortalClass ] .
+# +U cannot subsume -U, and ~U cannot subsume +U.
+oc:UnityClass rdfs:subClassOf [ a owl:Restriction ; owl:onProperty oc:hasSubClass ; owl:allValuesFrom oc:UnityClass ] ,
+                              [ a owl:Restriction ; owl:onProperty oc:subClassOf ;
+                                owl:allValuesFrom [ owl:complementOf oc:AntiUnityClass ] ] .
+# +D cannot subsume -D.
+oc:DependentClass rdfs:subClassOf [ a owl:Restriction ; owl:onProperty oc:hasSubClass ; owl:allValuesFrom oc:DependentClass ] .

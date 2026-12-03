@@ -1,0 +1,9 @@
+@prefix saf:  <https://example.org/saffron#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+# The spare-parts web catalog's browsing tree (fictional teaching data): good for navigation, not a taxonomy.
+saf:PartsCatalog a skos:ConceptScheme ; skos:prefLabel "Spare-parts catalog"@en .
+saf:Refrigerator skos:inScheme saf:PartsCatalog ; skos:topConceptOf saf:PartsCatalog .
+saf:Compressor   skos:inScheme saf:PartsCatalog ; skos:broader saf:Refrigerator .
+saf:DoorSeal     skos:inScheme saf:PartsCatalog ; skos:broader saf:Refrigerator .
+saf:Technician   skos:inScheme saf:PartsCatalog ; skos:topConceptOf saf:PartsCatalog .
+saf:GasCertification skos:inScheme saf:PartsCatalog ; skos:broader saf:Technician .

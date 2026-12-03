@@ -1,0 +1,18 @@
+# Saffron's family of appliance descriptions, in Zeigler and Hammonds' natural-language SES sentences.
+From the service perspective, Appliance is made of Identity, Coverage, and History!
+From the parts perspective, Appliance is made of Identity, and BillOfMaterials!
+From the commercial perspective, Appliance is made of Identity, Coverage, and Price!
+Appliance can be refrigerator, washer, or gasHob in category!
+gasHob is made of GasSafety!
+From the policy perspective, Coverage is made of Warranty, and ServicePlan!
+History is made of Visits!
+Visits is made of Visit!
+BillOfMaterials is made of Parts!
+Parts is made of Part!
+Identity has serialNumber, model, and purchaseDate!
+Warranty has validFrom, and validUntil!
+ServicePlan has planCode, and renewalDate!
+Visit has visitDate, technician, and faultCode!
+Part has partNumber, and unitCost!
+Price has listPrice, and margin!
+GasSafety has lastInspection, and certificationRequired!

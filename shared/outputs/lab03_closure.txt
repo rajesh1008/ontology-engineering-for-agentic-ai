@@ -1,0 +1,13 @@
+RDFS      1382 -> 2497 triples (+1115) in 0.21s
+OWL 2 RL  1382 -> 2904 triples (+1522) in 0.37s
+RDFS: 1115 added, 35 are business facts: {'rdf:type saf:Warranty': 1, 'rdf:type saf:Party': 33, 'rdf:type saf:Customer': 1}
+   largest bookkeeping groups: [('rdf:type rdfs:Resource', 688), ('rdf:type xsd:string', 141), ('rdf:type xsd:date', 135)]
+OWL 2 RL: 1522 added, 66 are business facts: {'rdf:type saf:Warranty': 1, 'saf:ownedBy': 31, 'rdf:type saf:Party': 33, 'rdf:type saf:Customer': 1}
+   largest bookkeeping groups: [('owl:sameAs', 759), ('rdf:type owl:Thing', 195), ('rdf:type xsd:string', 141)]
+Anita's types, stated:   []
+Anita's types, inferred: ['saf:Customer', 'saf:Party']
+unit_SN_441 ownedBy (inverse of owns): ['saf:cust_asha']
+'saf:cust_anita a saf:Party': 68 schema triples tested one at a time; needed: ['saf:Customer rdfs:subClassOf saf:Party']
+'saf:cust_anita a saf:Customer': 68 schema triples tested one at a time; needed: none
+   axioms that conclude Customer: ['saf:raisedBy rdfs:range saf:Customer', 'saf:livesIn rdfs:domain saf:Customer', 'saf:owns rdfs:domain saf:Customer']
+   smallest removal that loses it has 3 triples: ['saf:raisedBy rdfs:range saf:Customer', 'saf:livesIn rdfs:domain saf:Customer', 'saf:owns rdfs:domain saf:Customer']

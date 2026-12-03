@@ -1,0 +1,4 @@
+@prefix saf: <https://example.org/saffron#> .
+# Two data-entry defects, loaded only in Part A (fictional).
+saf:ticket_203 a saf:ServiceTicket ; saf:coveredBy saf:W-std-2291 .   # coverage typed on a ticket
+saf:FL340-2295 a saf:Refrigerator ; saf:ofModel saf:FrostLine340 .    # new unit, no warranty recorded

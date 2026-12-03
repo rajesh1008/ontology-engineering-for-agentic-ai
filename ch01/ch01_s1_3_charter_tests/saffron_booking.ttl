@@ -1,0 +1,29 @@
+# Fictional Saffron teaching data for Section 1.3 (booking charter tests).
+@prefix saf: <https://example.org/saffron#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+<https://example.org/saffron> a owl:Ontology ;
+    owl:versionInfo "0.1.0" .
+
+saf:FL340 a saf:Model ; saf:requiresCertification saf:RefrigerationCert .
+saf:WM20  a saf:Model ; saf:requiresCertification saf:LaundryCert .
+
+saf:unit_FL_3107 a saf:Unit ; saf:serial "FL340-3107" ; saf:ofModel saf:FL340 .
+saf:unit_WM_4410 a saf:Unit ; saf:serial "WM20-4410"  ; saf:ofModel saf:WM20 .
+
+saf:w_3107 a saf:Warranty ; saf:covers saf:unit_FL_3107 ;
+    saf:start "2026-01-15"^^xsd:date ; saf:end "2027-01-14"^^xsd:date .
+saf:w_4410 a saf:Warranty ; saf:covers saf:unit_WM_4410 ;
+    saf:start "2024-11-01"^^xsd:date ; saf:end "2026-10-31"^^xsd:date .
+
+saf:neha a saf:Technician ; saf:holds saf:cert_n1 .
+saf:cert_n1 a saf:RefrigerationCert ;
+    saf:validFrom "2026-03-01"^^xsd:date ; saf:validUntil "2026-12-31"^^xsd:date .
+
+saf:arjun a saf:Technician ; saf:holds saf:cert_a1 .
+saf:cert_a1 a saf:RefrigerationCert ;
+    saf:validFrom "2024-11-16"^^xsd:date ; saf:validUntil "2026-11-15"^^xsd:date .
+
+saf:imran a saf:Technician .   # no certification record at all

@@ -1,0 +1,15 @@
+@prefix task: <https://example.org/task-scheduling#> .
+@prefix owl:  <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+# A task ontology for scheduling (fictional teaching data). It mentions no appliance, warranty or clinic.
+<https://example.org/task-scheduling> a owl:Ontology ;
+    owl:versionIRI <https://example.org/task-scheduling/1.0.0> ; owl:versionInfo "1.0.0" .
+task:Request a owl:Class .  task:Resource a owl:Class .  task:Slot a owl:Class .
+task:Assignment a owl:Class .  task:Qualification a owl:Class .
+[] a owl:AllDisjointClasses ; owl:members ( task:Request task:Resource task:Slot task:Assignment task:Qualification ) .
+task:forRequest  a owl:ObjectProperty , owl:FunctionalProperty ; rdfs:domain task:Assignment ; rdfs:range task:Request .
+task:toResource  a owl:ObjectProperty , owl:FunctionalProperty ; rdfs:domain task:Assignment ; rdfs:range task:Resource .
+task:inSlot      a owl:ObjectProperty , owl:FunctionalProperty ; rdfs:domain task:Assignment ; rdfs:range task:Slot .
+task:requires    a owl:ObjectProperty ; rdfs:domain task:Request ; rdfs:range task:Qualification .
+task:holds       a owl:ObjectProperty ; rdfs:domain task:Resource ; rdfs:range task:Qualification .
+task:onDate      a owl:DatatypeProperty ; rdfs:domain task:Slot .

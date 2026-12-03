@@ -1,0 +1,15 @@
+# Chapter 79: a thin hook from Saffron 0.4.0 classes to DOLCE+DnS Ultralite (DUL 3.34). A mapping file,
+# kept next to the Turtle; it does not import DUL. Saffron is fictional.
+@prefix saf:  <https://example.org/saffron#> .
+@prefix dul:  <http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+saf:Party           rdfs:subClassOf dul:Agent .              # an Object that can act
+saf:Appliance       rdfs:subClassOf dul:PhysicalArtifact .   # SN-441, the unit in the kitchen
+saf:ProductModel    rdfs:subClassOf dul:Description .        # a design that classifies units, not a small object
+saf:ServiceVisit    rdfs:subClassOf dul:Event .
+saf:ServiceTicket   rdfs:subClassOf dul:InformationObject .  # a request record, not the event
+saf:ServiceBulletin rdfs:subClassOf dul:InformationObject .
+saf:Warranty        rdfs:subClassOf dul:Description .        # the promise; the PDF would be a realization
+saf:Certification   rdfs:subClassOf dul:Situation .
+saf:City            rdfs:subClassOf dul:Place .
+# saf:Part is left unaligned: Saffron's parts are catalogue entries (part numbers), and no reviewer has decided yet.

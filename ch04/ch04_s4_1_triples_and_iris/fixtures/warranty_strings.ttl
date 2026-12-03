@@ -1,0 +1,5 @@
+@prefix saf: <https://example.org/saffron#> .
+# A careless export of the three warranties: the same lexical forms, but no datatype.
+saf:W-std-2291 saf:validFrom "2025-03-10" ; saf:validUntil "2027-03-09" .
+saf:W-std-2290 saf:validFrom "2024-07-01" ; saf:validUntil "2026-06-30" .
+saf:W-std-0817 saf:validFrom "2025-08-18" ; saf:validUntil "2027-08-17" .

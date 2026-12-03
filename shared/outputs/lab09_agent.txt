@@ -1,0 +1,9 @@
+Step 1 - check_eligibility({"ticket_id": "ticket_103", "technician_id": "tech_dev", "visit_date": "2026-12-03"})
+         -> {"ticket_id": "ticket_103", "technician_id": "tech_dev", "visit_date": "2026-12-03", "eligible": false, "reasons": ["Technician tech_dev needs a GasIntervention certification valid on 2026-12-03; none found."], "warnings": []}
+Step 2 - final answer rejected by host (no booking made yet): The check_eligibility check failed because the technician, Dev Malhotra, needs a GasIntervention certification valid on 2026-12-03, but none were found. Therefo
+Step 3 - find_eligible_technicians({"ticket_id": "ticket_103", "visit_date": "2026-12-03"})
+         -> {"result": [{"technician_id": "tech_meera", "name": "Meera Joshi", "warnings": []}]}
+Step 4 - book_visit({"ticket_id": "ticket_103", "technician_id": "tech_meera", "visit_date": "2026-12-03", "requested_by": "agent:desk-bot for user:asha", "customer_consent_recorded": false})
+         -> {"status": "BOOKED", "customer_message": "Your technician visit is booked for 03 December 2026.", "supervisor_note": "Meera Joshi booked for ticket_103 on 2026-12-03.", "audit_id": "act_57cc37d6"}
+Step 5 - host stopped a repeated call: book_visit({"ticket_id": "ticket_103", "technician_id": "tech_meera", "visit_date": "2026-12-03", "requested_by": "agent:desk-bot for user:asha", "customer_consent_recorded": false})
+Audit records written: 1

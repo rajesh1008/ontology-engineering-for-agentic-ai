@@ -1,0 +1,9 @@
+@prefix saf:  <https://example.org/saffron#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
+# Labels and values (fictional teaching data).
+saf:Refrigerator skos:prefLabel "Refrigerator"@en , "रेफ्रिजरेटर"@hi , "फ्रिज"@mr ;
+    skos:altLabel "fridge"@EN , "fridge" .
+saf:visit_303 saf:durationHours "1.5"^^xsd:decimal .
+saf:visit_303 saf:durationHoursAsBilled "1.50"^^xsd:decimal .
+saf:W-std-9999 saf:validUntil "2027-02-30"^^xsd:date .

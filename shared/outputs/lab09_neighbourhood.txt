@@ -1,0 +1,7 @@
+data graph: 1382 triples; open tickets: 13; technicians: 10; pairs: 130
+eligible pairs (no Violation, method A): 11 of 130
+neighbourhood graph size: min 32, max 42, mean 38 triples (vs 1386)
+A whole graph                total  162.7 s   per check   1251 ms
+B whole graph, focus_nodes   total   29.5 s   per check    227 ms
+C neighbourhood              total   11.3 s   per check     87 ms
+pairs where the three methods disagree: 0

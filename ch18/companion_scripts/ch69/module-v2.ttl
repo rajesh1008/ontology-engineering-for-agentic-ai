@@ -1,0 +1,12 @@
+# Story S7 (planner): "For each visit I need to know who was there and in what role - lead technician, assistant,
+# trainee, or the householder who let us in - and whether someone gas-certified led every gas visit."
+# Module v2: a specialisation of the ParticipantRole pattern (ontologydesignpatterns.org), second iteration: participant range widened to Party after inference test RR1 found an unexpected inference.
+@prefix saf:  <https://example.org/saffron#> .
+@prefix owl:  <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+saf:VisitParticipation a owl:Class ; rdfs:comment "n-ary: one party, in one role, at one visit." .
+saf:VisitRole a owl:Class .
+saf:participant  a owl:ObjectProperty , owl:FunctionalProperty ; rdfs:domain saf:VisitParticipation ; rdfs:range saf:Party .
+saf:inRole       a owl:ObjectProperty , owl:FunctionalProperty ; rdfs:domain saf:VisitParticipation ; rdfs:range saf:VisitRole .
+saf:atVisit      a owl:ObjectProperty , owl:FunctionalProperty ; rdfs:domain saf:VisitParticipation ; rdfs:range saf:ServiceVisit .
+saf:LeadTechnician a saf:VisitRole . saf:Assistant a saf:VisitRole . saf:Trainee a saf:VisitRole . saf:Householder a saf:VisitRole .

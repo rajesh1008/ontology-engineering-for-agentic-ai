@@ -1,0 +1,3 @@
+<https://example.org/saffron#visit_301> <https://example.org/saffron#duration> _:b0 .
+_:b0 <http://qudt.org/schema/qudt/numericValue> "95"^^<http://www.w3.org/2001/XMLSchema#integer> .
+_:b0 <http://qudt.org/schema/qudt/unit> <http://qudt.org/vocab/unit/MIN> .

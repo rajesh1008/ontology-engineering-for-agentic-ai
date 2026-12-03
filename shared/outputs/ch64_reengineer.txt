@@ -1,0 +1,41 @@
+Source: labs/ch64/fault-codes.csv, 14 rows, columns ['code', 'description', 'product_line', 'severity', 'notes']
+
+1. REVERSE ENGINEERING: recover the conceptual model the sheet implies
+  product_line values: {'FrostLine': 7, 'AquaWave': 4, 'GH200': 2, 'BreezeMax': 1}
+  severity     values: {'High': 6, 'Medium': 5, 'Low': 1, 'Call back within 24h': 1, '': 1}
+  code prefix -> product lines: {'A': ['BreezeMax', 'FrostLine'], 'E': ['AquaWave', 'FrostLine'], 'G': ['GH200'], 'R': ['FrostLine'], 'W': ['AquaWave']}
+  implied model: FaultCode --belongsTo--> ProductLine; FaultCode --hasSeverity--> Severity; hierarchy only in the prefix letter
+
+2a. RESTRUCTURING, analysis: what is wrong with that model
+  F1  code E07 means different things on FrostLine, AquaWave
+  F2  prefix 'E' is not a product line: used by ['AquaWave', 'FrostLine']
+  F2  prefix 'A' is not a product line: used by ['BreezeMax', 'FrostLine']
+  F5  R05: flagged as possible duplicate in notes ('duplicate of R01? entered by Nashik depot')
+  F3  G02: severity 'Call back within 24h' is not a severity level
+  F3  A02: severity '(empty)' is not a severity level
+  F4  A02: row describes a part, not a fault ('Defrost heater P-DH-520')
+
+2b. RESTRUCTURING, synthesis: decisions, recorded as change-control entries
+  CC-01 [F1/F2] problem: Codes are only unique within a product line
+         change: Mint IRIs per line (fault/FrostLine/E07); skos:notation keeps the printed code
+         approved by: Saffron service ontology team
+  CC-02 [F2] problem: No intermediate level between all faults and individual codes
+         change: Add one top concept per product line, linked by skos:broader
+         approved by: Saffron service ontology team
+  CC-03 [F3] problem: 'Call back within 24h' is a service action, not a severity
+         change: Set G02 severity Medium (agreed with Pune supervisors); move the action to scopeNote
+         approved by: Pune service supervisors
+  CC-04 [F4] problem: A02 is a part listed as a fault
+         change: Drop from the scheme; part already exists as saf:P_DH520
+         approved by: Saffron service ontology team
+  CC-05 [F5] problem: R05 duplicates R01
+         change: Keep R05 as a deprecated concept with skos:altLabel on R01 and dcterms:isReplacedBy R01
+         approved by: Nashik depot lead
+
+3. FORWARD ENGINEERING: implement the restructured model in SKOS
+  wrote labs/ch64/fault-codes.skos.ttl: 100 triples, 17 concepts
+  check: concepts without a broader or top-concept link: 0
+  check: notation used twice under the same parent: 0
+  check: severity values outside High/Medium/Low: 0
+  what does code E07 mean? -> [('AquaWave', 'Inlet valve not opening'), ('FrostLine', 'Thermistor reading out of range')]
+  agent lookup 'FrostLine E07' -> ['Thermistor reading out of range']

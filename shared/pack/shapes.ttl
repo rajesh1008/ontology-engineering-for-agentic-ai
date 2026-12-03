@@ -1,0 +1,48 @@
+@prefix sh:  <http://www.w3.org/ns/shacl#> .
+@prefix saf: <https://example.org/saffron#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+saf:ServiceTicketShape a sh:NodeShape ;
+    sh:targetClass saf:ServiceTicket ;
+    sh:property [ sh:path saf:concerns ; sh:class saf:Appliance ; sh:minCount 1 ; sh:maxCount 1 ;
+                  sh:message "A ticket must concern exactly one appliance." ] ;
+    sh:property [ sh:path saf:raisedBy ; sh:minCount 1 ; sh:maxCount 1 ;
+                  sh:message "A ticket must be raised by exactly one customer." ] ;
+    sh:property [ sh:path saf:status ; sh:in ( "open" "scheduled" "resolved" "cancelled" ) ;
+                  sh:minCount 1 ; sh:message "Status must be open, scheduled, resolved or cancelled." ] .
+
+saf:ApplianceShape a sh:NodeShape ;
+    sh:targetClass saf:Appliance ;
+    sh:property [ sh:path saf:serialNumber ; sh:datatype xsd:string ; sh:minCount 1 ; sh:maxCount 1 ;
+                  sh:pattern "^[A-Z0-9]+-[0-9]{4}$" ; sh:message "Serial number must look like FL340-2291." ] ;
+    sh:property [ sh:path saf:ofModel ; sh:minCount 1 ; sh:maxCount 1 ] .
+
+saf:WarrantyShape a sh:NodeShape ;
+    sh:targetClass saf:Warranty ;
+    sh:property [ sh:path saf:validFrom ; sh:datatype xsd:date ; sh:minCount 1 ; sh:maxCount 1 ] ;
+    sh:property [ sh:path saf:validUntil ; sh:datatype xsd:date ; sh:minCount 1 ; sh:maxCount 1 ] ;
+    sh:property [ sh:path saf:validFrom ; sh:lessThan saf:validUntil ;
+                  sh:message "A warranty must start before it ends." ] .
+
+# Business rule: the technician on a visit must be certified for the appliance's model
+# and must serve the customer's city.
+saf:ServiceVisitShape a sh:NodeShape ;
+    sh:targetClass saf:ServiceVisit ;
+    sh:property [ sh:path saf:attends ; sh:minCount 1 ; sh:maxCount 1 ] ;
+    sh:property [ sh:path saf:assignedTo ; sh:minCount 1 ; sh:maxCount 1 ] ;
+    sh:sparql [
+        sh:message "Technician {?tech} is not certified for model {?model}." ;
+        sh:select """
+            PREFIX saf: <https://example.org/saffron#>
+            SELECT $this ?tech ?model WHERE {
+              $this saf:assignedTo ?tech ; saf:attends/saf:concerns/saf:ofModel ?model .
+              FILTER NOT EXISTS { ?tech saf:certifiedFor ?model }
+            }""" ] ;
+    sh:sparql [
+        sh:message "Technician {?tech} does not serve the customer's city {?city}." ;
+        sh:select """
+            PREFIX saf: <https://example.org/saffron#>
+            SELECT $this ?tech ?city WHERE {
+              $this saf:assignedTo ?tech ; saf:attends/saf:raisedBy/saf:livesIn ?city .
+              FILTER NOT EXISTS { ?tech saf:servesCity ?city }
+            }""" ] .

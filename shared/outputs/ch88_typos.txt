@@ -1,0 +1,19 @@
+1. Parse: shipped 1382 triples; with 4 typos 1382 triples; errors raised: none
+
+2. Competency questions (n answers, shipped -> with typos)
+   CQ1: 1 -> 0   lost ['Meera Joshi']
+   CQ2: 3 -> 2   lost ['Meera Joshi']
+   CQ3: 1 -> 1
+   CQ4: 9 -> 7   lost ['ticket_106', 'ticket_119']
+   CQ5: 1 -> 1
+   CQ6: 1 -> 1
+   CQ7: 1 -> 1
+   CQ8: 8 -> 8
+
+3. Shapes: violations shipped 1, with typos 1
+
+4. Lint: saf: terms used as a predicate or a type that the core does not declare, with the nearest declared name
+   Scope            -> did you mean scope
+   ServiceTicekt    -> did you mean ServiceTicket
+   certifedFor      -> did you mean certifiedFor
+   openedon         -> did you mean openedOn

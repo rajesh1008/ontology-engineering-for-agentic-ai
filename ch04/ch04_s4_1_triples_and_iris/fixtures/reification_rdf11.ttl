@@ -1,0 +1,9 @@
+@prefix saf:  <https://example.org/saffron#> .
+@prefix rdf:  <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
+# RDF 1.1 reification of a claim extracted from bulletin_501 (fictional). It describes the
+# statement "cust_anita_p owns FL340-2291"; it does not assert it.
+saf:claim_502 a rdf:Statement ;
+    rdf:subject saf:cust_anita_p ; rdf:predicate saf:owns ; rdf:object saf:FL340-2291 ;
+    prov:wasDerivedFrom saf:bulletin_501 ; saf:confidence "0.62"^^xsd:decimal .

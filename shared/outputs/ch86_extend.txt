@@ -1,0 +1,23 @@
+Baseline: 1382 triples; SHACL violations already present: 1
+     unit_SN_441: Serial number must look like FL340-2291.
+  current Gold warranties and what they cover (2026-11-28): [('w_19', 'GasIntervention,GeneralRepair'), ('w_6902', 'GeneralRepair,RefrigerantHandling'), ('w_7394', 'GeneralRepair')]
+  parts fitting GH200: ['P-IG-200', 'P-TC-200']
+
+Extension 1: GH-300 model, part, unit, bulletin  (+27 triples, file labs/ch86/gh300.ttl)
+  saffron-core.ttl changed: False
+  new SHACL violations: none
+  competency-question answers changed: none
+  parts fitting GH200: ['P-IG-200', 'P-TC-200']; parts fitting GH300: ['P-IG-300']
+  docPath check: SB-17 -> docs/SB-17.md does not exist
+  current Gold warranties and what they cover: [('w_19', 'GasIntervention,GeneralRepair'), ('w_6902', 'GeneralRepair,RefrigerantHandling'), ('w_7394', 'GeneralRepair'), ('w_900', 'GasIntervention,GeneralRepair')]
+
+Extension 2: 'Gold cover in Ireland' with today's vocabulary  (+16 triples, file labs/ch86/gold_ie.ttl)
+  saffron-core.ttl changed: False
+  new SHACL violations: none
+  competency-question answers changed: none
+  parts fitting GH200: ['P-IG-200', 'P-TC-200']; parts fitting GH300: []
+  current Gold warranties and what they cover: [('w_19', 'GasIntervention,GeneralRepair'), ('w_6902', 'GeneralRepair,RefrigerantHandling'), ('w_7394', 'GeneralRepair'), ('w_950', 'GeneralRepair')]
+
+Can today's vocabulary say which 'Gold' w_950 is?
+  properties with domain Warranty: ['coversWorkType', 'plan']
+  path from w_950 to a market: coveredBy^-1 / ownedBy / livesIn -> ['Dublin'] (the customer's city, not the product's market)

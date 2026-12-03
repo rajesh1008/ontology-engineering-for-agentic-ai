@@ -1,0 +1,26 @@
+meta-classes assigned: 13; mediations found (relator <-> sortal via an object property): 6
+   Certification  --holder--> Technician (role)
+   ServiceTicket  --concerns--> Appliance (kind)
+   ServiceTicket  --raisedBy--> Customer (role)
+   ServiceVisit   --assignedTo--> Technician (role)
+   ServiceVisit   --replacedPart--> Part (kind)
+   Warranty       --coveredBy--> Appliance (kind)
+
+1. RelRig candidates (relator mediating a rigid kind):
+   ServiceTicket --concerns--> Appliance
+   ServiceVisit --replacedPart--> Part
+   Warranty --coveredBy--> Appliance
+
+2. MultDep candidates (one role, several relators):
+   Technician: ServiceVisit.assignedTo, Certification.holder
+
+3. FreeRole candidates (sub-role with no mediation of its own): none
+   with labs/ch81/freerole_fixture.ttl added: ['GasTechnician']
+
+4. What the data says about the flagged mediations (as of 2026-11-28)
+   MultDep Technician: technicians 10 | with no Certification 4 | with no ServiceVisit 5 | with neither 2
+   Customer (one relator, for comparison): customers 22 | with no ServiceTicket 4
+   RelRig Appliance/Warranty: appliances 31 | with no warranty 0 | every warranty ended before 2026-11-28 17
+
+5. A certification fact with no relator: certifiedFor links Technician to ProductModel directly
+   certifiedFor triples 22 | technicians with certifiedFor but whose every Certification has ended 2

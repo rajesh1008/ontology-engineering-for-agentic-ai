@@ -1,0 +1,9 @@
+{
+  "@context": {
+    "@vocab": "https://example.org/saffron#",
+    "name": "http://schema.org/name"
+  },
+  "@id": "https://example.org/saffron#cust_anita_k",
+  "name": "Anita Kulkarni",
+  "owns": {"@id": "https://example.org/saffron#FL340-2291"}
+}

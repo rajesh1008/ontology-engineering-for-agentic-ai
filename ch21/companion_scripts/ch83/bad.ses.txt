@@ -1,0 +1,7 @@
+# Three deliberate mistakes, one per axiom the checker tests.
+From the parts perspective, Part is made of Part, and Seal!
+From the service perspective, Appliance is made of Identity, and Coverage!
+From the commercial perspective, Appliance is made of Identity, and Coverage!
+Identity has serialNumber!
+From the commercial perspective, Identity has serialNumber, and listPrice!
+Appliance is made of Identity, and Identity!

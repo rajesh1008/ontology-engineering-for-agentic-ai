@@ -1,0 +1,15 @@
+# Chapter 63, SENSUS-based method, process 2: seed terms linked by hand to a large resource (here schema.org).
+# Saffron is fictional; the schema.org types are real. A blank target means "no suitable type; keep as our own".
+seed	schema_type	note
+Customer	Person	a customer is a person in a role; schema.org has no Customer type
+Technician	Person	ditto; the role is ours
+Appliance	IndividualProduct	one physical unit with a serial number (Chapter 71)
+Product model	ProductModel	
+Part	Product	
+Warranty	WarrantyPromise	
+Service bulletin	TechArticle	
+Certification	Certification	
+Fault code	DefinedTerm	
+City	City	
+Service visit	Event	
+Service ticket		no schema.org type fits; kept as our own

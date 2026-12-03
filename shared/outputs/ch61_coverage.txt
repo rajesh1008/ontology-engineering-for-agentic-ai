@@ -1,0 +1,23 @@
+17 activities x 7 methods
+
+method            DD   D   P  NP  score (DD=3, D=2, P=1)
+METHONTOLOGY       6   2   5   4  27
+On-To-Knowledge    1   8   7   1  26
+Grüninger & Fox    4   1   3   9  17
+Uschold & King     0   0   6  11  6
+KACTUS             0   1   4  12  6
+Cyc                0   0   4  13  4
+SENSUS             0   1   1  15  3
+
+Activities that no method describes (best value anywhere is P or NP):
+  pre-development  Environment study          best: P  (On-To-Knowledge)
+  post-development Maintenance                best: P  (METHONTOLOGY, On-To-Knowledge)
+  post-development Use                        best: P  (On-To-Knowledge)
+  support          Integration                best: P  (Cyc, Uschold & King, Grüninger & Fox, KACTUS, METHONTOLOGY, On-To-Knowledge)
+  support          Merging and alignment      best: NP  (Cyc, Uschold & King, Grüninger & Fox, KACTUS, METHONTOLOGY, SENSUS, On-To-Knowledge)
+
+Activities described by at least one method: 12 of 17
+Smallest combination(s) that describe all 12: ['METHONTOLOGY + On-To-Knowledge']
+  METHONTOLOGY     alone describes  8: missing ['Control', 'Feasibility study', 'Quality assurance', 'Scheduling']
+  Grüninger & Fox  alone describes  5: missing ['Configuration management', 'Control', 'Documentation', 'Feasibility study', 'Knowledge acquisition', 'Quality assurance', 'Scheduling']
+  On-To-Knowledge  alone describes  9: missing ['Conceptualization', 'Configuration management', 'Evaluation']

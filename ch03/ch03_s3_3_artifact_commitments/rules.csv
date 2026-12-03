@@ -1,0 +1,6 @@
+rule_id,rule_text,implemented_by
+BR-1,A visit may be booked only for a ticket whose appliance has cover in force on the visit date,tool:book_visit check cover-not-in-force
+BR-2,The assigned technician must be certified for the appliance's model,tool:book_visit check technician-not-certified
+BR-3,Gas work requires a current gas certification,
+BR-4,No more than two visits per ticket without a supervisor's approval,
+BR-5,A ticket must concern exactly one appliance,shape:TicketConcernsOneAppliance

@@ -1,0 +1,50 @@
+# Northline Engineering (fictional) for Chapter 103: a software-engineering ontology, a method with
+# task kinds (powertype style), the technical estate, and its incidents, problems and changes.
+@prefix nl:   <https://example.org/northline#> .
+@prefix owl:  <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
+
+# ---------- (a) maintenance ontology fragment, after Anquetil, de Oliveira and Dias
+nl:Maintainer a owl:Class ; rdfs:subClassOf [ a owl:Restriction ; owl:onProperty nl:knowsTechnology ; owl:someValuesFrom nl:Technology ] .
+nl:ProgrammingLanguage rdfs:subClassOf nl:Technology .  nl:DataStore rdfs:subClassOf nl:Technology .
+nl:InfrastructureTool  rdfs:subClassOf nl:Technology .  nl:Messaging rdfs:subClassOf nl:Technology .
+nl:Go a nl:ProgrammingLanguage . nl:Java a nl:ProgrammingLanguage . nl:Python a nl:ProgrammingLanguage .
+nl:PostgreSQL a nl:DataStore . nl:Kafka a nl:Messaging . nl:Terraform a nl:InfrastructureTool .
+nl:CodeModification a nl:MaintenanceActivity . nl:ProblemAnalysis a nl:MaintenanceActivity . nl:TeamManagement a nl:MaintenanceActivity .
+
+nl:anil a nl:Maintainer ; nl:name "Anil Kapoor" ; nl:knowsTechnology nl:Go, nl:PostgreSQL ; nl:knowsActivity nl:CodeModification, nl:ProblemAnalysis .
+nl:bea  a nl:Maintainer ; nl:name "Bea Lindqvist" ; nl:knowsTechnology nl:Java, nl:Kafka, nl:PostgreSQL ; nl:knowsActivity nl:CodeModification .
+nl:chen a nl:Maintainer ; nl:name "Chen Wei" ; nl:knowsTechnology nl:Python, nl:Go ; nl:knowsActivity nl:ProblemAnalysis, nl:CodeModification .
+nl:dana a nl:Maintainer ; nl:name "Dana Okafor" ; nl:knowsTechnology nl:Terraform ; nl:knowsActivity nl:TeamManagement .
+nl:erin a nl:Maintainer ; nl:name "Erin Walsh" .        # joined last week; skills not yet recorded
+
+# ---------- (b) the method: task kinds are classes of tasks AND objects with their own properties (OWL 2 punning)
+nl:ChangeReview   a owl:Class, nl:TaskKind ; nl:purpose "Independent check of a change before deployment" ; nl:maxDurationDays 2 .
+nl:IncidentReview a owl:Class, nl:TaskKind ; nl:purpose "Find contributing causes after a customer-facing incident" ; nl:maxDurationDays 5 .
+nl:task_101 a nl:ChangeReview ; nl:about nl:CHG_41 ; nl:assignedTo nl:bea  ; nl:started "2026-11-02"^^xsd:date ; nl:completed "2026-11-03"^^xsd:date .
+nl:task_102 a nl:ChangeReview ; nl:about nl:CHG_44 ; nl:assignedTo nl:chen ; nl:started "2026-11-10"^^xsd:date ; nl:completed "2026-11-16"^^xsd:date .
+nl:task_103 a nl:IncidentReview ; nl:about nl:INC_901 ; nl:assignedTo nl:anil ; nl:started "2026-11-20"^^xsd:date .
+
+# ---------- (c) the estate (a vertical knowledge graph in Alcaraz and Julien's sense)
+nl:checkout     a nl:Service ; nl:name "checkout-service" ; nl:writtenIn nl:Go ;     nl:dependsOn nl:payments_api, nl:user_service .
+nl:payments_api a nl:Service ; nl:name "payments-api" ;     nl:writtenIn nl:Java ;   nl:dependsOn nl:ledger_db, nl:events .
+nl:user_service a nl:Service ; nl:name "user-service" ;     nl:writtenIn nl:Python ; nl:dependsOn nl:users_db .
+nl:notifier     a nl:Service ; nl:name "notification-service" ; nl:writtenIn nl:Python ; nl:dependsOn nl:events .
+nl:ledger_db a nl:Database ; nl:name "ledger-db" ; nl:runsOn nl:PostgreSQL .
+nl:users_db  a nl:Database ; nl:name "users-db"  ; nl:runsOn nl:PostgreSQL .
+nl:events    a nl:Topic ; nl:name "payment-events" ; nl:runsOn nl:Kafka .
+
+# ---------- (d) incidents, problems and changes (ITIL-style distinctions)
+nl:INC_901 a nl:Incident ; nl:affects nl:checkout ; nl:opened "2026-11-19"^^xsd:date ; nl:summary "Checkout latency above 4 s" ; nl:causedBy nl:PRB_12 .
+nl:INC_902 a nl:Incident ; nl:affects nl:checkout ; nl:opened "2026-11-21"^^xsd:date ; nl:summary "Checkout returns 502 errors" ; nl:causedBy nl:PRB_12 .
+nl:INC_903 a nl:Incident ; nl:affects nl:notifier ; nl:opened "2026-11-24"^^xsd:date ; nl:summary "Notifications delayed by 20 min" .
+nl:PRB_12  a nl:Problem ; nl:opened "2026-11-21"^^xsd:date ; nl:summary "payments-api exhausts its ledger-db connection pool" ; nl:locatedIn nl:payments_api .
+nl:CHG_41 a nl:Change ; nl:modifies nl:checkout ;     nl:by nl:anil ; nl:date "2026-11-01"^^xsd:date .
+nl:CHG_44 a nl:Change ; nl:modifies nl:payments_api ; nl:by nl:bea ;  nl:date "2026-11-09"^^xsd:date .
+nl:CHG_47 a nl:Change ; nl:modifies nl:checkout ;     nl:by nl:chen ; nl:date "2026-11-14"^^xsd:date .
+nl:CHG_48 a nl:Change ; nl:modifies nl:checkout ;     nl:by nl:anil ; nl:date "2026-11-18"^^xsd:date .
+
+# ---------- (e) a modification request waiting for a maintainer
+nl:MR_311 a nl:ModificationRequest ; nl:concerns nl:payments_api ; nl:summary "Bound the ledger-db connection pool and add back-pressure (fixes PRB-12)" ;
+  nl:needsTechnology nl:Java, nl:PostgreSQL ; nl:needsActivity nl:CodeModification ; nl:proposedAssignee nl:chen .

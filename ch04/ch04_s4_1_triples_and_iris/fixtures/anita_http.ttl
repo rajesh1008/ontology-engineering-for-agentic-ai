@@ -1,0 +1,4 @@
+@prefix saf: <http://example.org/saffron#> .
+# The same prefix label bound to a namespace that differs by one letter (http, not https).
+saf:cust_anita_k saf:name "Anita Kulkarni" ;
+    saf:owns saf:FL340-2291 .

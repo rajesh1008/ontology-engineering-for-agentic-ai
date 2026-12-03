@@ -1,0 +1,31 @@
+1. Descriptions in force: 30 Nov 2026 -> ['gas_policy_v1']; 3 Dec 2026 -> ['gas_policy_v2']
+
+2. Candidate bookings for open/scheduled gas tickets on 2026-11-30 (only technicians who meet every requirement are listed)
+   ticket_103 (GH200, pune) judged by gas_policy_v1: ['Meera Joshi']
+   ticket_104 (GH200, nagpur) judged by gas_policy_v1: nobody
+   ticket_109 (GH200, nagpur) judged by gas_policy_v1: nobody
+
+2. Candidate bookings for open/scheduled gas tickets on 2026-12-03 (only technicians who meet every requirement are listed)
+   ticket_103 (GH200, pune) judged by gas_policy_v2: ['Farah Shaikh', 'Meera Joshi', 'Tara Kulkarni']
+   ticket_104 (GH200, nagpur) judged by gas_policy_v2: nobody
+   ticket_109 (GH200, nagpur) judged by gas_policy_v2: nobody
+
+3. One situation, both descriptions: Tara Kulkarni (Nashik) for ticket_103 (Pune) on 3 Dec 2026
+   gas_policy_v1: does not satisfy: does not serve pune
+   gas_policy_v2: satisfies
+
+4. Why each technician fails v2 for ticket_103 (Asha, GH200, Pune) on 3 Dec 2026
+   Dev Malhotra    no GasIntervention certification valid on 2026-12-03
+   Farah Shaikh    OK
+   Imran Qureshi   no GasIntervention certification valid on 2026-12-03; not certified for model GH200
+   Kiran Pawar     no GasIntervention certification valid on 2026-12-03; not certified for model GH200
+   Leela Nair      no GasIntervention certification valid on 2026-12-03; not certified for model GH200; does not serve pune (outside the travel region)
+   Meera Joshi     OK
+   Nikhil Gupta    no GasIntervention certification valid on 2026-12-03; not certified for model GH200
+   Ravi Deshmukh   no GasIntervention certification valid on 2026-12-03; not certified for model GH200
+   Sunil Patil     no GasIntervention certification valid on 2026-12-03; not certified for model GH200; does not serve pune (outside the travel region)
+   Tara Kulkarni   OK
+
+5. History is judged by the description in force at the time
+   visit_105 2026-09-16 Farah Shaikh under gas_policy_v1: satisfies
+   visit_105 2026-09-16 Farah Shaikh under gas_policy_v2 (not in force then): satisfies

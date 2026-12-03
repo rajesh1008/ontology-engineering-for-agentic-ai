@@ -1,0 +1,118 @@
+=== A. Three foundational ontologies, measured as files (PROV-O from Section 3.3 for scale)
+  BFO 2020: 1014 triples; 36 named classes; 40 object properties; 26 disjoint class pairs; owl:imports 0
+    ontology IRI http://purl.obolibrary.org/obo/bfo.owl; versionIRI http://purl.obolibrary.org/obo/bfo/2020/bfo-core.ttl; license https://creativecommons.org/licenses/by/4.0/
+    sha256 a7f0385eb859e707
+  DUL 3.34: 1895 triples; 78 named classes; 112 object properties; 23 disjoint class pairs; owl:imports 0
+    ontology IRI http://www.ontologydesignpatterns.org/ont/dul/DUL.owl; versionIRI none; license none in file
+    sha256 31cc5caae27cea0d
+  gUFO 1.0.0: 764 triples; 49 named classes; 40 object properties; 35 disjoint class pairs; owl:imports 0
+    ontology IRI http://purl.org/nemo/gufo#; versionIRI http://purl.org/nemo/gufo#/1.0.0; license https://creativecommons.org/licenses/by/4.0/legalcode
+    sha256 ebbe6c9fc4170bb1
+  PROV-O 2013: 1146 triples; 30 named classes; 44 object properties; 4 disjoint class pairs; owl:imports 0
+    ontology IRI http://www.w3.org/ns/prov#, http://www.w3.org/ns/prov-o#; versionIRI http://www.w3.org/ns/prov-o-20130430; license none in file
+  owl:imports <http://purl.obolibrary.org/obo/bfo.owl>: import_not_pinned
+  owl:imports <http://purl.obolibrary.org/obo/bfo/2020/bfo-core.ttl>: ok
+  owl:imports <http://www.ontologydesignpatterns.org/ont/dul/DUL.owl>: import_not_pinned
+  owl:imports <http://purl.org/nemo/gufo#>: import_not_pinned
+  owl:imports <http://purl.org/nemo/gufo#/1.0.0>: ok
+  First cut under the root, and which pairs of it the file states disjoint:
+    BFO 2020: bfo:entity -> bfo:continuant, bfo:occurrent
+      disjoint: bfo:continuant/bfo:occurrent
+    DUL 3.34: dul:Entity -> dul:Abstract, dul:Event, dul:InformationEntity, dul:Object, dul:Quality, dul:Situation
+      disjoint: dul:Abstract/dul:Event, dul:Abstract/dul:Object, dul:Abstract/dul:Quality, dul:Event/dul:Object, dul:Event/dul:Quality, dul:Object/dul:Quality
+    gUFO 1.0.0: gufo:Individual -> gufo:AbstractIndividual, gufo:ConcreteIndividual
+      disjoint: gufo:AbstractIndividual/gufo:ConcreteIndividual
+    gUFO 1.0.0: gufo:Type -> gufo:AbstractIndividualType, gufo:ConcreteIndividualType, gufo:RelationshipType
+      disjoint: gufo:AbstractIndividualType/gufo:ConcreteIndividualType, gufo:AbstractIndividualType/gufo:RelationshipType, gufo:ConcreteIndividualType/gufo:RelationshipType
+
+=== B. Eleven Saffron classes placed by three reviewed hooks (subclass links; 'a' = instance of a gUFO metaclass)
+  saf:Appliance             BFO: < bfo:object | DUL: < dul:DesignedArtifact | gUFO: a gufo:Kind < gufo:FunctionalComplex
+  saf:Component             BFO: < bfo:object | DUL: < dul:DesignedArtifact | gUFO: a gufo:Kind < gufo:FunctionalComplex
+  saf:Person                BFO: < bfo:object | DUL: < dul:NaturalPerson | gUFO: a gufo:Kind < gufo:FunctionalComplex
+  saf:Party                 BFO: local | DUL: local | gUFO: a gufo:Category
+  saf:Technician            BFO: local | DUL: local | gUFO: a gufo:Role
+  saf:Customer              BFO: local | DUL: local | gUFO: a gufo:RoleMixin
+  saf:ServiceVisit          BFO: < bfo:process | DUL: < dul:Event | gUFO: a gufo:EventType < gufo:Event
+  saf:ServiceTicket         BFO: < bfo:generically dependent continuant | DUL: < dul:InformationObject | gUFO: local
+  saf:Warranty              BFO: < bfo:generically dependent continuant | DUL: < dul:Description | gUFO: a gufo:Kind < gufo:Relator
+  saf:ProductModel          BFO: < bfo:generically dependent continuant | DUL: < dul:Description | gUFO: local
+  saf:CustomerRelationship  BFO: local | DUL: < dul:Situation | gUFO: a gufo:Kind < gufo:Relator
+  What each hook target brings with it (its named ancestors in the foundation file):
+    bfo:generically dependent continuant: bfo:continuant, bfo:entity
+    bfo:object: bfo:continuant, bfo:entity, bfo:independent continuant, bfo:material entity
+    bfo:process: bfo:entity, bfo:occurrent
+    dul:Description: dul:Entity, dul:Object, dul:SocialObject
+    dul:DesignedArtifact: dul:Entity, dul:Object, dul:PhysicalArtifact, dul:PhysicalObject
+    dul:Event: dul:Entity
+    dul:InformationObject: dul:Entity, dul:InformationEntity, dul:Object, dul:SocialObject
+    dul:NaturalPerson: dul:Agent, dul:Entity, dul:Object, dul:Person, dul:PhysicalAgent, dul:PhysicalObject
+    dul:Situation: dul:Entity
+    gufo:Event: gufo:ConcreteIndividual, gufo:Individual
+    gufo:FunctionalComplex: gufo:ConcreteIndividual, gufo:Endurant, gufo:Individual, gufo:Object
+    gufo:Relator: gufo:Aspect, gufo:ConcreteIndividual, gufo:Endurant, gufo:ExtrinsicAspect, gufo:Individual
+
+=== C. Each hook plus a colleague's draft ('a ticket is the repair job', 'technician is a role'),
+    under four reuse states; reference sheet + Section 3.2 domain theory + Section 3.1 lab data
+  BFO 2020:
+    no foundation axioms: +0 triples, 0 bfo: terms; closure 709; clashes 0: the draft's errors are silent
+    term-only (MIREOT-style): +12 triples, 4 bfo: terms; closure 782; clashes 0: the draft's errors are silent
+    axiom-preserving profile: +47 triples, 11 bfo: terms; closure 1070; clashes 10 on 10 individuals
+      bfo:continuant / bfo:occurrent: saf:ticket_101, saf:ticket_102, saf:ticket_201, saf:ticket_202, saf:ticket_203, saf:ticket_301, saf:ticket_302, saf:ticket_303
+      bfo:independent continuant / bfo:specifically dependent continuant: saf:tech_meera, saf:tech_ravi
+    full import: +1014 triples, 76 bfo: terms; closure 4466; clashes 10 on 10 individuals
+      bfo:continuant / bfo:occurrent: saf:ticket_101, saf:ticket_102, saf:ticket_201, saf:ticket_202, saf:ticket_203, saf:ticket_301, saf:ticket_302, saf:ticket_303
+      bfo:independent continuant / bfo:specifically dependent continuant: saf:tech_meera, saf:tech_ravi
+    reviewed hook alone (no draft), same four states: clashes [0, 0, 0, 0]
+  DUL 3.34:
+    no foundation axioms: +0 triples, 0 dul: terms; closure 716; clashes 0: the draft's errors are silent
+    term-only (MIREOT-style): +21 triples, 7 dul: terms; closure 817; clashes 0: the draft's errors are silent
+    axiom-preserving profile: +76 triples, 17 dul: terms; closure 1185; clashes 10 on 10 individuals
+      dul:Event / dul:Object: saf:ticket_101, saf:ticket_102, saf:ticket_201, saf:ticket_202, saf:ticket_203, saf:ticket_301, saf:ticket_302, saf:ticket_303
+      dul:PhysicalObject / dul:SocialObject: saf:tech_meera, saf:tech_ravi
+    full import: +1895 triples, 195 dul: terms; closure 8315; clashes 10 on 10 individuals
+      dul:Event / dul:Object: saf:ticket_101, saf:ticket_102, saf:ticket_201, saf:ticket_202, saf:ticket_203, saf:ticket_301, saf:ticket_302, saf:ticket_303
+      dul:PhysicalObject / dul:SocialObject: saf:tech_meera, saf:tech_ravi
+    reviewed hook alone (no draft), same four states: clashes [0, 0, 0, 0]
+  gUFO 1.0.0:
+    no foundation axioms: +0 triples, 0 gufo: terms; closure 714; clashes 0: the draft's errors are silent
+    term-only (MIREOT-style): +26 triples, 9 gufo: terms; closure 835; clashes 0: the draft's errors are silent
+    axiom-preserving profile: +98 triples, 23 gufo: terms; closure 1259; clashes 2 on 2 individuals
+      gufo:Individual / gufo:Type: saf:tech_meera, saf:tech_ravi
+    full import: +764 triples, 98 gufo: terms; closure 2965; clashes 2 on 2 individuals
+      gufo:Individual / gufo:Type: saf:tech_meera, saf:tech_ravi
+    reviewed hook alone (no draft), same four states: clashes [0, 0, 0, 0]
+
+=== D. Operational and typological questions, hook off and on (no drafts loaded)
+  OQ1 visits for tickets on FL340-2291: saf:visit_301, saf:visit_302, saf:visit_303
+  OQ2 warranty covering FL340-2291: saf:W-std-2291
+  OQ3 technicians certified for FrostLine340: saf:tech_meera, saf:tech_ravi
+  OQ4 tickets concerning FL340-2291: saf:ticket_101, saf:ticket_202, saf:ticket_301, saf:ticket_302
+  operational answers identical in all 7 configurations: True
+  hook off: TQ1 (which Saffron individuals are occurrents/events?) unanswerable: no foundation category in the graph
+  BFO 2020 hook + profile: TQ1 4 individuals (saf:visit_301, saf:visit_302, saf:visit_303, saf:visit_304); TQ2 'is any ticket an event?' False
+    BFO 2020 types on four individuals: saf:visit_301 3 (bfo:entity, bfo:occurrent, bfo:process); saf:ticket_101 3 (bfo:continuant, bfo:entity, bfo:generically dependent continuant); saf:tech_meera 5 (bfo:continuant, bfo:entity, bfo:independent continuant, bfo:material entity, bfo:object); saf:W-std-2291 3 (bfo:continuant, bfo:entity, bfo:generically dependent continuant)
+  BFO 2020 hook + full import: TQ1 4 individuals (saf:visit_301, saf:visit_302, saf:visit_303, saf:visit_304); TQ2 'is any ticket an event?' False
+    BFO 2020 types on four individuals: saf:visit_301 3 (bfo:entity, bfo:occurrent, bfo:process); saf:ticket_101 3 (bfo:continuant, bfo:entity, bfo:generically dependent continuant); saf:tech_meera 5 (bfo:continuant, bfo:entity, bfo:independent continuant, bfo:material entity, bfo:object); saf:W-std-2291 3 (bfo:continuant, bfo:entity, bfo:generically dependent continuant)
+  DUL 3.34 hook + profile: TQ1 4 individuals (saf:visit_301, saf:visit_302, saf:visit_303, saf:visit_304); TQ2 'is any ticket an event?' False
+    DUL 3.34 types on four individuals: saf:visit_301 2 (dul:Entity, dul:Event); saf:ticket_101 5 (dul:Entity, dul:InformationEntity, dul:InformationObject, dul:Object, dul:SocialObject); saf:tech_meera 7 (dul:Agent, dul:Entity, dul:NaturalPerson, dul:Object, dul:Person, dul:PhysicalAgent, dul:PhysicalObject); saf:W-std-2291 4 (dul:Description, dul:Entity, dul:Object, dul:SocialObject)
+  DUL 3.34 hook + full import: TQ1 4 individuals (saf:visit_301, saf:visit_302, saf:visit_303, saf:visit_304); TQ2 'is any ticket an event?' False
+    DUL 3.34 types on four individuals: saf:visit_301 2 (dul:Entity, dul:Event); saf:ticket_101 5 (dul:Entity, dul:InformationEntity, dul:InformationObject, dul:Object, dul:SocialObject); saf:tech_meera 7 (dul:Agent, dul:Entity, dul:NaturalPerson, dul:Object, dul:Person, dul:PhysicalAgent, dul:PhysicalObject); saf:W-std-2291 4 (dul:Description, dul:Entity, dul:Object, dul:SocialObject)
+  gUFO 1.0.0 hook + profile: TQ1 4 individuals (saf:visit_301, saf:visit_302, saf:visit_303, saf:visit_304); TQ2 'is any ticket an event?' False
+    gUFO 1.0.0 types on four individuals: saf:visit_301 3 (gufo:ConcreteIndividual, gufo:Event, gufo:Individual); saf:ticket_101 0 (-); saf:tech_meera 5 (gufo:ConcreteIndividual, gufo:Endurant, gufo:FunctionalComplex, gufo:Individual, gufo:Object); saf:W-std-2291 6 (gufo:Aspect, gufo:ConcreteIndividual, gufo:Endurant, gufo:ExtrinsicAspect, gufo:Individual, gufo:Relator)
+  gUFO 1.0.0 hook + full import: TQ1 4 individuals (saf:visit_301, saf:visit_302, saf:visit_303, saf:visit_304); TQ2 'is any ticket an event?' False
+    gUFO 1.0.0 types on four individuals: saf:visit_301 3 (gufo:ConcreteIndividual, gufo:Event, gufo:Individual); saf:ticket_101 0 (-); saf:tech_meera 5 (gufo:ConcreteIndividual, gufo:Endurant, gufo:FunctionalComplex, gufo:Individual, gufo:Object); saf:W-std-2291 6 (gufo:Aspect, gufo:ConcreteIndividual, gufo:Endurant, gufo:ExtrinsicAspect, gufo:Individual, gufo:Relator)
+
+=== E. The change-ticket gate on ten proposed alignments
+  P1   hooks/hook_bfo.ttl                 ok
+  P2   hooks/hook_dul.ttl                 ok
+  P3   hooks/hook_gufo.ttl                ok
+  P4   proposals/p4_core_comment.ttl      foundation_label_only
+  P5   proposals/p5_dul_import.ttl        import_not_pinned, foundation_import_unreviewed, foundation_license_unspecified
+  P6   proposals/p6_equivalence.ttl       foundational_equivalence_unread
+  P7   proposals/p7_core_imports_hook.ttl hook_cannot_be_turned_off
+  P8   proposals/p8_place_hook.ttl        hook_without_question
+  P9   proposals/p9_mixed.ttl             foundations_mixed_untested
+  P10  proposals/p10_bfo_import.ttl       ok
+  copying BFO 2020 axioms into a Saffron artifact (profile or bundled import): ok
+  copying DUL 3.34 axioms into a Saffron artifact (profile or bundled import): foundation_license_unspecified
+  copying gUFO 1.0.0 axioms into a Saffron artifact (profile or bundled import): ok

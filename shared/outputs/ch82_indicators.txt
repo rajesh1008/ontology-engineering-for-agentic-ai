@@ -1,0 +1,5 @@
+transitive imports declared by DUL 3.34: 0
+terms reached from dul:Situation through its axioms: 18 classes, 24 properties, 141 logical axioms on them (DUL total: 93 classes)
+   superclasses of dul:Situation: ['Entity']
+local module         15 triples ->    154 after closure in  0.02 s; DUL types on C-17: none
+local + DUL hook   1913 triples ->   6890 after closure in  1.33 s; DUL types on C-17: ['Entity', 'Situation']

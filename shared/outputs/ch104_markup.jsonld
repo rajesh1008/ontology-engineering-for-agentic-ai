@@ -1,0 +1,723 @@
+[
+ {
+  "@context": "https://schema.org",
+  "@type": "ProductModel",
+  "@id": "https://saffron.example/id/FrostLine340",
+  "name": [
+   "FrostLine 340"
+  ],
+  "category": [
+   "Refrigerator"
+  ]
+ },
+ {
+  "@context": "https://schema.org",
+  "@type": "ProductModel",
+  "@id": "https://saffron.example/id/FrostLine520",
+  "name": [
+   "FrostLine 520"
+  ],
+  "category": [
+   "Refrigerator"
+  ]
+ },
+ {
+  "@context": "https://schema.org",
+  "@type": "ProductModel",
+  "@id": "https://saffron.example/id/AquaWave7",
+  "name": [
+   "AquaWave 7kg"
+  ],
+  "category": [
+   "Washing machine"
+  ]
+ },
+ {
+  "@context": "https://schema.org",
+  "@type": "ProductModel",
+  "@id": "https://saffron.example/id/AquaWave9",
+  "name": [
+   "AquaWave 9kg"
+  ],
+  "category": [
+   "Washing machine"
+  ]
+ },
+ {
+  "@context": "https://schema.org",
+  "@type": "ProductModel",
+  "@id": "https://saffron.example/id/BreezeMax15",
+  "name": [
+   "BreezeMax 1.5T"
+  ],
+  "category": [
+   "Air conditioner"
+  ]
+ },
+ {
+  "@context": "https://schema.org",
+  "@type": "ProductModel",
+  "@id": "https://saffron.example/id/GH200",
+  "name": [
+   "FlameLine GH-200"
+  ],
+  "category": [
+   "Gas hob"
+  ]
+ },
+ {
+  "@context": "https://schema.org",
+  "@type": "ProductModel",
+  "@id": "https://saffron.example/id/OvenChef60",
+  "name": [
+   "OvenChef 60"
+  ],
+  "category": [
+   "Oven"
+  ]
+ },
+ {
+  "@context": "https://schema.org",
+  "@type": "ProductModel",
+  "@id": "https://saffron.example/id/DishPro12",
+  "name": [
+   "DishPro 12"
+  ],
+  "category": [
+   "Dishwasher"
+  ]
+ },
+ {
+  "@context": "https://schema.org",
+  "@type": "IndividualProduct",
+  "@id": "https://saffron.example/id/unit_FL_2291",
+  "serialNumber": [
+   "FL340-2291"
+  ],
+  "model": [
+   {
+    "@id": "https://saffron.example/id/FrostLine340"
+   }
+  ],
+  "purchaseDate": [
+   "2025-03-10"
+  ]
+ },
+ {
+  "@context": "https://schema.org",
+  "@type": "IndividualProduct",
+  "@id": "https://saffron.example/id/unit_AW_0817",
+  "serialNumber": [
+   "AW7-0817"
+  ],
+  "model": [
+   {
+    "@id": "https://saffron.example/id/AquaWave7"
+   }
+  ],
+  "purchaseDate": [
+   "2023-08-02"
+  ]
+ },
+ {
+  "@context": "https://schema.org",
+  "@type": "IndividualProduct",
+  "@id": "https://saffron.example/id/unit_BM_5530",
+  "serialNumber": [
+   "BM15-5530"
+  ],
+  "model": [
+   {
+    "@id": "https://saffron.example/id/BreezeMax15"
+   }
+  ],
+  "purchaseDate": [
+   "2026-05-21"
+  ]
+ },
+ {
+  "@context": "https://schema.org",
+  "@type": "IndividualProduct",
+  "@id": "https://saffron.example/id/unit_SN_441",
+  "serialNumber": [
+   "SN-441"
+  ],
+  "model": [
+   {
+    "@id": "https://saffron.example/id/GH200"
+   }
+  ],
+  "purchaseDate": [
+   "2025-12-04"
+  ]
+ },
+ {
+  "@context": "https://schema.org",
+  "@type": "IndividualProduct",
+  "@id": "https://saffron.example/id/unit_FL520_2563",
+  "serialNumber": [
+   "FL520-2563"
+  ],
+  "model": [
+   {
+    "@id": "https://saffron.example/id/FrostLine520"
+   }
+  ],
+  "purchaseDate": [
+   "2022-01-30"
+  ]
+ },
+ {
+  "@context": "https://schema.org",
+  "@type": "IndividualProduct",
+  "@id": "https://saffron.example/id/unit_OC60_7394",
+  "serialNumber": [
+   "OC60-7394"
+  ],
+  "model": [
+   {
+    "@id": "https://saffron.example/id/OvenChef60"
+   }
+  ],
+  "purchaseDate": [
+   "2024-01-08"
+  ]
+ },
+ {
+  "@context": "https://schema.org",
+  "@type": "IndividualProduct",
+  "@id": "https://saffron.example/id/unit_GH200_2570",
+  "serialNumber": [
+   "GH200-2570"
+  ],
+  "model": [
+   {
+    "@id": "https://saffron.example/id/GH200"
+   }
+  ],
+  "purchaseDate": [
+   "2025-08-12"
+  ]
+ },
+ {
+  "@context": "https://schema.org",
+  "@type": "IndividualProduct",
+  "@id": "https://saffron.example/id/unit_BM15_6902",
+  "serialNumber": [
+   "BM15-6902"
+  ],
+  "model": [
+   {
+    "@id": "https://saffron.example/id/BreezeMax15"
+   }
+  ],
+  "purchaseDate": [
+   "2026-01-08"
+  ]
+ },
+ {
+  "@context": "https://schema.org",
+  "@type": "IndividualProduct",
+  "@id": "https://saffron.example/id/unit_AW9_7737",
+  "serialNumber": [
+   "AW9-7737"
+  ],
+  "model": [
+   {
+    "@id": "https://saffron.example/id/AquaWave9"
+   }
+  ],
+  "purchaseDate": [
+   "2024-05-08"
+  ]
+ },
+ {
+  "@context": "https://schema.org",
+  "@type": "IndividualProduct",
+  "@id": "https://saffron.example/id/unit_GH200_3708",
+  "serialNumber": [
+   "GH200-3708"
+  ],
+  "model": [
+   {
+    "@id": "https://saffron.example/id/GH200"
+   }
+  ],
+  "purchaseDate": [
+   "2026-06-03"
+  ]
+ },
+ {
+  "@context": "https://schema.org",
+  "@type": "IndividualProduct",
+  "@id": "https://saffron.example/id/unit_AW9_7960",
+  "serialNumber": [
+   "AW9-7960"
+  ],
+  "model": [
+   {
+    "@id": "https://saffron.example/id/AquaWave9"
+   }
+  ],
+  "purchaseDate": [
+   "2022-03-02"
+  ]
+ },
+ {
+  "@context": "https://schema.org",
+  "@type": "IndividualProduct",
+  "@id": "https://saffron.example/id/unit_OC60_5233",
+  "serialNumber": [
+   "OC60-5233"
+  ],
+  "model": [
+   {
+    "@id": "https://saffron.example/id/OvenChef60"
+   }
+  ],
+  "purchaseDate": [
+   "2023-09-28"
+  ]
+ },
+ {
+  "@context": "https://schema.org",
+  "@type": "IndividualProduct",
+  "@id": "https://saffron.example/id/unit_BM15_8738",
+  "serialNumber": [
+   "BM15-8738"
+  ],
+  "model": [
+   {
+    "@id": "https://saffron.example/id/BreezeMax15"
+   }
+  ],
+  "purchaseDate": [
+   "2026-06-08"
+  ]
+ },
+ {
+  "@context": "https://schema.org",
+  "@type": "IndividualProduct",
+  "@id": "https://saffron.example/id/unit_AW9_2013",
+  "serialNumber": [
+   "AW9-2013"
+  ],
+  "model": [
+   {
+    "@id": "https://saffron.example/id/AquaWave9"
+   }
+  ],
+  "purchaseDate": [
+   "2023-01-25"
+  ]
+ },
+ {
+  "@context": "https://schema.org",
+  "@type": "IndividualProduct",
+  "@id": "https://saffron.example/id/unit_FL520_2559",
+  "serialNumber": [
+   "FL520-2559"
+  ],
+  "model": [
+   {
+    "@id": "https://saffron.example/id/FrostLine520"
+   }
+  ],
+  "purchaseDate": [
+   "2025-05-02"
+  ]
+ },
+ {
+  "@context": "https://schema.org",
+  "@type": "IndividualProduct",
+  "@id": "https://saffron.example/id/unit_OC60_1117",
+  "serialNumber": [
+   "OC60-1117"
+  ],
+  "model": [
+   {
+    "@id": "https://saffron.example/id/OvenChef60"
+   }
+  ],
+  "purchaseDate": [
+   "2023-08-29"
+  ]
+ },
+ {
+  "@context": "https://schema.org",
+  "@type": "IndividualProduct",
+  "@id": "https://saffron.example/id/unit_GH200_3699",
+  "serialNumber": [
+   "GH200-3699"
+  ],
+  "model": [
+   {
+    "@id": "https://saffron.example/id/GH200"
+   }
+  ],
+  "purchaseDate": [
+   "2022-04-02"
+  ]
+ },
+ {
+  "@context": "https://schema.org",
+  "@type": "IndividualProduct",
+  "@id": "https://saffron.example/id/unit_AW9_2690",
+  "serialNumber": [
+   "AW9-2690"
+  ],
+  "model": [
+   {
+    "@id": "https://saffron.example/id/AquaWave9"
+   }
+  ],
+  "purchaseDate": [
+   "2025-01-21"
+  ]
+ },
+ {
+  "@context": "https://schema.org",
+  "@type": "IndividualProduct",
+  "@id": "https://saffron.example/id/unit_OC60_9818",
+  "serialNumber": [
+   "OC60-9818"
+  ],
+  "model": [
+   {
+    "@id": "https://saffron.example/id/OvenChef60"
+   }
+  ],
+  "purchaseDate": [
+   "2025-04-01"
+  ]
+ },
+ {
+  "@context": "https://schema.org",
+  "@type": "IndividualProduct",
+  "@id": "https://saffron.example/id/unit_DP12_1780",
+  "serialNumber": [
+   "DP12-1780"
+  ],
+  "model": [
+   {
+    "@id": "https://saffron.example/id/DishPro12"
+   }
+  ],
+  "purchaseDate": [
+   "2024-01-28"
+  ]
+ },
+ {
+  "@context": "https://schema.org",
+  "@type": "IndividualProduct",
+  "@id": "https://saffron.example/id/unit_OC60_8510",
+  "serialNumber": [
+   "OC60-8510"
+  ],
+  "model": [
+   {
+    "@id": "https://saffron.example/id/OvenChef60"
+   }
+  ],
+  "purchaseDate": [
+   "2022-05-01"
+  ]
+ },
+ {
+  "@context": "https://schema.org",
+  "@type": "IndividualProduct",
+  "@id": "https://saffron.example/id/unit_FL340_8054",
+  "serialNumber": [
+   "FL340-8054"
+  ],
+  "model": [
+   {
+    "@id": "https://saffron.example/id/FrostLine340"
+   }
+  ],
+  "purchaseDate": [
+   "2024-08-21"
+  ]
+ },
+ {
+  "@context": "https://schema.org",
+  "@type": "IndividualProduct",
+  "@id": "https://saffron.example/id/unit_DP12_1949",
+  "serialNumber": [
+   "DP12-1949"
+  ],
+  "model": [
+   {
+    "@id": "https://saffron.example/id/DishPro12"
+   }
+  ],
+  "purchaseDate": [
+   "2023-09-16"
+  ]
+ },
+ {
+  "@context": "https://schema.org",
+  "@type": "IndividualProduct",
+  "@id": "https://saffron.example/id/unit_OC60_3107",
+  "serialNumber": [
+   "OC60-3107"
+  ],
+  "model": [
+   {
+    "@id": "https://saffron.example/id/OvenChef60"
+   }
+  ],
+  "purchaseDate": [
+   "2023-10-28"
+  ]
+ },
+ {
+  "@context": "https://schema.org",
+  "@type": "IndividualProduct",
+  "@id": "https://saffron.example/id/unit_FL520_3390",
+  "serialNumber": [
+   "FL520-3390"
+  ],
+  "model": [
+   {
+    "@id": "https://saffron.example/id/FrostLine520"
+   }
+  ],
+  "purchaseDate": [
+   "2024-12-31"
+  ]
+ },
+ {
+  "@context": "https://schema.org",
+  "@type": "IndividualProduct",
+  "@id": "https://saffron.example/id/unit_FL520_1494",
+  "serialNumber": [
+   "FL520-1494"
+  ],
+  "model": [
+   {
+    "@id": "https://saffron.example/id/FrostLine520"
+   }
+  ],
+  "purchaseDate": [
+   "2022-05-14"
+  ]
+ },
+ {
+  "@context": "https://schema.org",
+  "@type": "IndividualProduct",
+  "@id": "https://saffron.example/id/unit_DP12_6683",
+  "serialNumber": [
+   "DP12-6683"
+  ],
+  "model": [
+   {
+    "@id": "https://saffron.example/id/DishPro12"
+   }
+  ],
+  "purchaseDate": [
+   "2026-01-11"
+  ]
+ },
+ {
+  "@context": "https://schema.org",
+  "@type": "IndividualProduct",
+  "@id": "https://saffron.example/id/unit_OC60_9845",
+  "serialNumber": [
+   "OC60-9845"
+  ],
+  "model": [
+   {
+    "@id": "https://saffron.example/id/OvenChef60"
+   }
+  ],
+  "purchaseDate": [
+   "2023-05-03"
+  ]
+ },
+ {
+  "@context": "https://schema.org",
+  "@type": "IndividualProduct",
+  "@id": "https://saffron.example/id/unit_FL340_2264",
+  "serialNumber": [
+   "FL340-2264"
+  ],
+  "model": [
+   {
+    "@id": "https://saffron.example/id/FrostLine340"
+   }
+  ],
+  "purchaseDate": [
+   "2024-12-13"
+  ]
+ },
+ {
+  "@context": "https://schema.org",
+  "@type": "IndividualProduct",
+  "@id": "https://saffron.example/id/unit_AW7_9159",
+  "serialNumber": [
+   "AW7-9159"
+  ],
+  "model": [
+   {
+    "@id": "https://saffron.example/id/AquaWave7"
+   }
+  ],
+  "purchaseDate": [
+   "2022-06-06"
+  ]
+ },
+ {
+  "@context": "https://schema.org",
+  "@type": "IndividualProduct",
+  "@id": "https://saffron.example/id/unit_AW7_2148",
+  "serialNumber": [
+   "AW7-2148"
+  ],
+  "model": [
+   {
+    "@id": "https://saffron.example/id/AquaWave7"
+   }
+  ],
+  "purchaseDate": [
+   "2022-05-08"
+  ]
+ },
+ {
+  "@context": "https://schema.org",
+  "@type": "Product",
+  "@id": "https://saffron.example/id/P_CR340",
+  "mpn": [
+   "P-CR-340"
+  ],
+  "name": [
+   "Compressor start relay"
+  ],
+  "isAccessoryOrSparePartFor": [
+   {
+    "@id": "https://saffron.example/id/FrostLine340"
+   },
+   {
+    "@id": "https://saffron.example/id/FrostLine520"
+   }
+  ]
+ },
+ {
+  "@context": "https://schema.org",
+  "@type": "Product",
+  "@id": "https://saffron.example/id/P_DH520",
+  "mpn": [
+   "P-DH-520"
+  ],
+  "name": [
+   "Defrost heater"
+  ],
+  "isAccessoryOrSparePartFor": [
+   {
+    "@id": "https://saffron.example/id/FrostLine520"
+   }
+  ]
+ },
+ {
+  "@context": "https://schema.org",
+  "@type": "Product",
+  "@id": "https://saffron.example/id/P_DP07",
+  "mpn": [
+   "P-DP-07"
+  ],
+  "name": [
+   "Drain pump"
+  ],
+  "isAccessoryOrSparePartFor": [
+   {
+    "@id": "https://saffron.example/id/AquaWave7"
+   },
+   {
+    "@id": "https://saffron.example/id/AquaWave9"
+   }
+  ]
+ },
+ {
+  "@context": "https://schema.org",
+  "@type": "Product",
+  "@id": "https://saffron.example/id/P_DL07",
+  "mpn": [
+   "P-DL-07"
+  ],
+  "name": [
+   "Door lock assembly"
+  ],
+  "isAccessoryOrSparePartFor": [
+   {
+    "@id": "https://saffron.example/id/AquaWave7"
+   },
+   {
+    "@id": "https://saffron.example/id/AquaWave9"
+   }
+  ]
+ },
+ {
+  "@context": "https://schema.org",
+  "@type": "Product",
+  "@id": "https://saffron.example/id/P_IG200",
+  "mpn": [
+   "P-IG-200"
+  ],
+  "name": [
+   "Spark igniter"
+  ],
+  "isAccessoryOrSparePartFor": [
+   {
+    "@id": "https://saffron.example/id/GH200"
+   }
+  ]
+ },
+ {
+  "@context": "https://schema.org",
+  "@type": "Product",
+  "@id": "https://saffron.example/id/P_TC200",
+  "mpn": [
+   "P-TC-200"
+  ],
+  "name": [
+   "Burner thermocouple"
+  ],
+  "isAccessoryOrSparePartFor": [
+   {
+    "@id": "https://saffron.example/id/GH200"
+   }
+  ]
+ },
+ {
+  "@context": "https://schema.org",
+  "@type": "Product",
+  "@id": "https://saffron.example/id/P_DF12",
+  "mpn": [
+   "P-DF-12"
+  ],
+  "name": [
+   "Drying fan"
+  ],
+  "isAccessoryOrSparePartFor": [
+   {
+    "@id": "https://saffron.example/id/DishPro12"
+   }
+  ]
+ },
+ {
+  "@context": "https://schema.org",
+  "@type": "Product",
+  "@id": "https://saffron.example/id/P_RG15",
+  "mpn": [
+   "P-RG-15"
+  ],
+  "name": [
+   "Refrigerant recharge kit"
+  ],
+  "isAccessoryOrSparePartFor": [
+   {
+    "@id": "https://saffron.example/id/BreezeMax15"
+   }
+  ]
+ }
+]

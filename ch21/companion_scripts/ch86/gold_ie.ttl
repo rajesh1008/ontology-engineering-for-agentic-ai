@@ -1,0 +1,7 @@
+# Extension 2 (fictional): "Gold cover in Ireland", which covers general repair only, added with today's vocabulary.
+@prefix saf: <https://example.org/saffron#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+saf:dublin a saf:City ; saf:name "Dublin" .
+saf:cust_niamh a saf:Customer ; saf:name "Niamh Byrne" ; saf:livesIn saf:dublin ; saf:owns saf:unit_SN_950 .
+saf:unit_SN_950 a saf:Appliance ; saf:serialNumber "GH200-9501" ; saf:ofModel saf:GH200 ; saf:purchaseDate "2026-10-01"^^xsd:date ; saf:coveredBy saf:w_950 .
+saf:w_950 a saf:Warranty ; saf:plan "Gold" ; saf:validFrom "2026-10-01"^^xsd:date ; saf:validUntil "2029-09-30"^^xsd:date ; saf:coversWorkType saf:GeneralRepair .

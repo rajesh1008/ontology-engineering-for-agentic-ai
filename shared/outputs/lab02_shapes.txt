@@ -1,0 +1,28 @@
+Step 1 - baseline shapes, conforms: False
+Step 2 - extended shapes, conforms: False
+Step 3 - results by severity:
+  Info        9   e.g. Open ticket on an appliance with no warranty active on the day it was opened.
+  Violation  99   e.g. A certification's scope must be a concept from the work-type scheme.
+  Warning     8   e.g. No active warranty covers https://example.org/saffron#GeneralRepair on 2026-06-23: the visit is chargeable and needs written consent.
+  Violations grouped by message:
+     43 nodes  A ticket must name exactly one work type from the work-type scheme.
+      6 nodes  A certification's scope must be a concept from the work-type scheme.
+      1 nodes  Node saf:GasIntervention->skos:inScheme does not contain a value in the set: ['saf:WorkTypeScheme']
+      1 nodes  Node saf:RefrigerantHandling->skos:inScheme does not contain a value in the set: ['saf:WorkTypeScheme']
+      1 nodes  Serial number must look like FL340-2291.
+      1 nodes  Node saf:GeneralRepair->skos:inScheme does not contain a value in the set: ['saf:WorkTypeScheme']
+Step 3b - vocabulary added to the data graph, conforms: False
+  Info        9
+  Violation   1
+  Warning     8
+      1 nodes  Serial number must look like FL340-2291.
+Step 4 - proposed bookings for Asha's gas hob (ticket_103):
+  tech_dev on ticket_103, 2026-12-03: REFUSE
+     Violation: Technician https://example.org/saffron#tech_dev needs a https://example.org/saffron#GasIntervention certification valid on 2026-12-03; none found.
+  tech_meera on ticket_103, 2026-12-03: ALLOW
+Proposed booking for ticket_106 (AquaWave, warranty lapsed):
+  tech_nikhil on ticket_106, 2026-12-01: REFUSE
+     Warning: No active warranty covers https://example.org/saffron#GeneralRepair on 2026-12-01: the visit is chargeable and needs written consent.
+     Violation: Technician https://example.org/saffron#tech_nikhil does not serve the customer's city https://example.org/saffron#nashik.
+  tech_kiran on ticket_106, 2026-12-01: ALLOW
+     Warning: No active warranty covers https://example.org/saffron#GeneralRepair on 2026-12-01: the visit is chargeable and needs written consent.

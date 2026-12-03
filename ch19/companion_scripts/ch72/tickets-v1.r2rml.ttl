@@ -1,0 +1,12 @@
+# Chapter 72, mapping v1: the "obvious" R2RML mapping, straight from column names. Saffron is fictional.
+@prefix rr:  <http://www.w3.org/ns/r2rml#> .
+@prefix saf: <https://example.org/saffron#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+<#TicketMap> a rr:TriplesMap ;
+  rr:logicalTable [ rr:tableName "tickets" ] ;
+  rr:subjectMap [ rr:template "https://example.org/saffron#ticket_{ticket}" ; rr:class saf:ServiceTicket ] ;
+  rr:predicateObjectMap [ rr:predicate saf:concerns ; rr:objectMap [ rr:template "https://example.org/saffron#unit_{serial}" ] ] ;
+  rr:predicateObjectMap [ rr:predicate saf:raisedBy ; rr:objectMap [ rr:template "https://example.org/saffron#{customer}" ] ] ;
+  rr:predicateObjectMap [ rr:predicate saf:hasFault ; rr:objectMap [ rr:template "https://example.org/saffron#{fault}" ] ] ;
+  rr:predicateObjectMap [ rr:predicate saf:status   ; rr:objectMap [ rr:column "status" ] ] ;
+  rr:predicateObjectMap [ rr:predicate saf:openedOn ; rr:objectMap [ rr:column "opened" ; rr:datatype xsd:date ] ] .

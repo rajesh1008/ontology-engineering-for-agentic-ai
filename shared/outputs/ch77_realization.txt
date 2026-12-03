@@ -1,0 +1,4 @@
+(1) 16 bulletins; 16 carry saf:docPath directly on the information object; realization nodes: 0
+(2) disagreements between the graph record and the file: 0
+(3) wrote 80 triples to outputs/ch77_realizations.ttl, e.g. SB_08_md sha256 2d3d641c734e5690...
+(4) SB-08 file edited (issue date changed in the file only): stored hash matches? False -> the graph record for SB_08 (issuedOn 2026-03-02) is now unverified

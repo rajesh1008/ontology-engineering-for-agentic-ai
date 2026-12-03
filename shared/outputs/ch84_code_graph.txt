@@ -1,0 +1,42 @@
+Step 1 - 19 modules, 74 functions (5 agent tools), 51 calls, 24 test cases, 512 triples
+
+Step 2 - who imports llm_common (directly)? ['lab08_graphrag', 'lab09_agent', 'lab10_hybrid', 'lab11_extract', 'lab11_review']
+Step 3 - functions that reach llm_common.ask through any chain of calls:
+    lab08_graphrag.answer_graph_rag
+    lab08_graphrag.answer_guarded
+    lab08_graphrag.answer_none
+    lab08_graphrag.answer_text_rag
+    lab09_agent.main
+Step 3b - modules whose top-level code reaches llm_common.ask: ['lab09_agent', 'lab11_extract', 'lab12_harness']
+Step 4 - gold cases affected if llm_common.ask changes: ['A1', 'A2', 'A3', 'A4', 'A5']
+         gold cases affected if lab08_graphrag.link changes: ['A1', 'A2', 'A3', 'A4', 'A5', 'L1', 'L2', 'L3', 'L4', 'L5', 'L6']
+Step 4b - code that names the core ontology file outright (it will ignore --core):
+    lab02_patch
+    lab02_shapes
+    lab03_closure
+    lab03_dl
+    lab03_dl.owl2_file
+    lab05_n10s
+    lab11_review
+    lab12_harness
+    llm_common.saffron_graph
+    saffron_mcp
+    test_cqs.graph
+         code that only uses it as a default value: ['lab10_hybrid.setup', 'neo_common.load_pack']
+Step 4c - the same, but only inside the harness and everything it imports:
+    lab12_harness
+    llm_common.saffron_graph
+    saffron_mcp
+
+Step 5 - policy check: conforms=False
+    Severity: sh:Violation
+    Focus Node: c:saffron_mcp.applicable_bulletins
+    Message: Every agent tool must be exercised by at least one gold case.
+    Severity: sh:Violation
+    Focus Node: c:saffron_mcp.check_eligibility
+    Message: Every agent tool must be exercised by at least one gold case.
+    Severity: sh:Violation
+    Focus Node: c:saffron_mcp.define_term
+    Message: Every agent tool must be exercised by at least one gold case.
+
+wrote labs/ch84/code-graph.ttl

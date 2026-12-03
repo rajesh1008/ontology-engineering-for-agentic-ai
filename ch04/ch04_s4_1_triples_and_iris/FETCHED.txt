@@ -1,0 +1,18 @@
+Records fetched before the lab runs (the lab itself makes no network call). 2026-12-02 ~15:11 IST (UTC+5:30), with curl over HTTPS.
+
+fetched/bfo15.headers        response headers for https://purl.obolibrary.org/obo/BFO_0000015 (no redirect followed):
+                             HTTP/2 303, Location http://www.ontobee.org/browser/rdf.php?o=BFO&iri=http://purl.obolibrary.org/obo/BFO_0000015
+                             (Date header: Wed, 02 Dec 2026 09:41:54 GMT = 15:11:54 IST). fetched/bfo15.body is the server's short HTML "See Other" page.
+fetched/bfo_owl.headers      headers for https://purl.obolibrary.org/obo/bfo.owl (the ontology IRI declared by BFO 2020 files), redirect followed:
+                             HTTP/2 302 -> https://raw.githubusercontent.com/BFO-ontology/BFO/v2019-08-26/bfo_classes_only.owl, then HTTP/2 200.
+fetched/bfo_owl.body         that document (RDF/XML, 157,931 bytes; sha256 ca399c2b8b79f4d12b296d5c4ea4c00940e1f82cee7d1a50ddc292aa4f6c4666).
+fetched/bfo2020_ttl.headers  headers for https://purl.obolibrary.org/obo/bfo/2020/bfo-core.ttl (the version IRI declared by the BFO 2020 Turtle file):
+                             HTTP/2 302 -> https://raw.githubusercontent.com/BFO-ontology/BFO-2020/release-2024-01-29/src/owl/bfo-core.ttl, then HTTP/2 200.
+fetched/bfo2020_ttl.body     that document (Turtle, 108,100 bytes; sha256 6944e2c96a0d8709dc15ae5364792019e208061eda3f32311af4f3b8d8443a3b).
+
+The pinned BFO 2020 copy the lab compares them with is ../ch03_s3_4_foundation_hooks/vendor/bfo-core.ttl
+(commit bd1fb61c of the BFO-2020 repository; sha256 a7f0385eb859e707fa81bad532ff252427dc3490e3896a929332016fc53d9ece).
+
+Note on plain HTTP: from this box, every plain-http:// request (including http://example.com/ and http://www.w3.org/) returned
+HTTP 500 at ~15:11 IST, while the same PURLs over https:// answered 302/303 as above. The HTTP 500 recorded for the BFO PURL in the
+Section 3.4 lab (U58) is therefore a property of the box's network path, not of the PURL service.

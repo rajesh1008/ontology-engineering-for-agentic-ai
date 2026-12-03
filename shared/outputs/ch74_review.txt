@@ -1,0 +1,8 @@
+CQ1 (PARSE ERROR): saf:assignedTo used on a Technician, but its domain is ServiceVisit; saf:attends used on a Technician, but its domain is ServiceVisit; saf:fitsModel used on a Technician, but its domain is Part
+CQ2 (RUNS, WRONG ANSWER): date written as a plain string, not xsd:date
+CQ3 (PARSE ERROR): "G03" written as a string; the graph has an individual for it; "GasIntervention" written as a string; the graph has an individual for it
+CQ4 (RUNS, WRONG ANSWER): saf:coveredBy used on a ServiceTicket, but its domain is Appliance
+CQ5 (RUNS, WRONG ANSWER): saf:hasFault used on a ServiceBulletin, but its domain is ServiceTicket; saf:coveredBy used on a ServiceBulletin, but its domain is Appliance; "G03" written as a string; the graph has an individual for it; "FlameLine GH-200" written as a string; the graph has an individual for it
+CQ6 (PARSE ERROR): saf:partNumber used on a Appliance, but its domain is Part; saf:openedOn used on a Appliance, but its domain is ServiceTicket; saf:fitsModel used on a Appliance, but its domain is Part
+CQ7 (PARSE ERROR): saf:holder used on a ServiceTicket, but its domain is Certification; saf:issuedOn used on a ServiceTicket, but its domain is ServiceBulletin
+CQ8 (PARSE ERROR): no schema violations found by this check

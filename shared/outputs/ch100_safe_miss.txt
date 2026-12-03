@@ -1,0 +1,27 @@
+ch100_safe_miss — combined+negation misses vs +broader harms, from recorded ch100_obir.txt
+
+Recorded method headlines:
+  keyword                R@3=0.69 MRR=0.72 harmful@3=1
+  +synonyms              R@3=0.88 MRR=0.77 harmful@3=1
+  +narrower              R@3=0.88 MRR=0.77 harmful@3=1
+  +broader               R@3=0.75 MRR=0.64 harmful@3=2
+  concepts only          R@3=0.88 MRR=0.84 harmful@3=1
+  +narrower, weighted    R@3=0.88 MRR=0.74 harmful@3=1
+  combined               R@3=0.88 MRR=0.83 harmful@3=1
+  combined+negation      R@3=0.88 MRR=0.84 harmful@3=0
+
+parsed 8 queries
+Q   relevant              safe top-3            safe hits missed            broader hitsbroader extra   
+Q1  ['L01', 'L14']        ['L13', 'L14', 'L01'] 2         []                0         ['L02', 'L11', 'L13']
+Q2  ['L03', 'L04', 'L05'] ['L04', 'L05', 'L03'] 3         []                3         []              
+Q3  ['L07']               ['L07', 'L16', 'L08'] 1         []                1         ['L02', 'L11']  
+Q4  ['L06']               ['L06', 'L16', 'L05'] 1         []                1         ['L16', 'L05']  
+Q5  ['L09']               ['L09', 'L15', 'L10'] 1         []                1         ['L15', 'L10']  
+Q6  ['L02']               ['L02', 'L13', 'L01'] 1         []                1         ['L11', 'L15']  
+Q7  ['L15']               ['L15', 'L10', 'L09'] 1         []                1         ['L11', 'L10']  
+Q8  ['L01']               ['L02', 'L13', 'L14'] 0         ['L01']           0         ['L11', 'L02', 'L15']
+
+Queries where combined+negation (harmful@3=0) missed at least one relevant leaflet: 1/8
+Q8 'exercise with heart disease': relevant ['L01']; combined+negation ['L02', 'L13', 'L14']; keyword ['L11', 'L15', 'L02']; +broader ['L11', 'L02', 'L15']
+Q8's relevant leaflet L01 is absent from the safer method's top 3 (L02, L13, L14). The safer headline (harmful@3=0, R@3=0.88) hides a miss on the heart-disease exercise query.
+Q1 'heart attack recovery': relevant ['L01', 'L14']; +broader ['L02', 'L11', 'L13'] (misses both relevant leaflets); combined+negation ['L13', 'L14', 'L01']

@@ -1,0 +1,6 @@
+@prefix saf:  <https://example.org/saffron#> .
+@prefix obo:  <http://purl.obolibrary.org/obo/> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+# A colleague's unreviewed additions (fictional): "a ticket is the repair job", "technician is a role".
+saf:ServiceTicket rdfs:subClassOf obo:BFO_0000015 .  # process
+saf:Technician    rdfs:subClassOf obo:BFO_0000023 .  # role

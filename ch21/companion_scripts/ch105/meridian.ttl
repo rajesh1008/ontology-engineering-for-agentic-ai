@@ -1,0 +1,41 @@
+# Chapter 105 teaching data. Meridian Savings and every person here are FICTIONAL.
+# Not advice about any real bank, product or regulation.
+@prefix m:   <https://example.org/meridian#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+
+m:C440 a m:Customer ; m:id "C-440" ; m:name "Raj Kumar" .
+m:C441 a m:Customer ; m:id "C-441" ; m:name "Raj Mehta" .
+m:C442 a m:Customer ; m:id "C-442" ; m:name "Priya Nair" .
+m:C443 a m:Customer ; m:id "C-443" ; m:name "Sunil Rao" .
+m:C444 a m:Customer ; m:id "C-444" ; m:name "Farah Khan" .
+m:P900 a m:Party ; m:id "P-900" ; m:name "Kavya Mehta" .          # an identified party, sister of C-441
+
+m:GoldSavings a m:Product ; skos:prefLabel "Gold Savings" ; skos:altLabel "Gold account", "Gold" .
+m:TopUp       a m:Product ; skos:prefLabel "Personal top-up" .
+m:GoldCardSleeve a m:MarketingItem ; skos:prefLabel "gold card" .   # NOT the product
+m:Gold_v2 a m:ProductVersion ; m:of m:GoldSavings ; m:termsFrom "2025-07-01"^^xsd:date ; m:supersededOn "2026-07-01"^^xsd:date ; m:doc "GS-terms-2025" .
+m:Gold_v3 a m:ProductVersion ; m:of m:GoldSavings ; m:termsFrom "2026-07-01"^^xsd:date ; m:doc "GS-terms-2026" .
+
+# policies behind eligibility; GS-2026-04 is replaced on Tuesday 24 Nov 2026 at 14:00
+m:GS_2026_04 a m:Policy ; m:id "GS-2026-04" ; m:supersededAt "2026-11-24T14:00:00"^^xsd:dateTime .
+m:GS_2026_11 a m:Policy ; m:id "GS-2026-11" ; m:effectiveAt "2026-11-24T14:00:00"^^xsd:dateTime .
+m:TU_2026_01 a m:Policy ; m:id "TU-2026-01" .
+
+# consent situations: purpose, window, status
+m:cons1 a m:ConsentSituation ; m:who m:C441 ; m:purpose m:Marketing ; m:validFrom "2026-01-10"^^xsd:date ; m:validTo "2027-01-09"^^xsd:date ; m:status "current" .
+m:cons2 a m:ConsentSituation ; m:who m:C442 ; m:purpose m:Marketing ; m:validFrom "2026-02-01"^^xsd:date ; m:validTo "2027-01-31"^^xsd:date ; m:status "withdrawn" ; m:withdrawnOn "2026-11-20"^^xsd:date .
+m:cons3 a m:ConsentSituation ; m:who m:C443 ; m:purpose m:Marketing ; m:validFrom "2026-03-01"^^xsd:date ; m:validTo "2027-02-28"^^xsd:date ; m:status "current" .
+m:cons4 a m:ConsentSituation ; m:who m:C444 ; m:purpose m:Servicing ; m:validFrom "2026-01-01"^^xsd:date ; m:validTo "2026-12-31"^^xsd:date ; m:status "current" .
+m:cons5 a m:ConsentSituation ; m:who m:C440 ; m:purpose m:Marketing ; m:validFrom "2025-07-01"^^xsd:date ; m:validTo "2026-06-30"^^xsd:date ; m:status "current" .
+
+# eligibility situations for Gold: computed by the 18:00 job from a policy
+m:el1 a m:EligibilitySituation ; m:who m:C441 ; m:product m:GoldSavings ; m:eligible true ; m:validFrom "2026-11-01"^^xsd:date ; m:validTo "2026-12-31"^^xsd:date ; m:basis m:GS_2026_11 .
+m:el2 a m:EligibilitySituation ; m:who m:C442 ; m:product m:GoldSavings ; m:eligible true ; m:validFrom "2026-11-01"^^xsd:date ; m:validTo "2026-12-31"^^xsd:date ; m:basis m:GS_2026_11 .
+m:el3 a m:EligibilitySituation ; m:who m:C443 ; m:product m:GoldSavings ; m:eligible true ; m:validFrom "2026-09-01"^^xsd:date ; m:validTo "2026-11-25"^^xsd:date ; m:basis m:GS_2026_04 .
+m:el4 a m:EligibilitySituation ; m:who m:C444 ; m:product m:GoldSavings ; m:eligible true ; m:validFrom "2026-11-01"^^xsd:date ; m:validTo "2026-12-31"^^xsd:date ; m:basis m:GS_2026_11 .
+# C-440: no eligibility situation at all (unknown is not yes)
+
+# the top-up: two records about the same valid window, recorded at different times (Chapter 55's two clocks)
+m:tu1 a m:EligibilitySituation ; m:who m:C441 ; m:product m:TopUp ; m:eligible true ; m:validFrom "2026-03-01"^^xsd:date ; m:validTo "2026-09-30"^^xsd:date ; m:basis m:TU_2026_01 ; m:recordedOn "2026-03-10"^^xsd:date ; m:replacedOn "2026-04-15"^^xsd:date .
+m:tu2 a m:EligibilitySituation ; m:who m:C441 ; m:product m:TopUp ; m:eligible true ; m:validFrom "2026-03-01"^^xsd:date ; m:validTo "2026-04-30"^^xsd:date ; m:basis m:TU_2026_01 ; m:recordedOn "2026-04-15"^^xsd:date .

@@ -1,0 +1,48 @@
+=== PART A: MINIATURE ALC TABLEAU PROVER (PYTHON) ===
+  CoveredFridge ⊑ CoveredAppliance: ENTAILED=True (negation UNSAT) | branches=3, clashes=3, witnesses=1
+  Technician ⊑ ∃certifiedFor.FridgeModel ⊔ ∃supervisedBy.SeniorTech: ENTAILED=True (negation UNSAT) | branches=42, clashes=42, witnesses=40
+  Appliance ⊑ CoveredAppliance (OWA test): ENTAILED=False (negation SAT) | branches=5, clashes=1, witnesses=0
+    counter-model x0 atoms: ['Appliance', '¬CoveredAppliance', '¬Fridge']
+  Satisfiability of GhostApplianceCustomer: SATISFIABLE=False | branches=1, clashes=1, witnesses=0
+
+=== PART B: MINIATURE EL CONSEQUENCE-BASED CLASSIFIER (CR1–CR5, PYTHON) ===
+  saturation passes (0 branches, polynomial time): 3
+  derived superclasses of RefrigerantValve: ['FridgeComponent']
+  derived superclasses of CoveredFridge:    ['Appliance', 'CoveredAppliance', 'Fridge']
+  derived partOf links:                     [('Compressor', 'Fridge'), ('RefrigerantValve', 'Compressor'), ('RefrigerantValve', 'Fridge')]
+
+=== PART C: ENGINE SHOWDOWN (HERMIT vs ELK vs OWL-RL vs SHACL) ===
+  Asserted graph triples: 114 | OWL-RL expanded triples: 490
+  Entailment comparison (True = derived, False = missed/not in profile):
+  Check                          Raw     HermiT(DL)   ELK(EL)   OWL-RL 
+  anita_is_Customer              False   True         True      True   
+  anita_is_Party                 False   True         True      True   
+  fridge_ownedBy_anita           False   True         False     True   
+  xw_is_Warranty                 False   True         True      True   
+  fridge_is_CoveredAppliance     False   True         True      True   
+  ticket_is_PriorityCase         False   True         True      True   
+  valve_is_FridgeComponent       False   True         True      False  
+  ravi_is_CertifiedTech          False   True         False     True   
+
+  Incoherence vs Inconsistency, OWA vs SHACL, and Non-UNA checks (HermiT + OWL-RL + pySHACL):
+  - GhostApplianceCustomer (0 instances): HermiT rc=1 (unsatisfiable class detected = True)
+  - GhostApplianceCustomer (1 instance):  HermiT rc=1 (ontology inconsistent = True)
+  - ticket_511 missing concerns:          HermiT consistent = True (OWA); pySHACL conforms = False
+  - ticket_512 concerns 2 appliances (no differentFrom): HermiT merges unit_512_b->Fridge = True; OWL-RL owl:sameAs = True
+  - ticket_512 + owl:differentFrom:       HermiT rc=1 (inconsistent = True)
+
+=== PART D: W3C OWL 2 SYNTAX CONVERSION VIA ROBOT CONVERT ===
+  format=ttl  lines=242  bytes=8719
+  format=ofn  lines=205  bytes=6311
+  format=omn  lines=256  bytes=3985
+  format=owx  lines=338  bytes=12616
+  format=owl  lines=396  bytes=12848
+  Functional syntax (CoveredAppliance): EquivalentClasses(saf:CoveredAppliance ObjectIntersectionOf(saf:Appliance ObjectSomeValuesFrom(saf:coveredBy saf:Warranty)))
+  Manchester syntax (CoveredAppliance): Class: saf:CoveredAppliance | EquivalentTo: | saf:Appliance | and (saf:coveredBy some saf:Warranty)
+  Round-trip TTL -> OFN -> TTL HermiT entailments identical: True
+
+=== PART E: DIRECT SEMANTICS PUNNING ISOLATION (HERMIT) ===
+  Punning saf:Fridge as Class + ProductLine individual: HermiT consistent = True
+  Does unit_FL340_2291 inherit saf:hasManual from class IRI saf:Fridge? False
+  Does owl:sameAs(fridge_alias, Fridge) equate class extensions under Direct Semantics? False
+  Does owl:sameAs propagate individual property hasManual to fridge_alias? True

@@ -1,0 +1,4 @@
+@prefix s: <https://example.org/saffron#> .
+# The same two triples, a different prefix label, the opposite triple order.
+s:cust_anita_k s:owns s:FL340-2291 .
+s:cust_anita_k s:name "Anita Kulkarni" .

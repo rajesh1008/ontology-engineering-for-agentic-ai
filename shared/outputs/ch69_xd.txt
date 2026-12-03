@@ -1,0 +1,18 @@
+Iteration 1: module v1 (participant range = Technician)
+--- module alone
+   CQ1 'who was at visit 881, in what role?': PASS [('cust_anita', 'Householder'), ('tech_meera', 'LeadTechnician'), ('tech_ravi', 'Trainee')]
+   RR1 inference check (named Saffron types beyond those expected): FAIL unexpected {'cust_anita': ['Technician']}
+   CS1 on story data: PASS (conforms);  error provocation: PASS (caught visit_882)
+
+Iteration 2: module v2 (participant range = Party)
+--- module alone
+   CQ1 'who was at visit 881, in what role?': PASS [('cust_anita', 'Householder'), ('tech_meera', 'LeadTechnician'), ('tech_ravi', 'Trainee')]
+   RR1 inference check (named Saffron types beyond those expected): PASS
+   CS1 on story data: PASS (conforms);  error provocation: PASS (caught visit_882)
+
+Integration: module v2 + Saffron core 0.5.0, rerun every test (regression)
+--- integrated
+   CQ1 'who was at visit 881, in what role?': PASS [('cust_anita', 'Householder'), ('tech_meera', 'LeadTechnician'), ('tech_ravi', 'Trainee')]
+   RR1 inference check (named Saffron types beyond those expected): PASS
+   CS1 on story data: PASS (conforms);  error provocation: PASS (caught visit_882)
+   integration check, core saf:assignedTo vs module LeadTechnician: DISAGREE [('visit_881', 'tech_ravi', 'tech_meera')]

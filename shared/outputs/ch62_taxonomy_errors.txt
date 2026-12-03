@@ -1,0 +1,34 @@
+
+== Saffron: 13 classes, 3 named subclass-of links, 16 disjoint pairs
+   circularity, distance 0                                               0   
+   circularity, distance 1 or more                                       0   
+   common class in a disjoint decomposition                              0   
+   common instance in a disjoint decomposition                           0   
+   indirect repetition of subclass-of                                    0   
+   indirect repetition of instance-of                                    0   
+   parents whose subclasses have no disjointness at all (candidates)   1 of 1   
+   exhaustive decompositions declared (so external-instance errors are undetectable)   0
+   sibling groups with identical definitions (same parents, no own property or axiom)   0   largest: 0 under 
+
+== DUL 3.34: 79 classes, 83 named subclass-of links, 23 disjoint pairs
+   circularity, distance 0                                               0   
+   circularity, distance 1 or more                                       0   
+   common class in a disjoint decomposition                              0   
+   common instance in a disjoint decomposition                           0   
+   indirect repetition of subclass-of                                    0   
+   indirect repetition of instance-of                                    0   
+   parents whose subclasses have no disjointness at all (candidates) 16 of 21   
+   exhaustive decompositions declared (so external-instance errors are undetectable)   0
+   sibling groups with identical definitions (same parents, no own property or axiom)   8   largest: 8 under ['Description']
+
+== schema.org: 1016 classes, 1015 named subclass-of links, 1 disjoint pairs
+   circularity, distance 0                                               0   
+   circularity, distance 1 or more                                       0   
+   common class in a disjoint decomposition                              0   
+   common instance in a disjoint decomposition                           0   
+   indirect repetition of subclass-of                                    8   AmpStory -> CreativeWork; Observation -> Intangible; Course -> CreativeWork
+   indirect repetition of instance-of                                    0   
+   parents whose subclasses have no disjointness at all (candidates) 129 of 130   
+   exhaustive decompositions declared (so external-instance errors are undetectable)   0
+   sibling groups with identical definitions (same parents, no own property or axiom)  84   largest: 55 under ['Enumeration']
+   all indirect repetitions: AmpStory -> CreativeWork; Observation -> Intangible; Course -> CreativeWork; TVSeason -> CreativeWork; TVSeries -> CreativeWork; Dentist -> LocalBusiness; MedicalAudience -> Audience; PalliativeProcedure -> MedicalProcedure

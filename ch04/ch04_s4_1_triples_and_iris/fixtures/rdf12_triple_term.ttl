@@ -1,0 +1,5 @@
+VERSION "1.2"
+PREFIX saf:  <https://example.org/saffron#>
+PREFIX prov: <http://www.w3.org/ns/prov#>
+# RDF 1.2 Turtle (Working Draft): an asserted triple with an annotation naming its source.
+saf:cust_anita_k saf:owns saf:FL340-2291 ~ saf:claim_501 {| prov:wasDerivedFrom saf:bulletin_501 |} .

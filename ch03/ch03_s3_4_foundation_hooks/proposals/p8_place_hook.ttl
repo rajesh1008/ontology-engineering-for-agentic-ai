@@ -1,0 +1,7 @@
+@prefix saf:  <https://example.org/saffron#> .
+@prefix dul:  <http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#> .
+@prefix owl:  <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+# P8 (fictional): a hook nobody asked a question of.
+<https://example.org/saffron-hook/places> a owl:Ontology .
+saf:Locality rdfs:subClassOf dul:Place .

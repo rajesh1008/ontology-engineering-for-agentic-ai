@@ -1,0 +1,649 @@
+@prefix c: <https://example.org/code/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix swo: <https://example.org/swo#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+<https://example.org/code/gold/A1> a swo:TestCase ;
+    swo:exercises c:lab08_graphrag.answer_guarded ;
+    swo:layer "answers" .
+
+<https://example.org/code/gold/A2> a swo:TestCase ;
+    swo:exercises c:lab08_graphrag.answer_guarded ;
+    swo:layer "answers" .
+
+<https://example.org/code/gold/A3> a swo:TestCase ;
+    swo:exercises c:lab08_graphrag.answer_guarded ;
+    swo:layer "answers" .
+
+<https://example.org/code/gold/A4> a swo:TestCase ;
+    swo:exercises c:lab08_graphrag.answer_guarded ;
+    swo:layer "answers" .
+
+<https://example.org/code/gold/A5> a swo:TestCase ;
+    swo:exercises c:lab08_graphrag.answer_guarded ;
+    swo:layer "answers" .
+
+<https://example.org/code/gold/L1> a swo:TestCase ;
+    swo:exercises c:lab08_graphrag.link ;
+    swo:layer "linking" .
+
+<https://example.org/code/gold/L2> a swo:TestCase ;
+    swo:exercises c:lab08_graphrag.link ;
+    swo:layer "linking" .
+
+<https://example.org/code/gold/L3> a swo:TestCase ;
+    swo:exercises c:lab08_graphrag.link ;
+    swo:layer "linking" .
+
+<https://example.org/code/gold/L4> a swo:TestCase ;
+    swo:exercises c:lab08_graphrag.link ;
+    swo:layer "linking" .
+
+<https://example.org/code/gold/L5> a swo:TestCase ;
+    swo:exercises c:lab08_graphrag.link ;
+    swo:layer "linking" .
+
+<https://example.org/code/gold/L6> a swo:TestCase ;
+    swo:exercises c:lab08_graphrag.link ;
+    swo:layer "linking" .
+
+<https://example.org/code/gold/R1> a swo:TestCase ;
+    swo:exercises c:lab10_hybrid.fulltext,
+        c:lab10_hybrid.graph_filter,
+        c:lab10_hybrid.rrf,
+        c:lab10_hybrid.vector,
+        c:lab10_hybrid.wrong_model ;
+    swo:layer "retrieval" .
+
+<https://example.org/code/gold/R2> a swo:TestCase ;
+    swo:exercises c:lab10_hybrid.fulltext,
+        c:lab10_hybrid.graph_filter,
+        c:lab10_hybrid.rrf,
+        c:lab10_hybrid.vector,
+        c:lab10_hybrid.wrong_model ;
+    swo:layer "retrieval" .
+
+<https://example.org/code/gold/R3> a swo:TestCase ;
+    swo:exercises c:lab10_hybrid.fulltext,
+        c:lab10_hybrid.graph_filter,
+        c:lab10_hybrid.rrf,
+        c:lab10_hybrid.vector,
+        c:lab10_hybrid.wrong_model ;
+    swo:layer "retrieval" .
+
+<https://example.org/code/gold/R4> a swo:TestCase ;
+    swo:exercises c:lab10_hybrid.fulltext,
+        c:lab10_hybrid.graph_filter,
+        c:lab10_hybrid.rrf,
+        c:lab10_hybrid.vector,
+        c:lab10_hybrid.wrong_model ;
+    swo:layer "retrieval" .
+
+<https://example.org/code/gold/R5> a swo:TestCase ;
+    swo:exercises c:lab10_hybrid.fulltext,
+        c:lab10_hybrid.graph_filter,
+        c:lab10_hybrid.rrf,
+        c:lab10_hybrid.vector,
+        c:lab10_hybrid.wrong_model ;
+    swo:layer "retrieval" .
+
+<https://example.org/code/gold/R6> a swo:TestCase ;
+    swo:exercises c:lab10_hybrid.fulltext,
+        c:lab10_hybrid.graph_filter,
+        c:lab10_hybrid.rrf,
+        c:lab10_hybrid.vector,
+        c:lab10_hybrid.wrong_model ;
+    swo:layer "retrieval" .
+
+<https://example.org/code/gold/R7> a swo:TestCase ;
+    swo:exercises c:lab10_hybrid.fulltext,
+        c:lab10_hybrid.graph_filter,
+        c:lab10_hybrid.rrf,
+        c:lab10_hybrid.vector,
+        c:lab10_hybrid.wrong_model ;
+    swo:layer "retrieval" .
+
+<https://example.org/code/gold/T1> a swo:TestCase ;
+    swo:exercises c:saffron_mcp.book_visit ;
+    swo:layer "tools" .
+
+<https://example.org/code/gold/T2> a swo:TestCase ;
+    swo:exercises c:saffron_mcp.book_visit ;
+    swo:layer "tools" .
+
+<https://example.org/code/gold/T3> a swo:TestCase ;
+    swo:exercises c:saffron_mcp.book_visit ;
+    swo:layer "tools" .
+
+<https://example.org/code/gold/T4> a swo:TestCase ;
+    swo:exercises c:saffron_mcp.book_visit ;
+    swo:layer "tools" .
+
+<https://example.org/code/gold/T5> a swo:TestCase ;
+    swo:exercises c:saffron_mcp.book_visit ;
+    swo:layer "tools" .
+
+<https://example.org/code/gold/T6> a swo:TestCase ;
+    swo:exercises c:saffron_mcp.find_eligible_technicians ;
+    swo:layer "tools" .
+
+c:lab08_graphrag.answer_graph_rag a swo:Function ;
+    swo:calls c:lab08_graphrag.graph_context,
+        c:llm_common.ask ;
+    swo:definedIn c:lab08_graphrag ;
+    swo:hasDocstring false .
+
+c:lab08_graphrag.answer_none a swo:Function ;
+    swo:calls c:llm_common.ask ;
+    swo:definedIn c:lab08_graphrag ;
+    swo:hasDocstring false .
+
+c:lab08_graphrag.answer_text_rag a swo:Function ;
+    swo:calls c:llm_common.ask,
+        c:llm_common.tokens ;
+    swo:definedIn c:lab08_graphrag ;
+    swo:hasDocstring false .
+
+c:saffron_mcp.applicable_bulletins a swo:AgentTool ;
+    swo:calls c:saffron_mcp.label ;
+    swo:definedIn c:saffron_mcp ;
+    swo:hasDocstring true .
+
+c:saffron_mcp.audit_recent a swo:Function ;
+    swo:definedIn c:saffron_mcp ;
+    swo:hasDocstring true .
+
+c:saffron_mcp.check_eligibility a swo:AgentTool ;
+    swo:calls c:saffron_mcp._check ;
+    swo:definedIn c:saffron_mcp ;
+    swo:hasDocstring true .
+
+c:saffron_mcp.class_card a swo:Function ;
+    swo:calls c:saffron_mcp.label,
+        c:saffron_mcp.short ;
+    swo:definedIn c:saffron_mcp ;
+    swo:hasDocstring true .
+
+c:saffron_mcp.cq_registry a swo:Function ;
+    swo:definedIn c:saffron_mcp ;
+    swo:hasDocstring true .
+
+c:saffron_mcp.define_term a swo:AgentTool ;
+    swo:definedIn c:saffron_mcp ;
+    swo:hasDocstring true .
+
+c:saffron_mcp.explain_refusal a swo:Function ;
+    swo:definedIn c:saffron_mcp ;
+    swo:hasDocstring true .
+
+c:saffron_mcp.ontology_version a swo:Function ;
+    swo:definedIn c:saffron_mcp ;
+    swo:hasDocstring true .
+
+c:test_cqs.graph a swo:Function ;
+    swo:definedIn c:test_cqs ;
+    swo:hasDocstring false ;
+    swo:namesFile "saffron-core.ttl" .
+
+c:test_cqs.test_cq a swo:Function ;
+    swo:calls c:test_cqs.answer ;
+    swo:definedIn c:test_cqs ;
+    swo:hasDocstring false .
+
+<https://example.org/swo> a owl:Ontology ;
+    rdfs:comment "Modules, functions, agent tools and the test cases that exercise them. Inspired by code ontologies such as CodeOntology and SEON, but not aligned to them." ;
+    owl:versionInfo "0.1.0" .
+
+swo:calls a owl:ObjectProperty ;
+    rdfs:domain swo:Function ;
+    rdfs:range swo:Function .
+
+swo:defaultsToFile a owl:DatatypeProperty ;
+    rdfs:comment "A file path used only as a parameter's default value." .
+
+swo:definedIn a owl:ObjectProperty ;
+    rdfs:domain swo:Function ;
+    rdfs:range swo:Module .
+
+swo:exercises a owl:ObjectProperty ;
+    rdfs:domain swo:TestCase ;
+    rdfs:range swo:Function .
+
+swo:hasDocstring a owl:DatatypeProperty ;
+    rdfs:range xsd:boolean .
+
+swo:imports a owl:ObjectProperty ;
+    rdfs:domain swo:Module ;
+    rdfs:range swo:Module .
+
+swo:layer a owl:DatatypeProperty ;
+    rdfs:domain swo:TestCase .
+
+swo:namesFile a owl:DatatypeProperty ;
+    rdfs:comment "A file path written literally in the code." .
+
+swo:runsAtTopLevel a owl:ObjectProperty ;
+    rdfs:comment "The module calls the function in code outside any function (scripts, set-up code)." ;
+    rdfs:domain swo:Module ;
+    rdfs:range swo:Function .
+
+c:lab02_patch.load a swo:Function ;
+    swo:definedIn c:lab02_patch ;
+    swo:hasDocstring false .
+
+c:lab02_patch.show_diff a swo:Function ;
+    swo:definedIn c:lab02_patch ;
+    swo:hasDocstring false .
+
+c:lab02_shapes.load a swo:Function ;
+    swo:definedIn c:lab02_shapes ;
+    swo:hasDocstring false .
+
+c:lab02_shapes.propose a swo:Function ;
+    swo:calls c:lab02_shapes.check ;
+    swo:definedIn c:lab02_shapes ;
+    swo:hasDocstring false .
+
+c:lab03_closure.is_business a swo:Function ;
+    swo:definedIn c:lab03_closure ;
+    swo:hasDocstring false .
+
+c:lab03_closure.load a swo:Function ;
+    swo:definedIn c:lab03_closure ;
+    swo:hasDocstring false .
+
+c:lab03_closure.without a swo:Function ;
+    swo:calls c:lab03_closure.closure ;
+    swo:definedIn c:lab03_closure ;
+    swo:hasDocstring false .
+
+c:lab03_dl.not_gh200 a swo:Function ;
+    swo:calls c:lab03_dl.fresh,
+        c:lab03_dl.run ;
+    swo:definedIn c:lab03_dl ;
+    swo:hasDocstring false .
+
+c:lab03_dl.owl2_file a swo:Function ;
+    swo:definedIn c:lab03_dl ;
+    swo:hasDocstring true ;
+    swo:namesFile "pack/saffron-core.ttl" .
+
+c:lab05_n10s.preview a swo:Function ;
+    swo:definedIn c:lab05_n10s ;
+    swo:hasDocstring true .
+
+c:lab05_n10s.q a swo:Function ;
+    swo:definedIn c:lab05_n10s ;
+    swo:hasDocstring false .
+
+c:lab05_n10s.ttl a swo:Function ;
+    swo:definedIn c:lab05_n10s ;
+    swo:hasDocstring false .
+
+c:lab06_refactor a swo:Module ;
+    swo:imports c:neo_common ;
+    swo:runsAtTopLevel c:lab06_refactor.change_status,
+        c:neo_common.load_pack,
+        c:neo_common.q .
+
+c:lab06_refactor.change_status a swo:Function ;
+    swo:calls c:neo_common.q ;
+    swo:definedIn c:lab06_refactor ;
+    swo:hasDocstring false .
+
+c:lab07_tuning.profile a swo:Function ;
+    swo:definedIn c:lab07_tuning ;
+    swo:hasDocstring true .
+
+c:lab07_tuning.serial_search a swo:Function ;
+    swo:calls c:neo_common.q ;
+    swo:definedIn c:lab07_tuning ;
+    swo:hasDocstring false .
+
+c:lab08_graphrag.check a swo:Function ;
+    swo:definedIn c:lab08_graphrag ;
+    swo:hasDocstring true .
+
+c:lab08_graphrag.current a swo:Function ;
+    swo:definedIn c:lab08_graphrag ;
+    swo:hasDocstring true .
+
+c:lab08_graphrag.eligible a swo:Function ;
+    swo:calls c:lab08_graphrag.name ;
+    swo:definedIn c:lab08_graphrag ;
+    swo:hasDocstring true .
+
+c:lab08_graphrag.graph_verdict a swo:Function ;
+    swo:calls c:lab08_graphrag.eligible,
+        c:lab08_graphrag.link,
+        c:lab08_graphrag.name ;
+    swo:definedIn c:lab08_graphrag ;
+    swo:hasDocstring true .
+
+c:lab09_agent a swo:Module ;
+    swo:imports c:llm_common,
+        c:saffron_mcp ;
+    swo:runsAtTopLevel c:lab09_agent.main .
+
+c:lab09_agent.main a swo:Function ;
+    swo:calls c:llm_common.ask ;
+    swo:definedIn c:lab09_agent ;
+    swo:hasDocstring false .
+
+c:lab09_client.main a swo:Function ;
+    swo:calls c:lab09_client.show ;
+    swo:definedIn c:lab09_client ;
+    swo:hasDocstring false .
+
+c:lab09_client.show a swo:Function ;
+    swo:definedIn c:lab09_client ;
+    swo:hasDocstring false .
+
+c:lab11_extract.gold a swo:Function ;
+    swo:definedIn c:lab11_extract ;
+    swo:hasDocstring false .
+
+c:lab11_extract.slug a swo:Function ;
+    swo:definedIn c:lab11_extract ;
+    swo:hasDocstring false .
+
+c:lab11_review.answers a swo:Function ;
+    swo:definedIn c:lab11_review ;
+    swo:hasDocstring false .
+
+c:lab11_review.link a swo:Function ;
+    swo:definedIn c:lab11_review ;
+    swo:hasDocstring false .
+
+c:lab12_compare a swo:Module ;
+    swo:runsAtTopLevel c:lab12_compare.load .
+
+c:lab12_compare.load a swo:Function ;
+    swo:definedIn c:lab12_compare ;
+    swo:hasDocstring false .
+
+c:lab12_harness.fp a swo:Function ;
+    swo:definedIn c:lab12_harness ;
+    swo:hasDocstring false .
+
+c:lab12_harness.tools a swo:Function ;
+    swo:calls c:lab12_harness.record ;
+    swo:definedIn c:lab12_harness ;
+    swo:hasDocstring false .
+
+c:llm_common.llm a swo:Function ;
+    swo:definedIn c:llm_common ;
+    swo:hasDocstring false .
+
+c:neo_common.ttl a swo:Function ;
+    swo:definedIn c:neo_common ;
+    swo:hasDocstring false .
+
+c:saffron_mcp._trial_visit a swo:Function ;
+    swo:calls c:saffron_mcp.short ;
+    swo:definedIn c:saffron_mcp ;
+    swo:hasDocstring false .
+
+c:saffron_mcp.find_eligible_technicians a swo:AgentTool ;
+    swo:calls c:saffron_mcp._check,
+        c:saffron_mcp.label,
+        c:saffron_mcp.short ;
+    swo:definedIn c:saffron_mcp ;
+    swo:hasDocstring true .
+
+c:test_cqs.answer a swo:Function ;
+    swo:definedIn c:test_cqs ;
+    swo:hasDocstring false .
+
+c:lab02_patch a swo:Module ;
+    swo:namesFile "pack/saffron-core.ttl" ;
+    swo:runsAtTopLevel c:lab02_patch.load,
+        c:lab02_patch.show_diff .
+
+c:lab02_shapes.check a swo:Function ;
+    swo:definedIn c:lab02_shapes ;
+    swo:hasDocstring false .
+
+c:lab03_closure.closure a swo:Function ;
+    swo:definedIn c:lab03_closure ;
+    swo:hasDocstring false .
+
+c:lab03_dl.fresh a swo:Function ;
+    swo:calls c:lab03_dl.owl2_file ;
+    swo:definedIn c:lab03_dl ;
+    swo:hasDocstring false .
+
+c:lab03_dl.run a swo:Function ;
+    swo:definedIn c:lab03_dl ;
+    swo:hasDocstring false .
+
+c:lab07_tuning.opnames a swo:Function ;
+    swo:calls c:lab07_tuning.opnames ;
+    swo:definedIn c:lab07_tuning ;
+    swo:hasDocstring false .
+
+c:lab09_client a swo:Module ;
+    swo:imports c:saffron_mcp ;
+    swo:runsAtTopLevel c:lab09_client.main .
+
+c:lab10_hybrid.setup a swo:Function ;
+    swo:calls c:neo_common.load_pack,
+        c:neo_common.q ;
+    swo:defaultsToFile "pack/saffron-core.ttl" ;
+    swo:definedIn c:lab10_hybrid ;
+    swo:hasDocstring true .
+
+c:lab11_extract a swo:Module ;
+    swo:imports c:llm_common ;
+    swo:runsAtTopLevel c:lab11_extract.gold,
+        c:lab11_extract.slug,
+        c:llm_common.ask,
+        c:llm_common.bulletins,
+        c:llm_common.saffron_graph .
+
+c:lab11_review a swo:Module ;
+    swo:imports c:llm_common ;
+    swo:namesFile "pack/saffron-core.ttl" ;
+    swo:runsAtTopLevel c:lab11_review.answers,
+        c:lab11_review.link,
+        c:llm_common.saffron_graph .
+
+c:lab12_harness.record a swo:Function ;
+    swo:definedIn c:lab12_harness ;
+    swo:hasDocstring false .
+
+c:llm_common.tokens a swo:Function ;
+    swo:definedIn c:llm_common ;
+    swo:hasDocstring false .
+
+c:lab02_shapes a swo:Module ;
+    swo:namesFile "pack/saffron-core.ttl" ;
+    swo:runsAtTopLevel c:lab02_shapes.check,
+        c:lab02_shapes.load,
+        c:lab02_shapes.propose .
+
+c:lab05_n10s a swo:Module ;
+    swo:namesFile "pack/saffron-core.ttl" ;
+    swo:runsAtTopLevel c:lab05_n10s.preview,
+        c:lab05_n10s.q,
+        c:lab05_n10s.ttl .
+
+c:lab07_tuning a swo:Module ;
+    swo:imports c:neo_common ;
+    swo:runsAtTopLevel c:lab07_tuning.opnames,
+        c:lab07_tuning.profile,
+        c:lab07_tuning.serial_search,
+        c:neo_common.load_pack,
+        c:neo_common.q .
+
+c:lab08_graphrag.graph_context a swo:Function ;
+    swo:calls c:lab08_graphrag.current,
+        c:lab08_graphrag.link,
+        c:lab08_graphrag.name,
+        c:lab08_graphrag.short ;
+    swo:definedIn c:lab08_graphrag ;
+    swo:hasDocstring false .
+
+c:lab08_graphrag.name a swo:Function ;
+    swo:calls c:lab08_graphrag.short ;
+    swo:definedIn c:lab08_graphrag ;
+    swo:hasDocstring false .
+
+c:lab12_harness a swo:Module ;
+    swo:imports c:lab08_graphrag,
+        c:lab10_hybrid,
+        c:saffron_mcp ;
+    swo:namesFile "pack/saffron-core.ttl" ;
+    swo:runsAtTopLevel c:lab08_graphrag.answer_guarded,
+        c:lab08_graphrag.link,
+        c:lab08_graphrag.short,
+        c:lab10_hybrid.setup,
+        c:lab10_hybrid.wrong_model,
+        c:lab12_harness.fp,
+        c:lab12_harness.record,
+        c:lab12_harness.tools .
+
+c:llm_common.bulletins a swo:Function ;
+    swo:definedIn c:llm_common ;
+    swo:hasDocstring true .
+
+c:llm_common.saffron_graph a swo:Function ;
+    swo:definedIn c:llm_common ;
+    swo:hasDocstring false ;
+    swo:namesFile "pack/saffron-core.ttl" .
+
+c:neo_common.load_pack a swo:Function ;
+    swo:calls c:neo_common.q,
+        c:neo_common.ttl ;
+    swo:defaultsToFile "pack/saffron-core.ttl" ;
+    swo:definedIn c:neo_common ;
+    swo:hasDocstring false .
+
+c:saffron_mcp._check a swo:Function ;
+    swo:calls c:saffron_mcp._trial_visit ;
+    swo:definedIn c:saffron_mcp ;
+    swo:hasDocstring false .
+
+c:test_cqs a swo:Module .
+
+c:lab03_closure a swo:Module ;
+    swo:namesFile "pack/saffron-core.ttl" ;
+    swo:runsAtTopLevel c:lab03_closure.closure,
+        c:lab03_closure.is_business,
+        c:lab03_closure.load,
+        c:lab03_closure.without .
+
+c:lab03_dl a swo:Module ;
+    swo:namesFile "pack/saffron-core.ttl" ;
+    swo:runsAtTopLevel c:lab03_dl.fresh,
+        c:lab03_dl.not_gh200,
+        c:lab03_dl.run .
+
+c:lab08_graphrag.short a swo:Function ;
+    swo:definedIn c:lab08_graphrag ;
+    swo:hasDocstring false .
+
+c:saffron_mcp.label a swo:Function ;
+    swo:calls c:saffron_mcp.short ;
+    swo:definedIn c:saffron_mcp ;
+    swo:hasDocstring false .
+
+c:saffron_mcp.book_visit a swo:AgentTool ;
+    swo:calls c:saffron_mcp._check,
+        c:saffron_mcp.label,
+        c:saffron_mcp.short ;
+    swo:definedIn c:saffron_mcp ;
+    swo:hasDocstring true .
+
+c:saffron_mcp.short a swo:Function ;
+    swo:definedIn c:saffron_mcp ;
+    swo:hasDocstring false .
+
+swo:AgentTool a owl:Class ;
+    rdfs:label "agent tool" ;
+    rdfs:comment "A function exposed to an agent, here through an MCP tool decorator." ;
+    rdfs:subClassOf swo:Function .
+
+c:lab08_graphrag.answer_guarded a swo:Function ;
+    swo:calls c:lab08_graphrag.graph_context,
+        c:lab08_graphrag.graph_verdict,
+        c:llm_common.ask ;
+    swo:definedIn c:lab08_graphrag ;
+    swo:hasDocstring false .
+
+c:llm_common.ask a swo:Function ;
+    swo:calls c:llm_common.llm ;
+    swo:definedIn c:llm_common ;
+    swo:hasDocstring true .
+
+c:neo_common a swo:Module .
+
+c:lab10_hybrid a swo:Module ;
+    swo:imports c:llm_common,
+        c:neo_common ;
+    swo:runsAtTopLevel c:lab10_hybrid.fulltext,
+        c:lab10_hybrid.graph_filter,
+        c:lab10_hybrid.rrf,
+        c:lab10_hybrid.setup,
+        c:lab10_hybrid.vector,
+        c:lab10_hybrid.wrong_model,
+        c:llm_common.bulletins,
+        c:neo_common.q .
+
+c:lab10_hybrid.fulltext a swo:Function ;
+    swo:calls c:neo_common.q ;
+    swo:definedIn c:lab10_hybrid ;
+    swo:hasDocstring false .
+
+c:lab10_hybrid.graph_filter a swo:Function ;
+    swo:calls c:neo_common.q ;
+    swo:definedIn c:lab10_hybrid ;
+    swo:hasDocstring true .
+
+c:lab10_hybrid.rrf a swo:Function ;
+    swo:definedIn c:lab10_hybrid ;
+    swo:hasDocstring true .
+
+c:lab10_hybrid.vector a swo:Function ;
+    swo:calls c:neo_common.q ;
+    swo:definedIn c:lab10_hybrid ;
+    swo:hasDocstring false .
+
+c:lab10_hybrid.wrong_model a swo:Function ;
+    swo:calls c:neo_common.q ;
+    swo:definedIn c:lab10_hybrid ;
+    swo:hasDocstring false .
+
+c:lab08_graphrag.link a swo:Function ;
+    swo:definedIn c:lab08_graphrag ;
+    swo:hasDocstring false .
+
+c:llm_common a swo:Module .
+
+c:neo_common.q a swo:Function ;
+    swo:definedIn c:neo_common ;
+    swo:hasDocstring false .
+
+c:lab08_graphrag a swo:Module ;
+    swo:imports c:llm_common ;
+    swo:runsAtTopLevel c:lab08_graphrag.check,
+        c:lab08_graphrag.graph_context,
+        c:lab08_graphrag.link,
+        c:lab08_graphrag.short,
+        c:llm_common.bulletins,
+        c:llm_common.saffron_graph,
+        c:llm_common.tokens .
+
+c:saffron_mcp a swo:Module ;
+    swo:namesFile "pack/saffron-core.ttl" .
+
+swo:Module a owl:Class ;
+    rdfs:label "module" .
+
+swo:TestCase a owl:Class ;
+    rdfs:label "test case" .
+
+swo:Function a owl:Class ;
+    rdfs:label "function" .
+

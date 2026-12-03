@@ -1,0 +1,30 @@
+1. Paired comparisons from this lab pack's real outputs
+
+Chapter 101: healthcare agent, unguarded vs guarded  (n = 8)
+   unguarded      1/8 =   12%   95% Wilson interval   2% to  47%
+   guarded        8/8 =  100%   95% Wilson interval  68% to 100%
+   discordant pairs: only unguarded right 0, only guarded right 7;  exact McNemar p = 0.0156
+
+Chapter 97 (Lab 10): top 3 free of a superseded or wrong-model bulletin  (n = 12)
+   vector         7/12 =   58%   95% Wilson interval  32% to  81%
+   hybrid+graph   12/12 =  100%   95% Wilson interval  76% to 100%
+   discordant pairs: only vector right 0, only hybrid+graph right 5;  exact McNemar p = 0.0625
+
+Chapter 99 (Lab 12): entity linking, ontology 0.4.0 vs 0.5.0 (the two failures were fixed, nothing regressed)  (n = 6)
+   0.4.0          4/6 =   67%   95% Wilson interval  30% to  90%
+   0.5.0          6/6 =  100%   95% Wilson interval  61% to 100%
+   discordant pairs: only 0.4.0 right 0, only 0.5.0 right 2;  exact McNemar p = 0.5000
+
+2. Zero-failure criteria: the rule of three (0 failures in n -> 95% upper bound about 3/n)
+   0 violations in   20 trials: true rate could still be up to 13.91% (3/n = 15.00%)
+   0 violations in   30 trials: true rate could still be up to  9.50% (3/n = 10.00%)
+   0 violations in  100 trials: true rate could still be up to  2.95% (3/n =  3.00%)
+   0 violations in  300 trials: true rate could still be up to  0.99% (3/n =  1.00%)
+   0 violations in 1000 trials: true rate could still be up to  0.30% (3/n =  0.30%)
+
+3. Can 40 warranty questions show 'accuracy >= 95%'?
+   40/40 correct: 95% interval 91.2% to 100.0%
+   39/40 correct: 95% interval 87.1% to 99.6%
+   38/40 correct: 95% interval 83.5% to 98.6%
+   questions needed to show accuracy is above 90% when it is really 97% (alpha 0.05, power 0.8): n = 76, pass if >= 73 correct
+   ... above 95% when it is really 98%: n = 234, pass if >= 228 correct

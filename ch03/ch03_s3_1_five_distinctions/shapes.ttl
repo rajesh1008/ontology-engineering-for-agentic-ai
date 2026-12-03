@@ -1,0 +1,15 @@
+@prefix sh:   <http://www.w3.org/ns/shacl#> .
+@prefix saf:  <https://example.org/saffron#> .
+@prefix qudt: <http://qudt.org/schema/qudt/> .
+@prefix unit: <http://qudt.org/vocab/unit/> .
+# Field contract for visit quantities (Section 3.1.6): every quantity carries a unit,
+# and each property accepts only the units its contract names.
+saf:VisitShape a sh:NodeShape ; sh:targetClass saf:ServiceVisit ;
+  sh:property [ sh:path ( saf:duration qudt:unit ) ; sh:minCount 1 ; sh:name "unit_missing" ;
+                sh:message "duration has no unit" ] ;
+  sh:property [ sh:path ( saf:duration qudt:unit ) ; sh:in ( unit:MIN unit:HR ) ; sh:name "unit_mismatch" ;
+                sh:message "duration unit is not minutes or hours" ] ;
+  sh:property [ sh:path ( saf:distance qudt:unit ) ; sh:minCount 1 ; sh:name "unit_missing" ;
+                sh:message "distance has no unit" ] ;
+  sh:property [ sh:path ( saf:distance qudt:unit ) ; sh:in ( unit:KiloM ) ; sh:name "unit_mismatch" ;
+                sh:message "distance contract is kilometers" ] .

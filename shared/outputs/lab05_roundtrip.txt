@@ -1,0 +1,6 @@
+export triples about ontology nodes (classes, properties, SKOS) set aside: 318
+import: 1084 triples loaded; export: 1084 triples; source: 1084 triples
+identical after mapping the vocabulary back: 1066; in source only: 18; in export only: 18
+in source only, by predicate: [('<http://purl.org/dc/terms/title>', 16), ('<http://purl.org/dc/terms/replaces>', 1), ('<http://purl.org/dc/terms/isReplacedBy>', 1)]
+in export only, by predicate: [('saf:title', 16), ('saf:replaces', 1), ('saf:isReplacedBy', 1)]
+source literals present in the export with a different datatype: 0

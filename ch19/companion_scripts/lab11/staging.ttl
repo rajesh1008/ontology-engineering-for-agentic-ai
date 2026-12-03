@@ -1,0 +1,159 @@
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix saf: <https://example.org/saffron#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+saf:cand_burner_thermocouple a saf:CandidateTerm ;
+    skos:prefLabel "burner thermocouple"@en ;
+    prov:wasDerivedFrom saf:SB_08 ;
+    prov:wasGeneratedBy saf:extraction_20261128T023713 ;
+    saf:kind "component" ;
+    saf:labelInSource true ;
+    saf:quote "The usual cause on the GH-200 is a worn burner thermocouple, part P-TC-200." ;
+    saf:quoteVerified true ;
+    saf:similarExisting "burner thermocouple" .
+
+saf:cand_certified a saf:CandidateTerm ;
+    skos:prefLabel "certified"@en ;
+    prov:wasDerivedFrom saf:SB_10 ;
+    prov:wasGeneratedBy saf:extraction_20261128T023713 ;
+    saf:kind "symptom" ;
+    saf:labelInSource true ;
+    saf:quote "the technician must also hold a certification for that work type that is valid on the visit date" ;
+    saf:quoteVerified true .
+
+saf:cand_coin a saf:CandidateTerm ;
+    skos:prefLabel "coin"@en ;
+    prov:wasDerivedFrom saf:SB_02 ;
+    prov:wasGeneratedBy saf:extraction_20261128T023713 ;
+    saf:kind "procedure" ;
+    saf:labelInSource true ;
+    saf:quote "A coin or hair clip in the filter behind the lower front panel" ;
+    saf:quoteVerified true .
+
+saf:cand_defrost_heater a saf:CandidateTerm ;
+    skos:prefLabel "defrost heater"@en ;
+    prov:wasDerivedFrom saf:SB_06 ;
+    prov:wasGeneratedBy saf:extraction_20261128T023713 ;
+    saf:kind "procedure" ;
+    saf:labelInSource true ;
+    saf:quote "The defrost heater, part P-DH-520, fails open on some 2025 production batches." ;
+    saf:quoteVerified true ;
+    saf:similarExisting "defrost heater" .
+
+saf:cand_door_lock a saf:CandidateTerm ;
+    skos:prefLabel "door lock"@en ;
+    prov:wasDerivedFrom saf:SB_05 ;
+    prov:wasGeneratedBy saf:extraction_20261128T023713 ;
+    saf:kind "symptom" ;
+    saf:labelInSource true ;
+    saf:quote "door lock did not release at the end of a programme" ;
+    saf:quoteVerified true .
+
+saf:cand_g03 a saf:CandidateTerm ;
+    skos:prefLabel "G03"@en ;
+    prov:wasDerivedFrom saf:SB_12 ;
+    prov:wasGeneratedBy saf:extraction_20261128T023713 ;
+    saf:kind "other" ;
+    saf:labelInSource true ;
+    saf:quote "The OvenChef 60 shares the G03 code with FlameLine hobs, but the oven uses a hot-surface igniter, not a spark igniter." ;
+    saf:quoteVerified true ;
+    saf:similarExisting "g03" .
+
+saf:cand_gold a saf:CandidateTerm ;
+    skos:prefLabel "Gold"@en ;
+    prov:wasDerivedFrom saf:SB_09 ;
+    prov:wasGeneratedBy saf:extraction_20261128T023713 ;
+    saf:kind "symptom" ;
+    saf:labelInSource true ;
+    saf:quote "Gold warranties cover parts and labour for gas interventions on FlameLine hobs and OvenChef ovens while the warranty is active." ;
+    saf:quoteVerified true .
+
+saf:cand_grinding a saf:CandidateTerm ;
+    skos:prefLabel "grinding"@en ;
+    prov:wasDerivedFrom saf:SB_13 ;
+    prov:wasGeneratedBy saf:extraction_20261128T023713 ;
+    saf:kind "symptom" ;
+    saf:labelInSource true ;
+    saf:quote "A grinding noise during draining" ;
+    saf:quoteVerified true .
+
+saf:cand_igniter a saf:CandidateTerm ;
+    skos:prefLabel "Igniter"@en,
+        "igniter"@en ;
+    prov:wasDerivedFrom saf:SB_03,
+        saf:SB_11 ;
+    prov:wasGeneratedBy saf:extraction_20261128T023713 ;
+    saf:kind "component" ;
+    saf:labelInSource true ;
+    saf:quote "spark igniter" ;
+    saf:quoteVerified true .
+
+saf:cand_oil a saf:CandidateTerm ;
+    skos:prefLabel "oil"@en ;
+    prov:wasDerivedFrom saf:SB_15 ;
+    prov:wasGeneratedBy saf:extraction_20261128T023713 ;
+    saf:kind "component" ;
+    saf:labelInSource true ;
+    saf:quote "oil has entered the cooling circuit" ;
+    saf:quoteVerified true .
+
+saf:cand_refrigerant a saf:CandidateTerm ;
+    skos:prefLabel "refrigerant"@en ;
+    prov:wasDerivedFrom saf:SB_04 ;
+    prov:wasGeneratedBy saf:extraction_20261128T023713 ;
+    saf:kind "symptom" ;
+    saf:labelInSource true ;
+    saf:quote "A BreezeMax 1.5T that blows warm air with fault A15 usually has low refrigerant" ;
+    saf:quoteVerified true ;
+    saf:similarExisting "refrigerator" .
+
+saf:cand_refused a saf:CandidateTerm ;
+    skos:prefLabel "refused"@en ;
+    prov:wasDerivedFrom saf:SB_10 ;
+    prov:wasGeneratedBy saf:extraction_20261128T023713 ;
+    saf:kind "symptom" ;
+    saf:labelInSource true ;
+    saf:quote "the booking must be refused with a reason the supervisor can read" ;
+    saf:quoteVerified true .
+
+saf:cand_rinse_aid a saf:CandidateTerm ;
+    skos:prefLabel "rinse aid"@en ;
+    prov:wasDerivedFrom saf:SB_07 ;
+    prov:wasGeneratedBy saf:extraction_20261128T023713 ;
+    saf:kind "symptom" ;
+    saf:labelInSource true ;
+    saf:quote "If they do and the problem continues, check the drying fan, part P-DF-12, which can seize after long periods without use." ;
+    saf:quoteVerified true .
+
+saf:cand_sealed_system a saf:CandidateTerm ;
+    skos:prefLabel "sealed-system"@en ;
+    prov:wasDerivedFrom saf:SB_01 ;
+    prov:wasGeneratedBy saf:extraction_20261128T023713 ;
+    saf:kind "other" ;
+    saf:labelInSource true ;
+    saf:quote "Do not recharge refrigerant on this model during a warranty visit; a sealed-system repair needs a separate approval." ;
+    saf:quoteVerified true .
+
+saf:cand_standard a saf:CandidateTerm ;
+    skos:prefLabel "Standard"@en ;
+    prov:wasDerivedFrom saf:SB_09 ;
+    prov:wasGeneratedBy saf:extraction_20261128T023713 ;
+    saf:kind "symptom" ;
+    saf:labelInSource true ;
+    saf:quote "Standard warranties cover general repair only; gas interventions under a Standard warranty are chargeable and need the customer's written consent before the visit is booked." ;
+    saf:quoteVerified true .
+
+saf:cand_supervisor a saf:CandidateTerm ;
+    skos:prefLabel "supervisor"@en ;
+    prov:wasDerivedFrom saf:SB_10 ;
+    prov:wasGeneratedBy saf:extraction_20261128T023713 ;
+    saf:kind "symptom" ;
+    saf:labelInSource true ;
+    saf:quote "never silently reassigned" ;
+    saf:quoteVerified true .
+
+saf:extraction_20261128T023713 a prov:Activity ;
+    prov:used "qwen2.5-1.5b-instruct-q4_k_m.gguf" ;
+    saf:promptHash "372309afb0" .
+

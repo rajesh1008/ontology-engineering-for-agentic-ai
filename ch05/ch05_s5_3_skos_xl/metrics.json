@@ -1,0 +1,34 @@
+{
+  "part_a": {
+    "res_alt": [
+      "F12"
+    ],
+    "res_typo": [
+      "F12"
+    ],
+    "res_hi": [
+      "F12"
+    ],
+    "gate_code": "ok",
+    "gate_label": "label_sent_as_notation",
+    "gate_para": "notation_not_in_scheme"
+  },
+  "part_b": {
+    "raw_pref": 0,
+    "after_pref": 2,
+    "approver": [
+      "ServiceSteward"
+    ]
+  },
+  "part_c": {
+    "clean_conforms": true,
+    "bad_conforms": false,
+    "s14": true,
+    "s13": true,
+    "s27": true
+  },
+  "part_d": {
+    "exact_2hop": true,
+    "close_2hop": false
+  }
+}

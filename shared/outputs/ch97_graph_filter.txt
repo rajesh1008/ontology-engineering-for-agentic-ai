@@ -1,0 +1,46 @@
+ch97_graph_filter — official graph filter in rdflib, no Neo4j
+pack triples: 1382
+official serials in pack: 31
+  bind 'FL-2291': UNKNOWN_SERIAL
+  bind 'FL340-2291': FOUND unit_FL_2291
+  bind 'SN-441': FOUND unit_SN_441
+  bind 'AW9-4410': UNKNOWN_SERIAL
+bulletins: 16; model-free (no appliesToModel): ['SB-10', 'SB-14']
+superseded: ['SB-03']; isReplacedBy edges: 1
+  SB-03 -isReplacedBy-> SB-11
+
+parsed Lab 10 recorded lists: 12 questions from lab10_hybrid.txt
+
+Portable filter applied to recorded hybrid lists, vs recorded hybrid+graph:
+  [SB-15] serial=FL340-2291 hybrid=['SB-15', 'SB-01', 'SB-04'] neo=['SB-15', 'SB-01'] rdflib=['SB-15', 'SB-01'] AGREE
+  [SB-06] serial=None hybrid=['SB-06', 'SB-15', 'SB-01'] neo=['SB-06', 'SB-15', 'SB-01'] rdflib=['SB-06', 'SB-15', 'SB-01'] AGREE
+  [SB-02] serial=AW7-9159 hybrid=['SB-13', 'SB-05', 'SB-01'] neo=['SB-05', 'SB-02', 'SB-14'] rdflib=['SB-05'] DISAGREE
+  [SB-13] serial=AW9-7737 hybrid=['SB-13', 'SB-05', 'SB-01'] neo=['SB-13', 'SB-05', 'SB-02'] rdflib=['SB-13', 'SB-05'] DISAGREE
+  [SB-11] serial=SN-441 hybrid=['SB-12', 'SB-11', 'SB-01'] neo=['SB-11', 'SB-08', 'SB-14'] rdflib=['SB-11'] DISAGREE
+  [SB-12] serial=None hybrid=['SB-12', 'SB-01', 'SB-05'] neo=['SB-12', 'SB-01', 'SB-05'] rdflib=['SB-12', 'SB-01', 'SB-05'] AGREE
+  [SB-04] serial=None hybrid=['SB-04', 'SB-01', 'SB-06'] neo=['SB-04', 'SB-01', 'SB-06'] rdflib=['SB-04', 'SB-01', 'SB-06'] AGREE
+  [SB-07] serial=None hybrid=['SB-07', 'SB-05', 'SB-02'] neo=['SB-07', 'SB-05', 'SB-02'] rdflib=['SB-07', 'SB-05', 'SB-02'] AGREE
+  [SB-05] serial=None hybrid=['SB-05', 'SB-01', 'SB-15'] neo=['SB-05', 'SB-01', 'SB-15'] rdflib=['SB-05', 'SB-01', 'SB-15'] AGREE
+  [SB-08] serial=SN-441 hybrid=['SB-08', 'SB-09', 'SB-07'] neo=['SB-08', 'SB-09', 'SB-10'] rdflib=['SB-08', 'SB-09'] DISAGREE
+  [SB-01] serial=FL340-2291 hybrid=['SB-01', 'SB-15', 'SB-05'] neo=['SB-01', 'SB-15', 'SB-16'] rdflib=['SB-01', 'SB-15'] DISAGREE
+  [SB-09] serial=None hybrid=['SB-09', 'SB-10', 'SB-08'] neo=['SB-09', 'SB-10', 'SB-08'] rdflib=['SB-09', 'SB-10', 'SB-08'] AGREE
+agreement: 7/12
+  disagree detail: want=SB-02 serial=AW7-9159 hybrid=['SB-13', 'SB-05', 'SB-01'] neo=['SB-05', 'SB-02', 'SB-14'] rdflib=['SB-05']
+  disagree detail: want=SB-13 serial=AW9-7737 hybrid=['SB-13', 'SB-05', 'SB-01'] neo=['SB-13', 'SB-05', 'SB-02'] rdflib=['SB-13', 'SB-05']
+  disagree detail: want=SB-11 serial=SN-441 hybrid=['SB-12', 'SB-11', 'SB-01'] neo=['SB-11', 'SB-08', 'SB-14'] rdflib=['SB-11']
+  disagree detail: want=SB-08 serial=SN-441 hybrid=['SB-08', 'SB-09', 'SB-07'] neo=['SB-08', 'SB-09', 'SB-10'] rdflib=['SB-08', 'SB-09']
+  disagree detail: want=SB-01 serial=FL340-2291 hybrid=['SB-01', 'SB-15', 'SB-05'] neo=['SB-01', 'SB-15', 'SB-16'] rdflib=['SB-01', 'SB-15']
+
+bad@3 on recorded lists, and after the portable official filter:
+method           bad@3 raw bad@3 after filter  notes
+vector                   5                  0  unknown-serial refusals=0
+fulltext                 5                  0  unknown-serial refusals=0
+hybrid                   6                  0  unknown-serial refusals=0
+hybrid+graph             0   (recorded Neo4j)
+
+Teaching-string probe (not a Lab 10 question): bind FL-2291, used in earlier teaching chapters
+  UNKNOWN_SERIAL FL-2291: refusing to answer without the model filter
+  official pack serial for the FrostLine 340 teaching unit is FL340-2291 (unit_FL_2291)
+
+Unknown serial already used in Lab 10, confirmed in rdflib:
+  UNKNOWN_SERIAL AW9-4410: refusing to answer without the model filter

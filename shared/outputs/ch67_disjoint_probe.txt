@@ -1,0 +1,8 @@
+P0 pack as shipped: consistent
+of 75 unrelated pairs, 35 are already stated or entailed by the pack; 40 are new candidates
+exhaustive probe: 13 classes, 40 new candidate pairs tried one at a time in 23s; inconsistent: 0
+types added by domain/range/subclass reasoning: 35
+   Party: 33
+   Customer: 1
+   Warranty: 1
+   sample of added Customer/Technician/Appliance/Warranty types: [('cust_anita', 'Customer'), ('xw_5530', 'Warranty')]

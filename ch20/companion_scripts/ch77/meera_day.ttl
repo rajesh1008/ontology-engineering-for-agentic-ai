@@ -1,0 +1,21 @@
+# A fictional working day for Meera Joshi (Saffron is fictional), as a semantic trajectory:
+# fixes (place + time), ordered by tr:hasNext, with a segment annotation between each pair.
+@prefix tr:  <https://example.org/trajectory#> .
+@prefix saf: <https://example.org/saffron#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+tr:day_meera_2026_11_27 a tr:SemanticTrajectory ; tr:ofObject saf:tech_meera ; tr:startsWith tr:f1 .
+tr:f1 a tr:Fix ; tr:at "depot-pune" ;          tr:time "2026-11-27T08:30:00"^^xsd:dateTime ; tr:hasNext tr:f2 .
+tr:f2 a tr:Fix ; tr:at "site-cust_anita" ;     tr:time "2026-11-27T09:20:00"^^xsd:dateTime ; tr:hasNext tr:f3 .
+tr:f3 a tr:Fix ; tr:at "site-cust_anita" ;     tr:time "2026-11-27T10:35:00"^^xsd:dateTime ; tr:hasNext tr:f4 .
+tr:f4 a tr:Fix ; tr:at "parts-hub-hadapsar" ;  tr:time "2026-11-27T11:25:00"^^xsd:dateTime ; tr:hasNext tr:f5 .
+tr:f5 a tr:Fix ; tr:at "parts-hub-hadapsar" ;  tr:time "2026-11-27T12:05:00"^^xsd:dateTime ; tr:hasNext tr:f6 .
+tr:f6 a tr:Fix ; tr:at "site-cust_asha" ;      tr:time "2026-11-27T13:10:00"^^xsd:dateTime ; tr:hasNext tr:f7 .
+tr:f7 a tr:Fix ; tr:at "site-cust_asha" ;      tr:time "2026-11-27T14:30:00"^^xsd:dateTime ; tr:hasNext tr:f8 .
+tr:f8 a tr:Fix ; tr:at "depot-pune" ;          tr:time "2026-11-27T15:05:00"^^xsd:dateTime .
+tr:s1 a tr:Segment ; tr:from tr:f1 ; tr:to tr:f2 ; tr:activity "travel" .
+tr:s2 a tr:Segment ; tr:from tr:f2 ; tr:to tr:f3 ; tr:activity "on-site" .
+tr:s3 a tr:Segment ; tr:from tr:f3 ; tr:to tr:f4 ; tr:activity "travel" .
+tr:s4 a tr:Segment ; tr:from tr:f4 ; tr:to tr:f5 ; tr:activity "waiting-for-part" .
+tr:s5 a tr:Segment ; tr:from tr:f5 ; tr:to tr:f6 ; tr:activity "travel" .
+tr:s6 a tr:Segment ; tr:from tr:f6 ; tr:to tr:f7 ; tr:activity "on-site" .
+tr:s7 a tr:Segment ; tr:from tr:f7 ; tr:to tr:f8 ; tr:activity "travel" .

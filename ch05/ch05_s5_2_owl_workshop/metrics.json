@@ -1,0 +1,35 @@
+{
+  "part_a": {
+    "chain_derived": true,
+    "open_derived": true,
+    "nonsimple_rejected": true,
+    "nonsimple_msg": "Non-simple property '<https://example.org/saffron#concernsModel>' or its inverse appears in the cardinality restriction 'ObjectMaxCardinality(1 <https://example.org/saffron#concernsModel> owl:Thing)'."
+  },
+  "part_b": {
+    "key_merged_to_fridge": true,
+    "key_with_diff_inconsistent": true,
+    "shacl_unique_conforms": false
+  },
+  "part_c": {
+    "empty_satisfies_only": true,
+    "empty_satisfies_closed": false,
+    "enum_4th_no_diff_consistent": true,
+    "enum_4th_with_diff_inconsistent": true
+  },
+  "part_d": {
+    "unsat_justification_axioms": [
+      "saf:Appliance DisjointWith saf:Party",
+      "saf:BadCombinedEntity EquivalentTo saf:Appliance and saf:Technician",
+      "saf:Technician SubClassOf saf:Party"
+    ],
+    "incons_justification_axioms": [
+      "saf:Appliance DisjointWith saf:Party",
+      "saf:Fridge SubClassOf saf:Appliance",
+      "saf:GasCertifiedTech SubClassOf saf:Technician",
+      "saf:Technician SubClassOf saf:Party",
+      "saf:tech_ravi Type saf:Fridge",
+      "saf:tech_ravi Type saf:GasCertifiedTech"
+    ],
+    "post_repair_consistent": true
+  }
+}

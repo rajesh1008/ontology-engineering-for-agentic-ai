@@ -1,0 +1,41 @@
+Loaded 132 triples (as of 2026-11-28)
+
+A. Blast radius: what is affected if ledger-db degrades? (transitive dependsOn, read backwards)
+  checkout-service   incidents on record: 2
+  payments-api       incidents on record: 0
+
+B. Incidents are not problems
+  'Things that went wrong' if both classes are lumped together: 4
+  Problem PRB_12 explains 2 incident(s): payments-api exhausts its ledger-db connection pool
+  Incident INC_903 has no problem record yet: Notifications delayed by 20 min
+
+C. Who should take MR-311? (competency question from the maintenance ontology)
+  score = 2 x needed technologies known (of 2) + 1 x activity + 1 per change on payments-api + 0.5 per change on a direct dependant
+   6.0  Bea Lindqvist  tech 2/2  activity 1  changes here 1  on dependants 0
+   4.0  Anil Kapoor    tech 1/2  activity 1  changes here 0  on dependants 2
+   1.5  Chen Wei       tech 0/2  activity 1  changes here 0  on dependants 1
+   0.0  Dana Okafor    tech 0/2  activity 0  changes here 0  on dependants 0
+   0.0  Erin Walsh     tech 0/2  activity 0  changes here 0  on dependants 0
+  Proposed assignee on the ticket: Chen Wei
+
+D. Overdue work: a query that reads the method level and the endeavour level together
+  task_101  ChangeReview    done 1 d (limit 2)  Bea Lindqvist  -> ok
+  task_102  ChangeReview    done 6 d (limit 2)  Chen Wei  -> OVERDUE
+  task_103  IncidentReview  open 8 d (limit 5)  Anil Kapoor  -> OVERDUE
+
+E. Two ways to state 'every maintainer knows at least one technology'
+  OWL axiom + OWL RL reasoner: 265 triples inferred; Erin's technologies afterwards: []; no error raised
+  SHACL shapes: conforms = False
+    Focus Node: nl:erin
+    Message: Maintainer has no recorded maintenance activity.
+    Focus Node: nl:erin
+    Message: Maintainer has no recorded technology.
+    Focus Node: nl:MR_311
+    Message: Proposed assignee does not know a technology the request needs: https://example.org/northline#Java
+    Focus Node: nl:MR_311
+    Message: Proposed assignee does not know a technology the request needs: https://example.org/northline#PostgreSQL
+
+F. The same estate as a property graph, with facts on the edges (Neo4j; database cleared first)
+  checkout-service dependencies on 2026-11-05: ledger-db (2300 ms), payments-api (800 ms), user-service (300 ms), users-db (800 ms)
+  checkout-service dependencies on 2026-11-28: ledger-db (2300 ms), payment-events (1000 ms), payments-api (800 ms), user-service (300 ms), users-db (800 ms)
+  edges loaded: 6

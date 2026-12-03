@@ -1,0 +1,6 @@
+import_iri,local_file,sha256
+https://example.org/task-scheduling/1.0.0,task_scheduling.ttl,a4a943a19e769b94fd48fe70804da8bbb555c2931fa326763cde7e84fa03f63a
+https://example.org/saffron-domain,../ch03_s3_2_ontoclean_review/revised_model.ttl,
+http://www.w3.org/ns/prov-o-20130430,vendor/prov-o.ttl,7d203989f67b38bca572253942acc5a1bf24ce3ccfece16f072dcb4be2b79a96
+http://www.w3.org/ns/prov-o,vendor/prov-o.ttl,
+http://www.w3.org/2004/02/skos/core,vendor/skos.rdf,e79633b8d0564816cee8a99f5c9acf9a0e6fc7257c7209acd684ecad53a89dd6

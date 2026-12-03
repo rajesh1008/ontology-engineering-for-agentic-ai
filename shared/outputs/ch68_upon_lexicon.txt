@@ -1,0 +1,6 @@
+application lexicon: 169 words from 40 desk utterances + 4 CQs
+domain lexicon: 94 words from 68 classes, properties and concepts
+reference lexicon (both): 41 -> ['address', 'appliance', 'apply', 'attend', 'bulletin', 'burner', 'certified', 'city', 'cover', 'covered', 'customer', 'date', 'dishwasher', 'door', 'extended', 'fault', 'fridge', 'gas', 'hob', 'ignite', 'intervention', 'model', 'open', 'oven', 'part', 'plan', 'repair', 'replaced', 'require', 'serve', 'service', 'smell', 'spark', 'technician', 'ticket', 'type', 'visit', 'warm', 'warranty', 'water', 'work']
+reference glossary (reference words on a defined term): 14 -> ['appliance', 'bulletin', 'city', 'customer', 'extended', 'gas', 'intervention', 'model', 'part', 'service', 'technician', 'ticket', 'visit', 'warranty']
+application-only words: 128; most frequent: [('someone', 4), ('gold', 3), ('igniter', 3), ('book', 3), ('pay', 3), ('engineer', 3), ('light', 2), ('fan', 2), ('labour', 2), ('display', 2), ('please', 2), ('week', 2), ('standard', 2), ('won', 2), ('lit', 2), ('knob', 2), ('check', 2), ('free', 2)]
+domain-only words never used at the desk: 53 e.g. ['air', 'assigned', 'back', 'blocked', 'blowing', 'build', 'category', 'certification', 'concern', 'conditioner', 'cooking', 'cooktop', 'cooling', 'dish']

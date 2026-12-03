@@ -1,0 +1,58 @@
+Row-by-row evidence check (each line must appear verbatim in the named output file)
+
+  Identity, not a name
+     PASS  Meridian        ch105  ch105_meridian.txt: '1. customer is not an accepted customer identifier'
+     PASS  Investigations  ch107  ch107_desk.txt: 'accepted identity link: False'
+     PASS  Saffron         ch106  ch106_pedigree.txt: '-> refused'
+
+  Eligibility and official cover, not a brochure
+     PASS  Meridian        ch105  ch105_meridian.txt: '3. no current Gold eligibility for this customer today (unknown is not yes)'
+
+  Consent and purpose, not a tone
+     PASS  Meridian        ch105  ch105_meridian.txt: '2. no current marketing consent for this customer today'
+     PASS  Harbour Clinic  ch101  ch101_agent.txt: 'no role, care relationship or consent gives'
+     PASS  Saffron         ch111  ch111_fetch_bulletin.txt: "purpose 'marketing' is not granted for bulletins"
+
+  Traceability as pedigree, not a similar shipment
+     PASS  Saffron         ch106  ch106_pedigree.txt: '-> uncertified_document'
+
+  Evidence, decision and justification, not a fluent brief
+     PASS  Investigations  ch107  ch107_desk.txt: 'completeness     3/5 competency questions answered'
+     PASS  Meridian        ch112  ch112_accountability.txt: 'a write with no approving human role'
+
+  Event, role and time, not a flag on a node
+     PASS  Meridian        ch105  ch105_meridian.txt: 'eligible 15 Jun? True'
+     PASS  Saffron         ch106  ch106_pedigree.txt: 'as_of=2026-10-10'
+
+  Capability before action, not a prompt request
+     PASS  Meridian        ch105  ch105_meridian.txt: 'nominate: no verification step recorded'
+     PASS  Saffron         ch111  ch111_fetch_bulletin.txt: 'raw paths are not accepted'
+     PASS  Saffron         ch113  ch113_restore.txt: 'parameterised query returned 0 customers'
+
+  Retrieval as a cited passage, not as a record
+     PASS  Saffron         ch97   lab10_hybrid.txt: 'hybrid+graph  hit@1=11  hit@3=12  MRR=0.96  bad@3=0'
+     PASS  Investigations  ch107  ch107_desk.txt: 'm4  case K207  marking restricted'
+     PASS  Saffron         ch95   lab08_graphrag.txt: "OVERRIDDEN (model said 'yes'"
+     PASS  Harbour Clinic  ch100  ch100_obir.txt: 'combined+negation'
+
+  Memory with time and rights, not a transcript
+     PASS  Saffron         ch113  ch113_restore.txt: 'PASS  C3 erased email for Asha stays erased'
+     PASS  Meridian        ch112  ch112_accountability.txt: 'purge or justify'
+
+  Community or structure graphs for retrieval, not a second master
+     NO EVIDENCE: taught in prose only; no lab in this part demonstrates it
+
+Grid (chapter whose lab demonstrates the row, per desk):
+                                                             Harbour Clinic Investigations       Meridian        Saffron
+  Identity, not a name                                                    -            107            105            106
+  Eligibility and official cover, not a brochure                          -              -            105              -
+  Consent and purpose, not a tone                                       101              -            105            111
+  Traceability as pedigree, not a similar shipment                        -              -              -            106
+  Evidence, decision and justification, not a fluent brief                -            107            112              -
+  Event, role and time, not a flag on a node                              -              -            105            106
+  Capability before action, not a prompt request                          -              -            105        111,113
+  Retrieval as a cited passage, not as a record                         100            107              -          97,95
+  Memory with time and rights, not a transcript                           -              -            112            113
+  Community or structure graphs for retrieval, not a second               -              -              -              -
+
+rows with lab evidence: 9/10; all evidence lines found: True

@@ -1,0 +1,34 @@
+schema.org file: 17515 triples, 939 types, 1538 properties (option 1, import all, brings all of it)
+
+1. Candidate types for each Saffron class (by name)
+   saf:Appliance          exact: -   partial: []
+   saf:Certification      exact: ['Certification']   partial: ['CertificationStatusEnumeration']
+   saf:City               exact: ['City']   partial: ['CityHall']
+   saf:Customer           exact: -   partial: []
+   saf:ExtendedWarranty   exact: -   partial: ['WarrantyScope', 'WarrantyPromise']
+   saf:Part               exact: -   partial: []
+   saf:Party              exact: -   partial: ['PoliticalParty']
+   saf:ProductModel       exact: ['ProductModel']   partial: ['3DModel', 'Product', 'ProductGroup', 'FinancialProduct']
+   saf:ServiceBulletin    exact: -   partial: ['Service', 'FoodService', 'TaxiService', 'LegalService']
+   saf:ServiceTicket      exact: -   partial: ['Ticket', 'Service', 'FoodService', 'TaxiService']
+   saf:ServiceVisit       exact: -   partial: ['Service', 'FoodService', 'TaxiService', 'LegalService']
+   saf:Technician         exact: -   partial: []
+   saf:Warranty           exact: -   partial: ['WarrantyScope', 'WarrantyPromise']
+
+2. Read before reusing: what the candidates actually say
+   schema:WarrantyPromise: A structured value representing the duration and scope of services that will be provided to a customer free of charge in case of a defect or malfuncti
+   schema:Certification: A Certification is an official and authoritative statement about a subject, for example a product, service, person, or organization. A certification i
+   schema:ProductModel: A datasheet or vendor specification of a product (in the sense of a prototypical description).
+   schema:IndividualProduct: A single, identifiable product instance (e.g. a laptop with a particular serial number).
+   schema:Person: A person (alive, dead, undead, or fictional).
+   schema:serialNumber       domainIncludes ['Demand', 'IndividualProduct', 'Offer']  rangeIncludes ['Text']
+   schema:warranty           domainIncludes ['Demand', 'Offer']  rangeIncludes ['WarrantyPromise']
+   schema:durationOfWarranty domainIncludes ['WarrantyPromise']  rangeIncludes ['QuantitativeValue']
+   schema:warrantyScope      domainIncludes ['WarrantyPromise']  rangeIncludes ['WarrantyScope']
+   schema:isVariantOf        domainIncludes ['Product', 'ProductModel']  rangeIncludes ['ProductGroup', 'ProductModel']
+   schema:model              domainIncludes ['Product']  rangeIncludes ['ProductModel', 'Text']
+
+3. Check the chapter's own reuse decision: saf:Customer rdfs:subClassOf schema:Person
+   saf:Customer: 'A party who has bought at least one Saffron appliance.'  (subclass of saf:Party: 'A person or organisation that Saffron deals with.')
+   schema:Person and schema:Organization share a superclass other than Thing? none
+   properties whose rangeIncludes has both Person and Organization (schema.org's own 'party' pattern): 57, e.g. ['acquiredFrom', 'agent', 'attendee', 'attendees', 'author', 'authorizedRepresentative']

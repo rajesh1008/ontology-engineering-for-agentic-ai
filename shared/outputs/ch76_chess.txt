@@ -1,0 +1,20 @@
+dump graph: 16 triples; pattern graph: 505 triples; half-moves: [33, 45]
+
+CQ: Who played whom, with which colour?
+  dump    : [('Morphy, Paul', 'Duke Karl / Count Isouard'), ('Anderssen, Adolf', 'Kieseritzky, Lionel')]
+  pattern : [('game1', 'Morphy, Paul', 'Duke Karl & Count Isouard'), ('game2', 'Anderssen, Adolf', 'Kieseritzky, Lionel')]
+CQ: What was Black's first move in the C41 game?
+  dump    : [('1. e4 e5 2. Nf3 d6 3. d4 Bg4 4. dxe5 Bxf3 5. Qxf...',)]
+  pattern : [('e5',)]
+CQ: Which half-moves captured and gave check?
+  dump    : (no query possible without parsing the movetext string)
+  pattern : [('game1', '21', 'Bxb5+'), ('game1', '29', 'Bxd7+'), ('game2', '38', 'Qxa1+'), ('game2', '41', 'Nxg7+')]
+CQ: Which games did Count Isouard play, and with which colour?
+  dump    : []
+  pattern : [('game1', 'BlackRole')]
+CQ: What nationality was White in the C33 game?  (outside PGN: a hook, not a deliverable)
+  dump    : (no query possible without parsing the movetext string)
+  pattern : []
+
+SHACL on the pattern graph: does not conform
+   game1_black - A role is performed by exactly one agent.

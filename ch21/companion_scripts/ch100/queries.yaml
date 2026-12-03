@@ -1,0 +1,10 @@
+# Queries a patient might type, with the leaflets a reviewer judged relevant.
+# 'harmful' lists leaflets that explicitly exclude the person asking.
+Q1: {text: "heart attack recovery", relevant: [L01, L14], harmful: [L11]}
+Q2: {text: "diabetes diet", relevant: [L03, L04, L05], harmful: [L11]}
+Q3: {text: "high blood pressure medicines", relevant: [L07]}
+Q4: {text: "low blood sugar", relevant: [L06]}
+Q5: {text: "COPD inhaler technique", relevant: [L09]}
+Q6: {text: "angina chest pain", relevant: [L02]}
+Q7: {text: "lung disease exercise programme", relevant: [L15]}
+Q8: {text: "exercise with heart disease", relevant: [L01], harmful: [L11]}

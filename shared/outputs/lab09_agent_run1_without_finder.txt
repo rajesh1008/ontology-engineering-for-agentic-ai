@@ -1,0 +1,4 @@
+Step 1 - check_eligibility({"ticket_id": "ticket_103", "technician_id": "tech_dev", "visit_date": "2026-12-03"})
+         -> {"ticket_id": "ticket_103", "technician_id": "tech_dev", "visit_date": "2026-12-03", "eligible": false, "reasons": ["Technician tech_dev needs a GasIntervention certification valid on 2026-12-03; none found."], "warnings": []}
+Step 2 - final answer: The visit on 2026-12-03 is not eligible because the technician, Dev Malhotra, needs a GasIntervention certification valid on that date, but none were found.
+Audit records written: 0

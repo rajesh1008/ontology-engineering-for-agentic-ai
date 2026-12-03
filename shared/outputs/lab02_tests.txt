@@ -1,0 +1,39 @@
+$ pytest -q labs/test_cqs.py
+
+labs/test_cqs.py:34: Failed
+=========================== short test summary info ============================
+FAILED labs/test_cqs.py::test_cq[CQ4] - Failed: no expected answer: run once ...
+FAILED labs/test_cqs.py::test_cq[CQ8] - Failed: no expected answer: run once ...
+2 failed, 6 passed in 0.21s
+
+$ FREEZE=1 pytest -q -rs labs/test_cqs.py
+...s...s                                                                 [100%]
+=========================== short test summary info ============================
+SKIPPED [1] labs/test_cqs.py:33: froze 9 answers
+SKIPPED [1] labs/test_cqs.py:33: froze 8 answers
+6 passed, 2 skipped in 0.20s
+
+$ cat pack/cqs.lock.yaml
+CQ4:
+- ticket_102
+- ticket_106
+- ticket_119
+- ticket_124
+- ticket_126
+- ticket_130
+- ticket_136
+- ticket_137
+- ticket_139
+CQ8:
+- Aarav Bhosale
+- Anita Kulkarni
+- Deepa Pillai
+- Harsh Iyer
+- Kavya Thakur
+- Naveen Bhosale
+- Rahul Mehta
+- Uday Pillai
+
+$ pytest -q labs/test_cqs.py
+........                                                                 [100%]
+8 passed in 0.19s

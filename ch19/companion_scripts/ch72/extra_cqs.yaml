@@ -1,0 +1,22 @@
+# Three competency questions written to kill the survivors of labs/ch72_mutation.py (fictional Saffron data).
+cqs:
+  - id: CQ9
+    question: Who holds a gas certification on the first and on the last day of its validity (boundaries 2026-01-15 and 2026-11-01)?
+    sparql: |
+      SELECT (CONCAT(?name, " ", STR(?d)) AS ?row) WHERE {
+        VALUES ?d { "2026-01-15"^^xsd:date "2026-11-01"^^xsd:date }
+        ?c a saf:Certification ; saf:scope saf:GasIntervention ; saf:holder ?t ; saf:validFrom ?f ; saf:validUntil ?u .
+        FILTER(?f <= ?d && ?u >= ?d) ?t saf:name ?name } 
+  - id: CQ10
+    question: For each visit, which ticket it attended, which technician, on what date, on what date, and what part was replaced?
+    sparql: |
+      SELECT (CONCAT(STRAFTER(STR(?t), "#"), " ", ?name, " ", STR(?d), " ", COALESCE(STRAFTER(STR(?p), "#"), "-")) AS ?row) WHERE {
+        ?v a saf:ServiceVisit ; saf:attends ?t ; saf:assignedTo ?tech ; saf:visitDate ?d . ?tech a saf:Technician ; saf:name ?name .
+        OPTIONAL { ?v saf:replacedPart ?p } }
+  - id: CQ11
+    question: Which open tickets on a gas hob need gas work, with their fault and the appliance's purchase date?
+    sparql: |
+      SELECT (CONCAT(STRAFTER(STR(?t), "#"), " ", STRAFTER(STR(?f), "#"), " ", STR(?pd)) AS ?row) WHERE {
+        ?t a saf:ServiceTicket ; saf:status "open" ; saf:requiresWorkType saf:GasIntervention ; saf:hasFault ?f ; saf:concerns ?a .
+        ?a a saf:Appliance ; saf:purchaseDate ?pd ; saf:ofModel ?m . ?m a saf:ProductModel ; saf:hasCategory saf:GasHob .
+        ?c a saf:Customer ; saf:owns ?a . }

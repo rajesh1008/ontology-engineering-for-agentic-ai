@@ -1,0 +1,30 @@
+1. Measure Saffron 0.5.0 against the profile
+   before patch: 0 of 13 classes meet the minimal set
+   label              missing on  0 of 13
+   definition         missing on  0 of 13
+   definition source  missing on 13 of 13
+   status             missing on 13 of 13
+   status date        missing on 13 of 13
+   steward            missing on 13 of 13
+
+2. After labs/ch85/metadata-patch.ttl (three terms)
+   after patch: 3 of 13 classes meet the minimal set
+   label              missing on  0 of 13
+   definition         missing on  0 of 13
+   definition source  missing on 10 of 13
+   status             missing on 10 of 13
+   status date        missing on 10 of 13
+   steward            missing on 10 of 13
+   complete: ['Certification', 'ExtendedWarranty', 'Warranty']
+
+3. Generated documentation (labs/ch85/glossary.md), never hand-written
+   | Term | Definition | Source | Status | Steward |
+   |---|---|---|---|---|
+   | Certification | A dated record that a technician may perform one kind of work, issued by a named body. | Saffron Technician Handbook v7, glossary | approved 2026-06-02 
+   | Extended warranty | A paid warranty that starts when the standard warranty ends. | Sales FAQ page 'Extend your cover' (marketing copy) | proposed 2026-11-20 | Warranty 
+   | Warranty | A promise to repair an appliance free of charge between two dates. | Saffron Policy P-22 Consumer Warranty, section 2 (2025 edition) | approved 2026-09-14 | 
+
+4. The agent's define() tool reads pedigree, not just the definition
+   Warranty: A promise to repair an appliance free of charge between two dates. [approved 2026-09-14; source: Saffron Policy P-22 Consumer Warranty, section 2 (2025 edition); steward: Warranty Manager, Pune]
+   Extended warranty: there is no approved definition yet. A proposed wording exists ('A paid warranty that starts when the standard warranty ends.') from Sales FAQ page 'Extend your cover' (marketing copy); open issue: Legal has not reviewed. Marketing says 'starts when the standard warranty ends'; P-22 allows overlap for gas hobs. Ask Warranty Manager, Pune.
+   Service visit: definition 'A booked appointment where a technician attends one ticket.' has no recorded status or source; treat as unofficial.

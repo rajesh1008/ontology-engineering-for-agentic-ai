@@ -1,0 +1,15 @@
+@prefix saf:  <https://example.org/saffron#> .
+@prefix owl:  <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix dct:  <http://purl.org/dc/terms/> .
+
+<https://example.org/saffron-mod/warranty>
+    a owl:Ontology ;
+    owl:versionIRI <https://example.org/saffron-mod/warranty/1.0.0> ;
+    owl:imports <https://example.org/saffron-mod/kernel/1.0.0> ;
+    dct:license <https://creativecommons.org/licenses/by/4.0/> .
+
+saf:Warranty a owl:Class ; rdfs:subClassOf saf:Agreement .
+saf:InForceWarranty a owl:Class ; rdfs:subClassOf saf:Warranty .
+saf:ExpiredWarranty a owl:Class ; rdfs:subClassOf saf:Warranty .
+saf:InForceWarranty owl:disjointWith saf:ExpiredWarranty .

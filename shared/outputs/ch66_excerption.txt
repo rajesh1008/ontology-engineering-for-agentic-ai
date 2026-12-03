@@ -1,0 +1,32 @@
+Boilerplate (only ever in sentence 1 of a bulletin), set aside before SME review: ['fictional saffron', 'fictional saffron service', 'saffron service bulletin', 'fictional saffron policy', 'saffron policy note']
+16 documents, 939 candidate occurrences, 586 distinct candidates; 110 in 2+ documents; raw list after merging: 78 (capped at 150)
+Top 25 with location of first use:
+   part                         docs 12  first: SB-01 sentence 5
+   customer                     docs 10  first: SB-01 sentence 3
+   visit                        docs  8  first: SB-01 sentence 6
+   certification                docs  6  first: SB-04 sentence 4
+   gas intervention             docs  4  first: SB-08 sentence 4
+   replace                      docs  5  first: SB-01 sentence 5
+   technician                   docs  5  first: SB-03 sentence 3
+   part p-ig-200                docs  3  first: SB-03 sentence 2
+   spark igniter                docs  3  first: SB-03 sentence 2
+   check                        docs  4  first: SB-01 sentence 4
+   current gas certification    docs  2  first: SB-08 sentence 4
+   drain pump part              docs  2  first: SB-02 sentence 5
+   fault                        docs  4  first: SB-01 sentence 2
+   flameline                    docs  4  first: SB-03 sentence 2
+   flameline gh-200 burner      docs  2  first: SB-03 sentence 2
+   igniter part p-ig-200        docs  2  first: SB-03 sentence 2
+   model                        docs  4  first: SB-01 sentence 6
+   need                         docs  4  first: SB-01 sentence 6
+   pump part p-dp-07            docs  2  first: SB-02 sentence 5
+   spark igniter part           docs  2  first: SB-03 sentence 2
+   booked                       docs  3  first: SB-09 sentence 3
+   booking                      docs  3  first: SB-10 sentence 4
+   burner                       docs  3  first: SB-03 sentence 2
+   cause                        docs  3  first: SB-01 sentence 2
+   current                      docs  3  first: SB-04 sentence 4
+
+Raw terms that match an ontology label: 10  ['part', 'customer', 'certification', 'gas intervention', 'technician', 'visit date', 'warranty', 'cooling', 'fridge', 'oven']
+Frequent raw terms (5+ documents) with no ontology label: ['visit', 'replace']
+Ontology labels never seen in the bulletins: ['ac', 'ac blowing warm air', 'addresses fault', 'air conditioner', 'applies to model', 'assigned to', 'attend', 'burner will not ignite', 'certified for', 'concern', 'cooking', 'cooktop', 'covered by', 'covers work type', 'dishes not drying', 'dishwasher', 'document path', 'door lock fault', 'door will not open', 'drain blocked']

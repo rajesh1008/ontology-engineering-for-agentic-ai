@@ -1,0 +1,276 @@
+{
+ "SB-01": {
+  "models": [
+   "FrostLine340"
+  ],
+  "faults": [
+   "F12"
+  ],
+  "parts": [
+   "P-CR-340"
+  ],
+  "new_terms": [
+   {
+    "label": "sealed-system",
+    "kind": "other",
+    "quote": "Do not recharge refrigerant on this model during a warranty visit; a sealed-system repair needs a separate approval."
+   }
+  ]
+ },
+ "SB-02": {
+  "models": [
+   "AquaWave7"
+  ],
+  "faults": [
+   "E04"
+  ],
+  "parts": [
+   "P-DP-07"
+  ],
+  "new_terms": [
+   {
+    "label": "coin",
+    "kind": "procedure",
+    "quote": "A coin or hair clip in the filter behind the lower front panel"
+   }
+  ]
+ },
+ "SB-03": {
+  "models": [
+   "GH200"
+  ],
+  "faults": [
+   "G03"
+  ],
+  "parts": [
+   "P-IG-200"
+  ],
+  "new_terms": [
+   {
+    "label": "igniter",
+    "kind": "component",
+    "quote": "spark igniter"
+   }
+  ]
+ },
+ "SB-04": {
+  "models": [
+   "BreezeMax15"
+  ],
+  "faults": [
+   "A15"
+  ],
+  "parts": [
+   "P-RG-15"
+  ],
+  "new_terms": [
+   {
+    "label": "refrigerant",
+    "kind": "symptom",
+    "quote": "A BreezeMax 1.5T that blows warm air with fault A15 usually has low refrigerant"
+   }
+  ]
+ },
+ "SB-05": {
+  "models": [
+   "AquaWave7"
+  ],
+  "faults": [
+   "E07"
+  ],
+  "parts": [
+   "P-DL-07"
+  ],
+  "new_terms": [
+   {
+    "label": "door lock",
+    "kind": "symptom",
+    "quote": "door lock did not release at the end of a programme"
+   }
+  ]
+ },
+ "SB-06": {
+  "models": [
+   "FrostLine520"
+  ],
+  "faults": [
+   "F21"
+  ],
+  "parts": [
+   "P-DH-520"
+  ],
+  "new_terms": [
+   {
+    "label": "defrost heater",
+    "kind": "procedure",
+    "quote": "The defrost heater, part P-DH-520, fails open on some 2025 production batches."
+   }
+  ]
+ },
+ "SB-07": {
+  "models": [
+   "DishPro12"
+  ],
+  "faults": [
+   "D02"
+  ],
+  "parts": [
+   "P-DF-12"
+  ],
+  "new_terms": [
+   {
+    "label": "rinse aid",
+    "kind": "symptom",
+    "quote": "If they do and the problem continues, check the drying fan, part P-DF-12, which can seize after long periods without use."
+   }
+  ]
+ },
+ "SB-08": {
+  "models": [
+   "GH200"
+  ],
+  "faults": [
+   "G09"
+  ],
+  "parts": [
+   "P-TC-200"
+  ],
+  "new_terms": [
+   {
+    "label": "burner thermocouple",
+    "kind": "component",
+    "quote": "The usual cause on the GH-200 is a worn burner thermocouple, part P-TC-200."
+   }
+  ]
+ },
+ "SB-09": {
+  "models": [
+   "OvenChef60",
+   "FrostLine520"
+  ],
+  "faults": [],
+  "parts": [],
+  "new_terms": [
+   {
+    "label": "Gold",
+    "kind": "symptom",
+    "quote": "Gold warranties cover parts and labour for gas interventions on FlameLine hobs and OvenChef ovens while the warranty is active."
+   },
+   {
+    "label": "Standard",
+    "kind": "symptom",
+    "quote": "Standard warranties cover general repair only; gas interventions under a Standard warranty are chargeable and need the customer's written consent before the visit is booked."
+   }
+  ]
+ },
+ "SB-10": {
+  "models": [],
+  "faults": [],
+  "parts": [],
+  "new_terms": [
+   {
+    "label": "certified",
+    "kind": "symptom",
+    "quote": "the technician must also hold a certification for that work type that is valid on the visit date"
+   },
+   {
+    "label": "refused",
+    "kind": "symptom",
+    "quote": "the booking must be refused with a reason the supervisor can read"
+   },
+   {
+    "label": "supervisor",
+    "kind": "symptom",
+    "quote": "never silently reassigned"
+   }
+  ]
+ },
+ "SB-11": {
+  "models": [
+   "AquaWave7"
+  ],
+  "faults": [
+   "G03"
+  ],
+  "parts": [
+   "P-IG-200"
+  ],
+  "new_terms": [
+   {
+    "label": "Igniter",
+    "kind": "component",
+    "quote": "spark igniter"
+   }
+  ]
+ },
+ "SB-12": {
+  "models": [
+   "OvenChef60"
+  ],
+  "faults": [
+   "G03"
+  ],
+  "parts": [
+   "P-IG-200"
+  ],
+  "new_terms": [
+   {
+    "label": "G03",
+    "kind": "other",
+    "quote": "The OvenChef 60 shares the G03 code with FlameLine hobs, but the oven uses a hot-surface igniter, not a spark igniter."
+   }
+  ]
+ },
+ "SB-13": {
+  "models": [
+   "AquaWave9"
+  ],
+  "faults": [
+   "E04"
+  ],
+  "parts": [
+   "P-DP-07"
+  ],
+  "new_terms": [
+   {
+    "label": "grinding",
+    "kind": "symptom",
+    "quote": "A grinding noise during draining"
+   }
+  ]
+ },
+ "SB-14": {
+  "models": [
+   "OvenChef60"
+  ],
+  "faults": [],
+  "parts": [
+   "P-TC-200"
+  ],
+  "new_terms": []
+ },
+ "SB-15": {
+  "models": [
+   "FrostLine520"
+  ],
+  "faults": [
+   "F12"
+  ],
+  "parts": [
+   "P-DF-12"
+  ],
+  "new_terms": [
+   {
+    "label": "oil",
+    "kind": "component",
+    "quote": "oil has entered the cooling circuit"
+   }
+  ]
+ },
+ "SB-16": {
+  "models": [],
+  "faults": [],
+  "parts": [],
+  "new_terms": []
+ }
+}

@@ -1,0 +1,29 @@
+== PROV-O: parses (1146 triples); 80 terms in its namespace
+   licence: NONE FOUND
+   maintenance: version Recommendation version 2013-04-30; deprecated/superseded terms: 0
+   reasoner: consistent (0.5s)
+   metadata: label 100%, definition 91% (generic rdfs:comment/skos:definition only: 71%), definition source 38% (rdfs:isDefinedBy 100%)
+   Saffron terms whose name matches a PROV-O term exactly: 1/48 ['plan']
+== SKOS: parses (252 triples); 32 terms in its namespace
+   licence: NONE FOUND
+   maintenance: version none; deprecated/superseded terms: 0
+   reasoner: consistent (0.3s)
+   metadata: label 100%, definition 100%, definition source 0% (rdfs:isDefinedBy 100%)
+   Saffron terms whose name matches a SKOS term exactly: 0/48 []
+== DUL 3.34: parses (1895 triples); 195 terms in its namespace
+   licence: NONE FOUND
+   maintenance: version 3.34; deprecated/superseded terms: 0
+   reasoner: consistent (1.6s)
+   metadata: label 96%, definition 91%, definition source 0% (rdfs:isDefinedBy 96%)
+   Saffron terms whose name matches a DUL 3.34 term exactly: 1/48 ['plan']
+== schema.org: parses (17515 triples); 2477 terms in its namespace
+   licence: NONE FOUND
+   maintenance: version none; deprecated/superseded terms: 95
+   reasoner: consistent (1.3s)
+   metadata: label 100%, definition 100%, definition source 28% (rdfs:isDefinedBy 0%)
+   Saffron terms whose name matches a schema.org term exactly: 12/48 ['certification', 'city', 'customer', 'name', 'owns', 'product model', 'purchase date', 'serial number']
+== Saffron pack: parses (298 triples); 48 terms in its namespace
+   licence: NONE FOUND
+   maintenance: version 0.4.0; deprecated/superseded terms: 0
+   reasoner: consistent (0.4s)
+   metadata: label 100%, definition 29%, definition source 0% (rdfs:isDefinedBy 0%)

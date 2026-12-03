@@ -1,0 +1,182 @@
+@prefix saf: <https://example.org/saffron#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+saf:pune a saf:City ; saf:name "Pune" .
+saf:nagpur a saf:City ; saf:name "Nagpur" .
+saf:mumbai a saf:City ; saf:name "Mumbai" .
+saf:nashik a saf:City ; saf:name "Nashik" .
+saf:FrostLine340 a saf:ProductModel ; saf:name "FrostLine 340" ; saf:hasCategory saf:Refrigerator .
+saf:FrostLine520 a saf:ProductModel ; saf:name "FrostLine 520" ; saf:hasCategory saf:Refrigerator .
+saf:AquaWave7 a saf:ProductModel ; saf:name "AquaWave 7kg" ; saf:hasCategory saf:WashingMachine .
+saf:AquaWave9 a saf:ProductModel ; saf:name "AquaWave 9kg" ; saf:hasCategory saf:WashingMachine .
+saf:BreezeMax15 a saf:ProductModel ; saf:name "BreezeMax 1.5T" ; saf:hasCategory saf:AirConditioner .
+saf:GH200 a saf:ProductModel ; saf:name "FlameLine GH-200" ; saf:hasCategory saf:GasHob .
+saf:OvenChef60 a saf:ProductModel ; saf:name "OvenChef 60" ; saf:hasCategory saf:Oven .
+saf:DishPro12 a saf:ProductModel ; saf:name "DishPro 12" ; saf:hasCategory saf:Dishwasher .
+saf:P_CR340 a saf:Part ; saf:partNumber "P-CR-340" ; saf:name "Compressor start relay" ; saf:fitsModel saf:FrostLine340 , saf:FrostLine520 .
+saf:P_DH520 a saf:Part ; saf:partNumber "P-DH-520" ; saf:name "Defrost heater" ; saf:fitsModel saf:FrostLine520 .
+saf:P_DP07 a saf:Part ; saf:partNumber "P-DP-07" ; saf:name "Drain pump" ; saf:fitsModel saf:AquaWave7 , saf:AquaWave9 .
+saf:P_DL07 a saf:Part ; saf:partNumber "P-DL-07" ; saf:name "Door lock assembly" ; saf:fitsModel saf:AquaWave7 , saf:AquaWave9 .
+saf:P_IG200 a saf:Part ; saf:partNumber "P-IG-200" ; saf:name "Spark igniter" ; saf:fitsModel saf:GH200 .
+saf:P_TC200 a saf:Part ; saf:partNumber "P-TC-200" ; saf:name "Burner thermocouple" ; saf:fitsModel saf:GH200 .
+saf:P_DF12 a saf:Part ; saf:partNumber "P-DF-12" ; saf:name "Drying fan" ; saf:fitsModel saf:DishPro12 .
+saf:P_RG15 a saf:Part ; saf:partNumber "P-RG-15" ; saf:name "Refrigerant recharge kit" ; saf:fitsModel saf:BreezeMax15 .
+saf:tech_ravi a saf:Technician ; saf:name "Ravi Deshmukh" ; saf:servesCity saf:pune ; saf:certifiedFor saf:FrostLine340 .
+saf:tech_meera a saf:Technician ; saf:name "Meera Joshi" ; saf:servesCity saf:pune ; saf:certifiedFor saf:AquaWave7 , saf:FrostLine340 , saf:GH200 .
+saf:tech_sunil a saf:Technician ; saf:name "Sunil Patil" ; saf:servesCity saf:nagpur ; saf:certifiedFor saf:BreezeMax15 .
+saf:tech_dev a saf:Technician ; saf:name "Dev Malhotra" ; saf:servesCity saf:pune ; saf:certifiedFor saf:GH200 , saf:OvenChef60 .
+saf:tech_farah a saf:Technician ; saf:name "Farah Shaikh" ; saf:servesCity saf:mumbai ; saf:certifiedFor saf:GH200 , saf:OvenChef60 , saf:DishPro12 .
+saf:tech_imran a saf:Technician ; saf:name "Imran Qureshi" ; saf:servesCity saf:mumbai ; saf:certifiedFor saf:FrostLine340 , saf:FrostLine520 , saf:BreezeMax15 .
+saf:tech_kiran a saf:Technician ; saf:name "Kiran Pawar" ; saf:servesCity saf:nashik ; saf:certifiedFor saf:AquaWave7 , saf:AquaWave9 , saf:DishPro12 .
+saf:tech_leela a saf:Technician ; saf:name "Leela Nair" ; saf:servesCity saf:nagpur ; saf:certifiedFor saf:FrostLine520 , saf:AquaWave9 .
+saf:tech_nikhil a saf:Technician ; saf:name "Nikhil Gupta" ; saf:servesCity saf:mumbai ; saf:certifiedFor saf:AquaWave7 , saf:AquaWave9 .
+saf:tech_tara a saf:Technician ; saf:name "Tara Kulkarni" ; saf:servesCity saf:nashik ; saf:certifiedFor saf:GH200 , saf:FrostLine340 .
+saf:cert_C88 a saf:Certification ; saf:name "C-88" ; saf:holder saf:tech_dev ; saf:scope saf:GasIntervention ; saf:validFrom "2024-11-01"^^xsd:date ; saf:validUntil "2026-11-01"^^xsd:date ; saf:issuer "Gas Safety Register (fictional)" .
+saf:cert_C91 a saf:Certification ; saf:name "C-91" ; saf:holder saf:tech_meera ; saf:scope saf:GasIntervention ; saf:validFrom "2025-06-01"^^xsd:date ; saf:validUntil "2027-05-31"^^xsd:date ; saf:issuer "Gas Safety Register (fictional)" .
+saf:cert_C40 a saf:Certification ; saf:name "C-40" ; saf:holder saf:tech_sunil ; saf:scope saf:RefrigerantHandling ; saf:validFrom "2025-01-01"^^xsd:date ; saf:validUntil "2027-12-31"^^xsd:date ; saf:issuer "Refrigerant Handling Board (fictional)" .
+saf:cert_C52 a saf:Certification ; saf:name "C-52" ; saf:holder saf:tech_imran ; saf:scope saf:RefrigerantHandling ; saf:validFrom "2024-03-01"^^xsd:date ; saf:validUntil "2026-02-28"^^xsd:date ; saf:issuer "Refrigerant Handling Board (fictional)" .
+saf:cert_C77 a saf:Certification ; saf:name "C-77" ; saf:holder saf:tech_farah ; saf:scope saf:GasIntervention ; saf:validFrom "2026-01-15"^^xsd:date ; saf:validUntil "2028-01-14"^^xsd:date ; saf:issuer "Gas Safety Register (fictional)" .
+saf:cert_C63 a saf:Certification ; saf:name "C-63" ; saf:holder saf:tech_tara ; saf:scope saf:GasIntervention ; saf:validFrom "2025-09-01"^^xsd:date ; saf:validUntil "2027-08-31"^^xsd:date ; saf:issuer "Gas Safety Register (fictional)" .
+saf:cust_anita saf:name "Anita Kulkarni" ; saf:livesIn saf:pune ; saf:owns saf:unit_FL_2291 , saf:unit_AW_0817 .
+saf:cust_vikram a saf:Customer ; saf:name "Vikram Rao" ; saf:livesIn saf:nagpur ; saf:owns saf:unit_BM_5530 .
+saf:cust_asha a saf:Customer ; saf:name "Asha Menon" ; saf:livesIn saf:pune ; saf:owns saf:unit_SN_441 .
+saf:unit_FL_2291 a saf:Appliance ; saf:serialNumber "FL340-2291" ; saf:ofModel saf:FrostLine340 ; saf:purchaseDate "2025-03-10"^^xsd:date ; saf:coveredBy saf:w_2291 .
+saf:w_2291 a saf:Warranty ; saf:plan "Standard" ; saf:validFrom "2025-03-10"^^xsd:date ; saf:validUntil "2027-03-09"^^xsd:date ; saf:coversWorkType saf:GeneralRepair .
+saf:unit_AW_0817 a saf:Appliance ; saf:serialNumber "AW7-0817" ; saf:ofModel saf:AquaWave7 ; saf:purchaseDate "2023-08-02"^^xsd:date ; saf:coveredBy saf:w_0817 .
+saf:w_0817 a saf:Warranty ; saf:plan "Standard" ; saf:validFrom "2023-08-02"^^xsd:date ; saf:validUntil "2025-08-01"^^xsd:date ; saf:coversWorkType saf:GeneralRepair .
+saf:unit_BM_5530 a saf:Appliance ; saf:serialNumber "BM15-5530" ; saf:ofModel saf:BreezeMax15 ; saf:purchaseDate "2026-05-21"^^xsd:date ; saf:coveredBy saf:w_5530 , saf:xw_5530 .
+saf:w_5530 a saf:Warranty ; saf:plan "Standard" ; saf:validFrom "2026-05-21"^^xsd:date ; saf:validUntil "2027-05-20"^^xsd:date ; saf:coversWorkType saf:GeneralRepair , saf:RefrigerantHandling .
+saf:xw_5530 a saf:ExtendedWarranty ; saf:plan "Extended" ; saf:validFrom "2027-05-21"^^xsd:date ; saf:validUntil "2030-05-20"^^xsd:date ; saf:coversWorkType saf:GeneralRepair .
+saf:unit_SN_441 a saf:Appliance ; saf:serialNumber "SN-441" ; saf:ofModel saf:GH200 ; saf:purchaseDate "2025-12-04"^^xsd:date ; saf:coveredBy saf:w_19 .
+saf:w_19 a saf:Warranty ; saf:plan "Gold" ; saf:validFrom "2025-12-04"^^xsd:date ; saf:validUntil "2028-12-03"^^xsd:date ; saf:coversWorkType saf:GeneralRepair , saf:GasIntervention .
+saf:unit_FL520_2563 a saf:Appliance ; saf:serialNumber "FL520-2563" ; saf:ofModel saf:FrostLine520 ; saf:purchaseDate "2022-01-30"^^xsd:date ; saf:coveredBy saf:w_2563 .
+saf:w_2563 a saf:Warranty ; saf:plan "Gold" ; saf:validFrom "2022-01-30"^^xsd:date ; saf:validUntil "2025-01-29"^^xsd:date ; saf:coversWorkType saf:GeneralRepair .
+saf:unit_OC60_7394 a saf:Appliance ; saf:serialNumber "OC60-7394" ; saf:ofModel saf:OvenChef60 ; saf:purchaseDate "2024-01-08"^^xsd:date ; saf:coveredBy saf:w_7394 .
+saf:w_7394 a saf:Warranty ; saf:plan "Gold" ; saf:validFrom "2024-01-08"^^xsd:date ; saf:validUntil "2027-01-07"^^xsd:date ; saf:coversWorkType saf:GeneralRepair .
+saf:cust_aarav a saf:Customer ; saf:name "Aarav Bhosale" ; saf:livesIn saf:nashik ; saf:owns saf:unit_FL520_2563 , saf:unit_OC60_7394 .
+saf:unit_GH200_2570 a saf:Appliance ; saf:serialNumber "GH200-2570" ; saf:ofModel saf:GH200 ; saf:purchaseDate "2025-08-12"^^xsd:date ; saf:coveredBy saf:w_2570 .
+saf:w_2570 a saf:Warranty ; saf:plan "Standard" ; saf:validFrom "2025-08-12"^^xsd:date ; saf:validUntil "2027-08-12"^^xsd:date ; saf:coversWorkType saf:GeneralRepair .
+saf:cust_bhavna a saf:Customer ; saf:name "Bhavna Kapoor" ; saf:livesIn saf:nagpur ; saf:owns saf:unit_GH200_2570 .
+saf:unit_BM15_6902 a saf:Appliance ; saf:serialNumber "BM15-6902" ; saf:ofModel saf:BreezeMax15 ; saf:purchaseDate "2026-01-08"^^xsd:date ; saf:coveredBy saf:w_6902 .
+saf:w_6902 a saf:Warranty ; saf:plan "Gold" ; saf:validFrom "2026-01-08"^^xsd:date ; saf:validUntil "2029-01-07"^^xsd:date ; saf:coversWorkType saf:GeneralRepair , saf:RefrigerantHandling .
+saf:cust_chetan a saf:Customer ; saf:name "Chetan Bhosale" ; saf:livesIn saf:nashik ; saf:owns saf:unit_BM15_6902 .
+saf:unit_AW9_7737 a saf:Appliance ; saf:serialNumber "AW9-7737" ; saf:ofModel saf:AquaWave9 ; saf:purchaseDate "2024-05-08"^^xsd:date ; saf:coveredBy saf:w_7737 .
+saf:w_7737 a saf:Warranty ; saf:plan "Standard" ; saf:validFrom "2024-05-08"^^xsd:date ; saf:validUntil "2026-05-08"^^xsd:date ; saf:coversWorkType saf:GeneralRepair .
+saf:unit_GH200_3708 a saf:Appliance ; saf:serialNumber "GH200-3708" ; saf:ofModel saf:GH200 ; saf:purchaseDate "2026-06-03"^^xsd:date ; saf:coveredBy saf:w_3708 .
+saf:w_3708 a saf:Warranty ; saf:plan "Standard" ; saf:validFrom "2026-06-03"^^xsd:date ; saf:validUntil "2028-06-02"^^xsd:date ; saf:coversWorkType saf:GeneralRepair .
+saf:cust_deepa a saf:Customer ; saf:name "Deepa Pillai" ; saf:livesIn saf:pune ; saf:owns saf:unit_AW9_7737 , saf:unit_GH200_3708 .
+saf:unit_AW9_7960 a saf:Appliance ; saf:serialNumber "AW9-7960" ; saf:ofModel saf:AquaWave9 ; saf:purchaseDate "2022-03-02"^^xsd:date ; saf:coveredBy saf:w_7960 .
+saf:w_7960 a saf:Warranty ; saf:plan "Standard" ; saf:validFrom "2022-03-02"^^xsd:date ; saf:validUntil "2024-03-01"^^xsd:date ; saf:coversWorkType saf:GeneralRepair .
+saf:cust_eshan a saf:Customer ; saf:name "Eshan Jadhav" ; saf:livesIn saf:nagpur ; saf:owns saf:unit_AW9_7960 .
+saf:unit_OC60_5233 a saf:Appliance ; saf:serialNumber "OC60-5233" ; saf:ofModel saf:OvenChef60 ; saf:purchaseDate "2023-09-28"^^xsd:date ; saf:coveredBy saf:w_5233 .
+saf:w_5233 a saf:Warranty ; saf:plan "Gold" ; saf:validFrom "2023-09-28"^^xsd:date ; saf:validUntil "2026-09-27"^^xsd:date ; saf:coversWorkType saf:GeneralRepair .
+saf:cust_gauri a saf:Customer ; saf:name "Gauri Kapoor" ; saf:livesIn saf:nashik ; saf:owns saf:unit_OC60_5233 .
+saf:unit_BM15_8738 a saf:Appliance ; saf:serialNumber "BM15-8738" ; saf:ofModel saf:BreezeMax15 ; saf:purchaseDate "2026-06-08"^^xsd:date ; saf:coveredBy saf:w_8738 .
+saf:w_8738 a saf:Warranty ; saf:plan "Standard" ; saf:validFrom "2026-06-08"^^xsd:date ; saf:validUntil "2028-06-07"^^xsd:date ; saf:coversWorkType saf:GeneralRepair .
+saf:unit_AW9_2013 a saf:Appliance ; saf:serialNumber "AW9-2013" ; saf:ofModel saf:AquaWave9 ; saf:purchaseDate "2023-01-25"^^xsd:date ; saf:coveredBy saf:w_2013 .
+saf:w_2013 a saf:Warranty ; saf:plan "Standard" ; saf:validFrom "2023-01-25"^^xsd:date ; saf:validUntil "2025-01-24"^^xsd:date ; saf:coversWorkType saf:GeneralRepair .
+saf:cust_harsh a saf:Customer ; saf:name "Harsh Iyer" ; saf:livesIn saf:nagpur ; saf:owns saf:unit_BM15_8738 , saf:unit_AW9_2013 .
+saf:unit_FL520_2559 a saf:Appliance ; saf:serialNumber "FL520-2559" ; saf:ofModel saf:FrostLine520 ; saf:purchaseDate "2025-05-02"^^xsd:date ; saf:coveredBy saf:w_2559 .
+saf:w_2559 a saf:Warranty ; saf:plan "Standard" ; saf:validFrom "2025-05-02"^^xsd:date ; saf:validUntil "2027-05-02"^^xsd:date ; saf:coversWorkType saf:GeneralRepair .
+saf:cust_isha a saf:Customer ; saf:name "Isha Iyer" ; saf:livesIn saf:pune ; saf:owns saf:unit_FL520_2559 .
+saf:unit_OC60_1117 a saf:Appliance ; saf:serialNumber "OC60-1117" ; saf:ofModel saf:OvenChef60 ; saf:purchaseDate "2023-08-29"^^xsd:date ; saf:coveredBy saf:w_1117 .
+saf:w_1117 a saf:Warranty ; saf:plan "Gold" ; saf:validFrom "2023-08-29"^^xsd:date ; saf:validUntil "2026-08-28"^^xsd:date ; saf:coversWorkType saf:GeneralRepair .
+saf:cust_jatin a saf:Customer ; saf:name "Jatin Rane" ; saf:livesIn saf:pune ; saf:owns saf:unit_OC60_1117 .
+saf:unit_GH200_3699 a saf:Appliance ; saf:serialNumber "GH200-3699" ; saf:ofModel saf:GH200 ; saf:purchaseDate "2022-04-02"^^xsd:date ; saf:coveredBy saf:w_3699 .
+saf:w_3699 a saf:Warranty ; saf:plan "Gold" ; saf:validFrom "2022-04-02"^^xsd:date ; saf:validUntil "2025-04-01"^^xsd:date ; saf:coversWorkType saf:GasIntervention , saf:GeneralRepair .
+saf:unit_AW9_2690 a saf:Appliance ; saf:serialNumber "AW9-2690" ; saf:ofModel saf:AquaWave9 ; saf:purchaseDate "2025-01-21"^^xsd:date ; saf:coveredBy saf:w_2690 .
+saf:w_2690 a saf:Warranty ; saf:plan "Standard" ; saf:validFrom "2025-01-21"^^xsd:date ; saf:validUntil "2027-01-21"^^xsd:date ; saf:coversWorkType saf:GeneralRepair .
+saf:cust_kavya a saf:Customer ; saf:name "Kavya Thakur" ; saf:livesIn saf:mumbai ; saf:owns saf:unit_GH200_3699 , saf:unit_AW9_2690 .
+saf:unit_OC60_9818 a saf:Appliance ; saf:serialNumber "OC60-9818" ; saf:ofModel saf:OvenChef60 ; saf:purchaseDate "2025-04-01"^^xsd:date ; saf:coveredBy saf:w_9818 .
+saf:w_9818 a saf:Warranty ; saf:plan "Standard" ; saf:validFrom "2025-04-01"^^xsd:date ; saf:validUntil "2027-04-01"^^xsd:date ; saf:coversWorkType saf:GeneralRepair .
+saf:cust_lalit a saf:Customer ; saf:name "Lalit Verma" ; saf:livesIn saf:nagpur ; saf:owns saf:unit_OC60_9818 .
+saf:unit_DP12_1780 a saf:Appliance ; saf:serialNumber "DP12-1780" ; saf:ofModel saf:DishPro12 ; saf:purchaseDate "2024-01-28"^^xsd:date ; saf:coveredBy saf:w_1780 .
+saf:w_1780 a saf:Warranty ; saf:plan "Standard" ; saf:validFrom "2024-01-28"^^xsd:date ; saf:validUntil "2026-01-27"^^xsd:date ; saf:coversWorkType saf:GeneralRepair .
+saf:cust_mira a saf:Customer ; saf:name "Mira Bhosale" ; saf:livesIn saf:nashik ; saf:owns saf:unit_DP12_1780 .
+saf:unit_OC60_8510 a saf:Appliance ; saf:serialNumber "OC60-8510" ; saf:ofModel saf:OvenChef60 ; saf:purchaseDate "2022-05-01"^^xsd:date ; saf:coveredBy saf:w_8510 .
+saf:w_8510 a saf:Warranty ; saf:plan "Gold" ; saf:validFrom "2022-05-01"^^xsd:date ; saf:validUntil "2025-04-30"^^xsd:date ; saf:coversWorkType saf:GeneralRepair .
+saf:unit_FL340_8054 a saf:Appliance ; saf:serialNumber "FL340-8054" ; saf:ofModel saf:FrostLine340 ; saf:purchaseDate "2024-08-21"^^xsd:date ; saf:coveredBy saf:w_8054 .
+saf:w_8054 a saf:Warranty ; saf:plan "Standard" ; saf:validFrom "2024-08-21"^^xsd:date ; saf:validUntil "2026-08-21"^^xsd:date ; saf:coversWorkType saf:GeneralRepair .
+saf:cust_naveen a saf:Customer ; saf:name "Naveen Bhosale" ; saf:livesIn saf:nashik ; saf:owns saf:unit_OC60_8510 , saf:unit_FL340_8054 .
+saf:unit_DP12_1949 a saf:Appliance ; saf:serialNumber "DP12-1949" ; saf:ofModel saf:DishPro12 ; saf:purchaseDate "2023-09-16"^^xsd:date ; saf:coveredBy saf:w_1949 .
+saf:w_1949 a saf:Warranty ; saf:plan "Gold" ; saf:validFrom "2023-09-16"^^xsd:date ; saf:validUntil "2026-09-15"^^xsd:date ; saf:coversWorkType saf:GeneralRepair .
+saf:cust_ojas a saf:Customer ; saf:name "Ojas Verma" ; saf:livesIn saf:nashik ; saf:owns saf:unit_DP12_1949 .
+saf:unit_OC60_3107 a saf:Appliance ; saf:serialNumber "OC60-3107" ; saf:ofModel saf:OvenChef60 ; saf:purchaseDate "2023-10-28"^^xsd:date ; saf:coveredBy saf:w_3107 .
+saf:w_3107 a saf:Warranty ; saf:plan "Standard" ; saf:validFrom "2023-10-28"^^xsd:date ; saf:validUntil "2025-10-27"^^xsd:date ; saf:coversWorkType saf:GeneralRepair .
+saf:cust_pooja a saf:Customer ; saf:name "Pooja Bhosale" ; saf:livesIn saf:mumbai ; saf:owns saf:unit_OC60_3107 .
+saf:unit_FL520_3390 a saf:Appliance ; saf:serialNumber "FL520-3390" ; saf:ofModel saf:FrostLine520 ; saf:purchaseDate "2024-12-31"^^xsd:date ; saf:coveredBy saf:w_3390 .
+saf:w_3390 a saf:Warranty ; saf:plan "Standard" ; saf:validFrom "2024-12-31"^^xsd:date ; saf:validUntil "2026-12-31"^^xsd:date ; saf:coversWorkType saf:GeneralRepair .
+saf:unit_FL520_1494 a saf:Appliance ; saf:serialNumber "FL520-1494" ; saf:ofModel saf:FrostLine520 ; saf:purchaseDate "2022-05-14"^^xsd:date ; saf:coveredBy saf:w_1494 .
+saf:w_1494 a saf:Warranty ; saf:plan "Standard" ; saf:validFrom "2022-05-14"^^xsd:date ; saf:validUntil "2024-05-13"^^xsd:date ; saf:coversWorkType saf:GeneralRepair .
+saf:cust_rahul a saf:Customer ; saf:name "Rahul Mehta" ; saf:livesIn saf:pune ; saf:owns saf:unit_FL520_3390 , saf:unit_FL520_1494 .
+saf:unit_DP12_6683 a saf:Appliance ; saf:serialNumber "DP12-6683" ; saf:ofModel saf:DishPro12 ; saf:purchaseDate "2026-01-11"^^xsd:date ; saf:coveredBy saf:w_6683 .
+saf:w_6683 a saf:Warranty ; saf:plan "Standard" ; saf:validFrom "2026-01-11"^^xsd:date ; saf:validUntil "2028-01-11"^^xsd:date ; saf:coversWorkType saf:GeneralRepair .
+saf:cust_sana a saf:Customer ; saf:name "Sana Iyer" ; saf:livesIn saf:mumbai ; saf:owns saf:unit_DP12_6683 .
+saf:unit_OC60_9845 a saf:Appliance ; saf:serialNumber "OC60-9845" ; saf:ofModel saf:OvenChef60 ; saf:purchaseDate "2023-05-03"^^xsd:date ; saf:coveredBy saf:w_9845 .
+saf:w_9845 a saf:Warranty ; saf:plan "Standard" ; saf:validFrom "2023-05-03"^^xsd:date ; saf:validUntil "2025-05-02"^^xsd:date ; saf:coversWorkType saf:GeneralRepair .
+saf:cust_tanvi a saf:Customer ; saf:name "Tanvi Verma" ; saf:livesIn saf:mumbai ; saf:owns saf:unit_OC60_9845 .
+saf:unit_FL340_2264 a saf:Appliance ; saf:serialNumber "FL340-2264" ; saf:ofModel saf:FrostLine340 ; saf:purchaseDate "2024-12-13"^^xsd:date ; saf:coveredBy saf:w_2264 .
+saf:w_2264 a saf:Warranty ; saf:plan "Standard" ; saf:validFrom "2024-12-13"^^xsd:date ; saf:validUntil "2026-12-13"^^xsd:date ; saf:coversWorkType saf:GeneralRepair .
+saf:unit_AW7_9159 a saf:Appliance ; saf:serialNumber "AW7-9159" ; saf:ofModel saf:AquaWave7 ; saf:purchaseDate "2022-06-06"^^xsd:date ; saf:coveredBy saf:w_9159 .
+saf:w_9159 a saf:Warranty ; saf:plan "Gold" ; saf:validFrom "2022-06-06"^^xsd:date ; saf:validUntil "2025-06-05"^^xsd:date ; saf:coversWorkType saf:GeneralRepair .
+saf:cust_uday a saf:Customer ; saf:name "Uday Pillai" ; saf:livesIn saf:nashik ; saf:owns saf:unit_FL340_2264 , saf:unit_AW7_9159 .
+saf:unit_AW7_2148 a saf:Appliance ; saf:serialNumber "AW7-2148" ; saf:ofModel saf:AquaWave7 ; saf:purchaseDate "2022-05-08"^^xsd:date ; saf:coveredBy saf:w_2148 .
+saf:w_2148 a saf:Warranty ; saf:plan "Gold" ; saf:validFrom "2022-05-08"^^xsd:date ; saf:validUntil "2025-05-07"^^xsd:date ; saf:coversWorkType saf:GeneralRepair .
+saf:cust_varsha a saf:Customer ; saf:name "Varsha Thakur" ; saf:livesIn saf:pune ; saf:owns saf:unit_AW7_2148 .
+saf:ticket_101 a saf:ServiceTicket ; saf:raisedBy saf:cust_anita ; saf:concerns saf:unit_FL_2291 ; saf:hasFault saf:F12 ; saf:requiresWorkType saf:GeneralRepair ; saf:status "open" ; saf:openedOn "2026-11-25"^^xsd:date .
+saf:ticket_102 a saf:ServiceTicket ; saf:raisedBy saf:cust_anita ; saf:concerns saf:unit_AW_0817 ; saf:hasFault saf:E04 ; saf:requiresWorkType saf:GeneralRepair ; saf:status "open" ; saf:openedOn "2026-11-27"^^xsd:date .
+saf:ticket_103 a saf:ServiceTicket ; saf:raisedBy saf:cust_asha ; saf:concerns saf:unit_SN_441 ; saf:hasFault saf:G03 ; saf:requiresWorkType saf:GasIntervention ; saf:status "open" ; saf:openedOn "2026-11-28"^^xsd:date .
+saf:ticket_104 a saf:ServiceTicket ; saf:raisedBy saf:cust_bhavna ; saf:concerns saf:unit_GH200_2570 ; saf:hasFault saf:G09 ; saf:requiresWorkType saf:GasIntervention ; saf:status "scheduled" ; saf:openedOn "2026-09-10"^^xsd:date .
+saf:ticket_105 a saf:ServiceTicket ; saf:raisedBy saf:cust_kavya ; saf:concerns saf:unit_GH200_3699 ; saf:hasFault saf:G09 ; saf:requiresWorkType saf:GasIntervention ; saf:status "resolved" ; saf:openedOn "2026-09-14"^^xsd:date .
+saf:visit_105 a saf:ServiceVisit ; saf:attends saf:ticket_105 ; saf:assignedTo saf:tech_farah ; saf:visitDate "2026-09-16"^^xsd:date ; saf:replacedPart saf:P_TC200 .
+saf:ticket_106 a saf:ServiceTicket ; saf:raisedBy saf:cust_uday ; saf:concerns saf:unit_AW7_9159 ; saf:hasFault saf:E04 ; saf:requiresWorkType saf:GeneralRepair ; saf:status "open" ; saf:openedOn "2026-11-08"^^xsd:date .
+saf:ticket_107 a saf:ServiceTicket ; saf:raisedBy saf:cust_gauri ; saf:concerns saf:unit_OC60_5233 ; saf:hasFault saf:G03 ; saf:requiresWorkType saf:GeneralRepair ; saf:status "resolved" ; saf:openedOn "2026-03-11"^^xsd:date .
+saf:ticket_108 a saf:ServiceTicket ; saf:raisedBy saf:cust_harsh ; saf:concerns saf:unit_AW9_2013 ; saf:hasFault saf:E04 ; saf:requiresWorkType saf:GeneralRepair ; saf:status "scheduled" ; saf:openedOn "2026-04-19"^^xsd:date .
+saf:visit_108 a saf:ServiceVisit ; saf:attends saf:ticket_108 ; saf:assignedTo saf:tech_leela ; saf:visitDate "2026-04-25"^^xsd:date .
+saf:ticket_109 a saf:ServiceTicket ; saf:raisedBy saf:cust_bhavna ; saf:concerns saf:unit_GH200_2570 ; saf:hasFault saf:G03 ; saf:requiresWorkType saf:GasIntervention ; saf:status "open" ; saf:openedOn "2026-10-22"^^xsd:date .
+saf:ticket_110 a saf:ServiceTicket ; saf:raisedBy saf:cust_lalit ; saf:concerns saf:unit_OC60_9818 ; saf:hasFault saf:G03 ; saf:requiresWorkType saf:GeneralRepair ; saf:status "resolved" ; saf:openedOn "2026-10-05"^^xsd:date .
+saf:ticket_111 a saf:ServiceTicket ; saf:raisedBy saf:cust_ojas ; saf:concerns saf:unit_DP12_1949 ; saf:hasFault saf:D02 ; saf:requiresWorkType saf:GeneralRepair ; saf:status "resolved" ; saf:openedOn "2026-08-02"^^xsd:date .
+saf:visit_111 a saf:ServiceVisit ; saf:attends saf:ticket_111 ; saf:assignedTo saf:tech_kiran ; saf:visitDate "2026-08-07"^^xsd:date ; saf:replacedPart saf:P_DF12 .
+saf:ticket_112 a saf:ServiceTicket ; saf:raisedBy saf:cust_harsh ; saf:concerns saf:unit_BM15_8738 ; saf:hasFault saf:A15 ; saf:requiresWorkType saf:RefrigerantHandling ; saf:status "resolved" ; saf:openedOn "2026-03-01"^^xsd:date .
+saf:visit_112 a saf:ServiceVisit ; saf:attends saf:ticket_112 ; saf:assignedTo saf:tech_sunil ; saf:visitDate "2026-03-03"^^xsd:date .
+saf:ticket_113 a saf:ServiceTicket ; saf:raisedBy saf:cust_deepa ; saf:concerns saf:unit_AW9_7737 ; saf:hasFault saf:E07 ; saf:requiresWorkType saf:GeneralRepair ; saf:status "scheduled" ; saf:openedOn "2026-04-08"^^xsd:date .
+saf:ticket_114 a saf:ServiceTicket ; saf:raisedBy saf:cust_naveen ; saf:concerns saf:unit_OC60_8510 ; saf:hasFault saf:G03 ; saf:requiresWorkType saf:GeneralRepair ; saf:status "resolved" ; saf:openedOn "2026-10-08"^^xsd:date .
+saf:ticket_115 a saf:ServiceTicket ; saf:raisedBy saf:cust_naveen ; saf:concerns saf:unit_FL340_8054 ; saf:hasFault saf:F21 ; saf:requiresWorkType saf:GeneralRepair ; saf:status "scheduled" ; saf:openedOn "2026-04-19"^^xsd:date .
+saf:visit_115 a saf:ServiceVisit ; saf:attends saf:ticket_115 ; saf:assignedTo saf:tech_tara ; saf:visitDate "2026-04-25"^^xsd:date .
+saf:ticket_116 a saf:ServiceTicket ; saf:raisedBy saf:cust_uday ; saf:concerns saf:unit_AW7_9159 ; saf:hasFault saf:E04 ; saf:requiresWorkType saf:GeneralRepair ; saf:status "resolved" ; saf:openedOn "2026-03-26"^^xsd:date .
+saf:visit_116 a saf:ServiceVisit ; saf:attends saf:ticket_116 ; saf:assignedTo saf:tech_kiran ; saf:visitDate "2026-03-30"^^xsd:date .
+saf:ticket_117 a saf:ServiceTicket ; saf:raisedBy saf:cust_harsh ; saf:concerns saf:unit_BM15_8738 ; saf:hasFault saf:A15 ; saf:requiresWorkType saf:RefrigerantHandling ; saf:status "resolved" ; saf:openedOn "2026-03-02"^^xsd:date .
+saf:visit_117 a saf:ServiceVisit ; saf:attends saf:ticket_117 ; saf:assignedTo saf:tech_sunil ; saf:visitDate "2026-03-04"^^xsd:date ; saf:replacedPart saf:P_RG15 .
+saf:ticket_118 a saf:ServiceTicket ; saf:raisedBy saf:cust_sana ; saf:concerns saf:unit_DP12_6683 ; saf:hasFault saf:D02 ; saf:requiresWorkType saf:GeneralRepair ; saf:status "cancelled" ; saf:openedOn "2026-05-31"^^xsd:date .
+saf:ticket_119 a saf:ServiceTicket ; saf:raisedBy saf:cust_pooja ; saf:concerns saf:unit_OC60_3107 ; saf:hasFault saf:G03 ; saf:requiresWorkType saf:GeneralRepair ; saf:status "open" ; saf:openedOn "2026-10-05"^^xsd:date .
+saf:ticket_120 a saf:ServiceTicket ; saf:raisedBy saf:cust_naveen ; saf:concerns saf:unit_FL340_8054 ; saf:hasFault saf:F21 ; saf:requiresWorkType saf:GeneralRepair ; saf:status "scheduled" ; saf:openedOn "2026-08-04"^^xsd:date .
+saf:visit_120 a saf:ServiceVisit ; saf:attends saf:ticket_120 ; saf:assignedTo saf:tech_tara ; saf:visitDate "2026-08-06"^^xsd:date .
+saf:ticket_121 a saf:ServiceTicket ; saf:raisedBy saf:cust_jatin ; saf:concerns saf:unit_OC60_1117 ; saf:hasFault saf:G03 ; saf:requiresWorkType saf:GeneralRepair ; saf:status "cancelled" ; saf:openedOn "2026-03-26"^^xsd:date .
+saf:ticket_122 a saf:ServiceTicket ; saf:raisedBy saf:cust_chetan ; saf:concerns saf:unit_BM15_6902 ; saf:hasFault saf:A15 ; saf:requiresWorkType saf:RefrigerantHandling ; saf:status "resolved" ; saf:openedOn "2026-02-03"^^xsd:date .
+saf:ticket_123 a saf:ServiceTicket ; saf:raisedBy saf:cust_lalit ; saf:concerns saf:unit_OC60_9818 ; saf:hasFault saf:G03 ; saf:requiresWorkType saf:GeneralRepair ; saf:status "resolved" ; saf:openedOn "2026-09-03"^^xsd:date .
+saf:ticket_124 a saf:ServiceTicket ; saf:raisedBy saf:cust_harsh ; saf:concerns saf:unit_BM15_8738 ; saf:hasFault saf:A15 ; saf:requiresWorkType saf:RefrigerantHandling ; saf:status "open" ; saf:openedOn "2026-01-09"^^xsd:date .
+saf:ticket_125 a saf:ServiceTicket ; saf:raisedBy saf:cust_deepa ; saf:concerns saf:unit_GH200_3708 ; saf:hasFault saf:G09 ; saf:requiresWorkType saf:GasIntervention ; saf:status "cancelled" ; saf:openedOn "2026-06-09"^^xsd:date .
+saf:ticket_126 a saf:ServiceTicket ; saf:raisedBy saf:cust_deepa ; saf:concerns saf:unit_AW9_7737 ; saf:hasFault saf:E07 ; saf:requiresWorkType saf:GeneralRepair ; saf:status "open" ; saf:openedOn "2026-11-11"^^xsd:date .
+saf:ticket_127 a saf:ServiceTicket ; saf:raisedBy saf:cust_chetan ; saf:concerns saf:unit_BM15_6902 ; saf:hasFault saf:A15 ; saf:requiresWorkType saf:RefrigerantHandling ; saf:status "open" ; saf:openedOn "2026-02-02"^^xsd:date .
+saf:ticket_128 a saf:ServiceTicket ; saf:raisedBy saf:cust_isha ; saf:concerns saf:unit_FL520_2559 ; saf:hasFault saf:F12 ; saf:requiresWorkType saf:GeneralRepair ; saf:status "resolved" ; saf:openedOn "2026-09-26"^^xsd:date .
+saf:ticket_129 a saf:ServiceTicket ; saf:raisedBy saf:cust_uday ; saf:concerns saf:unit_AW7_9159 ; saf:hasFault saf:E04 ; saf:requiresWorkType saf:GeneralRepair ; saf:status "resolved" ; saf:openedOn "2026-01-05"^^xsd:date .
+saf:visit_129 a saf:ServiceVisit ; saf:attends saf:ticket_129 ; saf:assignedTo saf:tech_kiran ; saf:visitDate "2026-01-10"^^xsd:date ; saf:replacedPart saf:P_DP07 .
+saf:ticket_130 a saf:ServiceTicket ; saf:raisedBy saf:cust_mira ; saf:concerns saf:unit_DP12_1780 ; saf:hasFault saf:D02 ; saf:requiresWorkType saf:GeneralRepair ; saf:status "open" ; saf:openedOn "2026-07-02"^^xsd:date .
+saf:ticket_131 a saf:ServiceTicket ; saf:raisedBy saf:cust_ojas ; saf:concerns saf:unit_DP12_1949 ; saf:hasFault saf:D02 ; saf:requiresWorkType saf:GeneralRepair ; saf:status "resolved" ; saf:openedOn "2026-06-02"^^xsd:date .
+saf:visit_131 a saf:ServiceVisit ; saf:attends saf:ticket_131 ; saf:assignedTo saf:tech_kiran ; saf:visitDate "2026-06-06"^^xsd:date .
+saf:ticket_132 a saf:ServiceTicket ; saf:raisedBy saf:cust_naveen ; saf:concerns saf:unit_OC60_8510 ; saf:hasFault saf:G03 ; saf:requiresWorkType saf:GeneralRepair ; saf:status "scheduled" ; saf:openedOn "2026-07-06"^^xsd:date .
+saf:ticket_133 a saf:ServiceTicket ; saf:raisedBy saf:cust_jatin ; saf:concerns saf:unit_OC60_1117 ; saf:hasFault saf:G03 ; saf:requiresWorkType saf:GeneralRepair ; saf:status "cancelled" ; saf:openedOn "2026-04-15"^^xsd:date .
+saf:ticket_134 a saf:ServiceTicket ; saf:raisedBy saf:cust_uday ; saf:concerns saf:unit_FL340_2264 ; saf:hasFault saf:F12 ; saf:requiresWorkType saf:GeneralRepair ; saf:status "resolved" ; saf:openedOn "2026-01-08"^^xsd:date .
+saf:visit_134 a saf:ServiceVisit ; saf:attends saf:ticket_134 ; saf:assignedTo saf:tech_tara ; saf:visitDate "2026-01-09"^^xsd:date ; saf:replacedPart saf:P_CR340 .
+saf:ticket_135 a saf:ServiceTicket ; saf:raisedBy saf:cust_ojas ; saf:concerns saf:unit_DP12_1949 ; saf:hasFault saf:D02 ; saf:requiresWorkType saf:GeneralRepair ; saf:status "resolved" ; saf:openedOn "2026-03-08"^^xsd:date .
+saf:visit_135 a saf:ServiceVisit ; saf:attends saf:ticket_135 ; saf:assignedTo saf:tech_kiran ; saf:visitDate "2026-03-09"^^xsd:date ; saf:replacedPart saf:P_DF12 .
+saf:ticket_136 a saf:ServiceTicket ; saf:raisedBy saf:cust_harsh ; saf:concerns saf:unit_AW9_2013 ; saf:hasFault saf:E04 ; saf:requiresWorkType saf:GeneralRepair ; saf:status "open" ; saf:openedOn "2026-08-31"^^xsd:date .
+saf:ticket_137 a saf:ServiceTicket ; saf:raisedBy saf:cust_varsha ; saf:concerns saf:unit_AW7_2148 ; saf:hasFault saf:E07 ; saf:requiresWorkType saf:GeneralRepair ; saf:status "open" ; saf:openedOn "2026-04-08"^^xsd:date .
+saf:ticket_138 a saf:ServiceTicket ; saf:raisedBy saf:cust_chetan ; saf:concerns saf:unit_BM15_6902 ; saf:hasFault saf:A15 ; saf:requiresWorkType saf:RefrigerantHandling ; saf:status "resolved" ; saf:openedOn "2026-05-13"^^xsd:date .
+saf:ticket_139 a saf:ServiceTicket ; saf:raisedBy saf:cust_varsha ; saf:concerns saf:unit_AW7_2148 ; saf:hasFault saf:E04 ; saf:requiresWorkType saf:GeneralRepair ; saf:status "open" ; saf:openedOn "2026-09-07"^^xsd:date .
+saf:ticket_140 a saf:ServiceTicket ; saf:raisedBy saf:cust_eshan ; saf:concerns saf:unit_AW9_7960 ; saf:hasFault saf:E07 ; saf:requiresWorkType saf:GeneralRepair ; saf:status "resolved" ; saf:openedOn "2026-06-19"^^xsd:date .
+saf:visit_140 a saf:ServiceVisit ; saf:attends saf:ticket_140 ; saf:assignedTo saf:tech_leela ; saf:visitDate "2026-06-23"^^xsd:date .
+saf:ticket_141 a saf:ServiceTicket ; saf:raisedBy saf:cust_gauri ; saf:concerns saf:unit_OC60_5233 ; saf:hasFault saf:G03 ; saf:requiresWorkType saf:GeneralRepair ; saf:status "resolved" ; saf:openedOn "2026-06-16"^^xsd:date .
+saf:ticket_142 a saf:ServiceTicket ; saf:raisedBy saf:cust_lalit ; saf:concerns saf:unit_OC60_9818 ; saf:hasFault saf:G03 ; saf:requiresWorkType saf:GeneralRepair ; saf:status "resolved" ; saf:openedOn "2026-07-28"^^xsd:date .
+saf:ticket_143 a saf:ServiceTicket ; saf:raisedBy saf:cust_mira ; saf:concerns saf:unit_DP12_1780 ; saf:hasFault saf:D02 ; saf:requiresWorkType saf:GeneralRepair ; saf:status "scheduled" ; saf:openedOn "2026-04-22"^^xsd:date .
+saf:visit_143 a saf:ServiceVisit ; saf:attends saf:ticket_143 ; saf:assignedTo saf:tech_kiran ; saf:visitDate "2026-04-27"^^xsd:date .

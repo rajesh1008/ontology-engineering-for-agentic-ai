@@ -1,0 +1,21 @@
+=== PART A: PROV-O PROVENANCE & DELEGATION TRACE ===
+  decision_541 <- activity=act_eligibility_541 | agent=agent_booking_bot (onBehalfOf=tech_meera) | ontology_version=0.5.4
+
+=== PART B: OWL-TIME HALF-OPEN WARRANTY INTERVALS ===
+  Contiguous pair time:intervalMeets=True | 2027-05-21 covered=True
+  Gapped pair     time:intervalMeets=False | 2027-05-21 covered=False (1-day gap caught!)
+
+=== PART C: SOSA/SSN OBSERVATIONS + QUDT UNIT NORMALISATION ===
+  obs_541_ok: raw=4.0 DEG_C -> 4.0 °C | fault_f12=False
+  obs_542_fault_f: raw=49.1 DEG_F -> 9.5 °C | fault_f12=True
+
+=== PART D: DCAT 3 VERSIONING + DQV QUALITY GATE ===
+  dataset=ds_saffron_abox_0_5_4 v0.5.4 (prev=ds_saffron_abox_0_5_3) | DQV pass_rate=0.985 | gate(>=0.95)=True
+
+=== PART E: ODRL 2.2 AGENT ACCESS POLICY EVALUATION ===
+  bot read (purpose=service_booking):     PERMITTED (duties=['attribute'])
+  bot read (purpose=marketing_analytics): DENIED_DEFAULT
+  bot distribute (external_training):     PROHIBITED
+
+=== PART F: EXPANDED-IRI LOCAL-TWIN LINTER ===
+  Detected unapproved local twin: ['local_twin_of_standard:bulletinTitle->dcterms:title']

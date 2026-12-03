@@ -1,0 +1,9 @@
+1. 14 visits; participants recorded per visit: technician (assignedTo), ticket (attends); customer and appliance only through the ticket
+2. visits dated before their ticket was opened: 0 []
+   days from opening to visit: min 1, median 4, max 6
+3. technician does not serve the customer's city: 0 []
+4. one technician, two visits on the same day: 0 {}
+5. status of the attended ticket: {'resolved': 10, 'scheduled': 4}
+   resolved tickets with no visit at all: 9
+6. visits on 'scheduled' tickets (planned, not yet happened?) as of 2026-11-28: 4; dated in the past: [('visit_108', '2026-04-25'), ('visit_115', '2026-04-25'), ('visit_143', '2026-04-27'), ('visit_120', '2026-08-06')]
+7. the 9 resolved tickets with no visit, by number of technicians who serve the city and hold the model: {0: 9}

@@ -1,0 +1,44 @@
+@prefix saf:  <https://example.org/saffron#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix owl:  <http://www.w3.org/2002/07/owl#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
+# Fictional teaching data (Saffron Appliances is invented).
+
+# ---- ontology (TBox): classes, labels, domains and ranges
+saf:Customer a owl:Class ; skos:prefLabel "customer" .
+saf:Appliance a owl:Class ; skos:prefLabel "appliance" .
+saf:Refrigerator a owl:Class ; rdfs:subClassOf saf:Appliance ;
+    skos:prefLabel "refrigerator" ; skos:altLabel "fridge", "frost-free" .
+saf:WashingMachine a owl:Class ; rdfs:subClassOf saf:Appliance ;
+    skos:prefLabel "washing machine" ; skos:altLabel "washer" .
+saf:Warranty a owl:Class ; skos:prefLabel "warranty" .
+saf:StandardWarranty a owl:Class ; rdfs:subClassOf saf:Warranty .
+saf:ServiceTicket a owl:Class ; owl:disjointWith saf:Appliance .
+saf:Technician a owl:Class .
+saf:Locality a owl:Class .
+saf:owns a owl:ObjectProperty ; rdfs:domain saf:Customer ; rdfs:range saf:Appliance .
+saf:coveredBy a owl:ObjectProperty ; rdfs:domain saf:Appliance ; rdfs:range saf:Warranty .
+saf:concerns a owl:ObjectProperty ; rdfs:domain saf:ServiceTicket ; rdfs:range saf:Appliance .
+saf:livesIn a owl:ObjectProperty ; rdfs:domain saf:Customer ; rdfs:range saf:Locality .
+saf:certifiedFor a owl:ObjectProperty ; rdfs:domain saf:Technician .
+saf:validFrom a owl:DatatypeProperty ; rdfs:domain saf:Warranty .
+saf:validUntil a owl:DatatypeProperty ; rdfs:domain saf:Warranty .
+
+# ---- data (ABox)
+saf:KoregaonPark a saf:Locality ; skos:prefLabel "Koregaon Park" ; saf:inCity "Pune" .
+saf:Kothrud a saf:Locality ; skos:prefLabel "Kothrud" ; saf:inCity "Pune" .
+saf:cust_anita_k a saf:Customer ; saf:name "Anita Kulkarni" ; saf:livesIn saf:KoregaonPark ;
+    saf:owns saf:FL340-2291, saf:AW7-0817 .
+saf:cust_anita_p a saf:Customer ; saf:name "Anita Patil" ; saf:livesIn saf:Kothrud ;
+    saf:owns saf:FL340-2290 .
+saf:FL340-2291 a saf:Refrigerator ; saf:ofModel saf:FrostLine340 ; saf:coveredBy saf:W-std-2291 .
+saf:FL340-2290 a saf:Refrigerator ; saf:ofModel saf:FrostLine340 ; saf:coveredBy saf:W-std-2290 .
+saf:AW7-0817 a saf:WashingMachine ; saf:ofModel saf:AquaWave7 ; saf:coveredBy saf:W-std-0817 .
+saf:W-std-2291 a saf:StandardWarranty ; saf:validFrom "2025-03-10"^^xsd:date ; saf:validUntil "2027-03-09"^^xsd:date .
+saf:W-std-2290 a saf:StandardWarranty ; saf:validFrom "2024-07-01"^^xsd:date ; saf:validUntil "2026-06-30"^^xsd:date .
+saf:W-std-0817 a saf:StandardWarranty ; saf:validFrom "2025-08-18"^^xsd:date ; saf:validUntil "2027-08-17"^^xsd:date .
+saf:tech_ravi a saf:Technician ; saf:certifiedFor saf:FrostLine340 ; saf:serves "Pune" ;
+    saf:freeOn "2026-12-01"^^xsd:date .
+saf:tech_meera a saf:Technician ; saf:certifiedFor saf:FrostLine340, saf:AquaWave7 ; saf:serves "Pune" ;
+    saf:freeOn "2026-12-03"^^xsd:date .

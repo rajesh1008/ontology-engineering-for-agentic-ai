@@ -1,0 +1,50 @@
+@prefix saf:  <https://example.org/saffron#> .
+@prefix svc:  <https://example.org/saffron-service#> .
+@prefix unit: <http://qudt.org/vocab/unit/> .
+@prefix qudt: <http://qudt.org/schema/qudt/> .
+@prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
+# Section 3.1 lab data (fictional teaching data). Canonical facts come from the reference sheet
+# (../ch02_s2_4_reference_sheet/reference_sheet.ttl), which the lab loads beside this file.
+# Everything here is LAB ONLY: Chapter 3's tickets use the 300 block.
+
+# ---- composition
+saf:comp_2291  a saf:Compressor ; saf:directPartOf saf:FL340-2291 .
+saf:motor_2291 a saf:Motor ;      saf:directPartOf saf:comp_2291 .
+
+# ---- identifiers: the sales record and the service system's record of one fridge
+saf:FL340-2291     saf:serial "FL340-2291" .
+svc:unit_FL_2291   a saf:Appliance ; saf:serial "FL340-2291" ; svc:installedBy saf:tech_ravi .
+saf:FL340-2290     saf:serial "FL340-2290" .
+
+# ---- people, roles and relationships with dates
+saf:cust_anita_k a saf:Person . saf:cust_anita_p a saf:Person . saf:tech_ravi a saf:Person . saf:tech_meera a saf:Person .
+saf:cust_anita_k saf:firstName "Anita" ; saf:city "Pune" .
+saf:cust_anita_p saf:firstName "Anita" ; saf:city "Pune" .
+saf:cr_anita_k a saf:CustomerRelationship ; saf:party saf:cust_anita_k ; saf:validFrom "2025-03-10"^^xsd:date .
+saf:cr_anita_p a saf:CustomerRelationship ; saf:party saf:cust_anita_p ; saf:validFrom "2024-07-01"^^xsd:date .
+saf:cr_ravi    a saf:CustomerRelationship ; saf:party saf:tech_ravi ;    saf:validFrom "2026-11-14"^^xsd:date .
+saf:emp_ravi   a saf:Employment ; saf:party saf:tech_ravi ;  saf:validFrom "2022-04-01"^^xsd:date .
+saf:emp_meera  a saf:Employment ; saf:party saf:tech_meera ; saf:validFrom "2021-09-15"^^xsd:date .
+saf:AW7-0950 a saf:WashingMachine ; saf:ofModel saf:AquaWave7 ; saf:serial "AW7-0950" .
+saf:tech_ravi saf:owns saf:AW7-0950 .
+
+# ---- events: tickets and visits (ticket_101 is on the reference sheet: FL340-2291, fault F12)
+saf:ticket_101 saf:faultCode "F12" ; saf:opened "2026-11-30"^^xsd:date .
+saf:ticket_301 a saf:ServiceTicket ; saf:concerns saf:FL340-2291 ; saf:faultCode "F12" ; saf:opened "2026-06-11"^^xsd:date .
+saf:ticket_302 a saf:ServiceTicket ; saf:concerns saf:FL340-2291 ; saf:faultCode "F12" ; saf:opened "2026-10-19"^^xsd:date .
+saf:ticket_303 a saf:ServiceTicket ; saf:concerns saf:AW7-0817 ;  saf:faultCode "E21" ; saf:opened "2026-10-07"^^xsd:date .
+saf:visit_301 a saf:ServiceVisit ; saf:forTicket saf:ticket_301 ; saf:byTechnician saf:tech_ravi ;
+    saf:onDate "2026-06-12"^^xsd:date ; saf:outcome "fixed" ;
+    saf:duration [ qudt:numericValue 90 ; qudt:unit unit:MIN ] ; saf:distance [ qudt:numericValue 12 ; qudt:unit unit:KiloM ] .
+saf:visit_302 a saf:ServiceVisit ; saf:forTicket saf:ticket_302 ; saf:byTechnician saf:tech_ravi ;
+    saf:onDate "2026-10-20"^^xsd:date ; saf:outcome "part ordered" ;
+    saf:duration [ qudt:numericValue 90 ] ; saf:distance [ qudt:numericValue 12 ; qudt:unit unit:KiloM ] .
+saf:visit_303 a saf:ServiceVisit ; saf:forTicket saf:ticket_302 ; saf:byTechnician saf:tech_meera ;
+    saf:onDate "2026-10-27"^^xsd:date ; saf:outcome "fixed" ;
+    saf:duration [ qudt:numericValue 1.5 ; qudt:unit unit:HR ] ; saf:distance [ qudt:numericValue 7.5 ; qudt:unit unit:MI ] .
+saf:visit_304 a saf:ServiceVisit ; saf:forTicket saf:ticket_303 ; saf:byTechnician saf:tech_meera ;
+    saf:onDate "2026-10-08"^^xsd:date ; saf:outcome "fixed" ;
+    saf:duration [ qudt:numericValue 45 ; qudt:unit unit:MIN ] ; saf:distance [ qudt:numericValue 9 ; qudt:unit unit:KiloM ] .
+
+# ---- designs (product models) are individuals of ProductModel; units point to them with ofModel
+saf:FrostLine340 a saf:ProductModel . saf:AquaWave7 a saf:ProductModel .

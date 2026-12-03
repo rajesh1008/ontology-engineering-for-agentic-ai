@@ -1,0 +1,78 @@
+=== A. Constraint check on tagged classes (rigidity, identity, unity, dependence)
+  draft: 22 classes, 17 asserted links, 27 links with inherited ones; untagged: none
+    VIOLATION Compressor < Refrigerator: I: Compressor lacks applianceSerial, assetTag | U: Compressor lacks applianceFunction
+    VIOLATION Organization < Customer: R: anti-rigid Customer subsumes rigid Organization | D: dependent Customer subsumes independent Organization
+    VIOLATION PartsLot < Component: I: PartsLot lacks componentSerial | U: Component has unity, PartsLot has none
+    VIOLATION Person < Customer: R: anti-rigid Customer subsumes rigid Person | D: dependent Customer subsumes independent Person
+    VIOLATION Person < WarrantyHolder: R: anti-rigid WarrantyHolder subsumes rigid Person | D: dependent WarrantyHolder subsumes independent Person
+    VIOLATION Technician < OnDutyTechnician: D: Technician is not dependent on DutyAssignment
+    VIOLATION Warranty < Asset: I: Warranty lacks assetTag | U: Asset has unity, Warranty has none
+    inherited Compressor < Appliance: I: Compressor lacks applianceSerial, assetTag | U: Compressor lacks applianceFunction
+    inherited Compressor < Asset: I: Compressor lacks assetTag
+    inherited StandardWarranty < Asset: I: StandardWarranty lacks assetTag | U: Asset has unity, StandardWarranty has none
+    anti-rigid sortals with no rigid class supplying their identity: ['OnDutyTechnician', 'Technician']
+    permitted, membership changes over time: ClosedTicket < ServiceTicket, Customer < Party, OpenTicket < ServiceTicket
+  revised: 22 classes, 16 asserted links, 20 links with inherited ones; untagged: none
+    anti-rigid sortals with no rigid class supplying their identity: none
+    permitted, membership changes over time: Customer < Party, Technician < Person
+  revised backbone (rigid classes only, direct links): 14
+    Appliance < Asset; Compressor < Component; CustomerRelationship < Relationship; DutyAssignment < Relationship
+    Igniter < Component; Organization < Party; PartInstallation < Relationship; Person < Party
+    Refrigerator < Appliance; ServiceTicket < Record; StandardWarranty < Warranty; StatusAssignment < Relationship
+    Warranty < Contract; WashingMachine < Appliance
+
+=== B. The same constraints as OWL 2 RL axioms over classes as individuals (after OntOWLClean)
+  draft: 7 clash(es) found by query in the meta-level graph; owlrl wrote 6 error message(s) (2 complement clashes by query, 1 complement message(s) from owlrl)
+    Customer: typed AntiRigidClass and its complement
+    Organization: typed NonDependentClass and DependentClass
+    PartsLot: typed NonUnityClass and UnityClass
+    Person: typed NonDependentClass and DependentClass
+    StandardWarranty: typed NonUnityClass and UnityClass
+    Warranty: typed NonUnityClass and UnityClass
+    WarrantyHolder: typed AntiRigidClass and its complement
+  revised: 0 clash(es) found by query in the meta-level graph; owlrl wrote 0 error message(s)
+  asserted draft violations with no clash on either class: Compressor < Refrigerator, Technician < OnDutyTechnician
+
+=== C. Same data, two taxonomies (sheet + lab data; OWL 2 RL closure)
+  draft: 226 asserted triples, 617 after closure; revised: 223 asserted, 647 after closure
+  draft clashes: ['ticket_304 is both OpenTicket and ClosedTicket']
+  revised clashes: none
+  customers on 2026-11-30:
+    draft (members of Customer): cust_anita_k, cust_anita_p, org_cafe_301, tech_meera, tech_ravi
+    revised (CustomerRelationship in force): cust_anita_k, cust_anita_p, org_cafe_301, tech_ravi
+  technicians on duty on 2026-12-01:
+    draft (members of OnDutyTechnician): tech_meera, tech_ravi
+    revised (DutyAssignment on that day): tech_meera
+    counterexample to 'every Technician is an OnDutyTechnician' on 2026-12-01: tech_ravi
+  draft Refrigerator: 5 individuals: FL340-2290; FL340-2291; FL340-2295; comp_2291; comp_2291_a
+  revised Refrigerator: 3 individuals: FL340-2290; FL340-2291 = asset_2291_a = asset_2291_b; FL340-2295
+  draft: warranties on the asset register: 3 ['W-std-0817', 'W-std-2290', 'W-std-2291']; components to recall from lot_301: 7 (incl. lot_301 itself)
+  revised: warranties on the asset register: 0; components to recall from lot_301: 6
+  ticket_304 status: draft types ['ClosedTicket', 'OpenTicket', 'ServiceTicket']; revised on 2026-11-25: Closed since 2026-11-20; on 2026-11-30: Open since 2026-11-30
+
+=== D. Identity over a part swap (FL340-2291, compressor replaced at visit_303 on 2026-10-27)
+  draft key (serial, compressorSerial): 3 individual(s): FL340-2291; asset_2291_a; asset_2291_b
+  revised key (serial): 1 individual(s): FL340-2291 = asset_2291_a = asset_2291_b
+  draft: ticket_101 -> asset_2291_b; cover on 2026-11-30: UNKNOWN (no warranty reaches this record); F12 tickets for this fridge: 1 (ticket_101)
+  revised: ticket_101 -> asset_2291_b; cover on 2026-11-30: W-std-2291 IN FORCE (2025-03-10 to 2027-03-09); F12 tickets for this fridge: 3 (ticket_101, ticket_301, ticket_302)
+  revised: compressor in FL340-2291 on 2026-06-12: comp_2291_a
+  revised: compressor in FL340-2291 on 2026-12-01: comp_2291
+
+=== E. Review log for the draft (one row per asserted link)
+  Appliance < Asset                fails -    keep
+  ClosedTicket < ServiceTicket     fails -    derive: status = dated StatusAssignment; no retyping
+  Compressor < Refrigerator        fails IU   replace: Compressor < Component; dated PartInstallation
+  Customer < Party                 fails -    keep (role under a category)
+  Igniter < Component              fails -    keep
+  OpenTicket < ServiceTicket       fails -    derive: status = dated StatusAssignment; no retyping
+  Organization < Customer          fails RD   replace: Organization < Party; customer = dated CustomerRelationship
+  PartsLot < Component             fails IU   replace: PartsLot disjoint with Component; Igniter memberOf PartsLot
+  Person < Customer                fails RD   replace: Person < Party; customer = dated CustomerRelationship
+  Person < WarrantyHolder          fails RD   drop: holder = party of a Warranty (relation)
+  Refrigerator < Appliance         fails -    keep
+  ServiceTicket < Record           fails -    keep
+  StandardWarranty < Warranty      fails -    keep
+  Technician < OnDutyTechnician    fails D    replace: Technician < Person; duty = dated DutyAssignment
+  Warranty < Asset                 fails IU   drop: Asset disjoint with Contract; Warranty covers an Appliance
+  Warranty < Contract              fails -    keep
+  WashingMachine < Appliance       fails -    keep

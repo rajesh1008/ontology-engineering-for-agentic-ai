@@ -1,0 +1,176 @@
+
+A. Minting names: a naming policy as code
+-----------------------------------------
+reference sheet: 42 distinct IRIs in the saf: namespace; admitted 42; flagged 0
+individual IRIs by pattern: appliance 4, customer 2, technician 2, ticket 8, warranty 3
+candidate batch:
+  admit  https://example.org/saffron#cust_anita_k  
+  refuse https://example.org/saffron#Anita-Kulkarni  no_pattern_matches
+  refuse http://example.org/saffron#cust_anita_k  scheme_not_https, outside_namespace
+  refuse https://example.org/saffron/dept/field/v3/Customer  version_or_org_in_path, outside_namespace
+  admit  https://example.org/saffron#W-std-2291  
+  refuse https://example.org/saffron#Caf\xe9  not_ascii_nfc, no_pattern_matches
+  refuse https://example.org/saffron#cust_\u0430nita_k  not_ascii_nfc, no_pattern_matches
+  refuse https://example.org/other#cust_anita_k  outside_namespace
+
+B. Prefixes as a contract: a registry the files are checked against
+-------------------------------------------------------------------
+good.ttl             admit  
+wrong_expansion.ttl  refuse  saf: bound to http://example.org/saffron#, registry says https://example.org/saffron#
+dc_for_dcterms.ttl   refuse  dc: not registered
+two_aliases.ttl      refuse  saffron: alias of registered saf:
+retired_write.ttl    refuse  saf0: retired namespace, read-only
+a retired prefix is allowed for a read: True
+SPARQL PREFIX saf: <https://example.org/saffron#> -> 1 row(s)
+SPARQL PREFIX saf: <http://example.org/saffron#> -> 0 row(s)
+dc:created and dcterms:created are the same predicate: False
+
+C. Readable Turtle: layout is for people, the graph is for machines
+-------------------------------------------------------------------
+stanza            5 line(s), 224 bytes, 3 triples, isomorphic to the stanza: True
+one-line          2 line(s), 215 bytes, 3 triples, isomorphic to the stanza: True
+repeated subject  5 line(s), 246 bytes, 3 triples, isomorphic to the stanza: True
+full IRIs         3 line(s), 289 bytes, 3 triples, isomorphic to the stanza: True
+  lint stanza            ok
+  lint one-line          several predicates on one line
+  lint repeated subject  subject saf:W-std-2291 repeated: merge into one stanza
+  lint full IRIs         ok
+rdflib's own Turtle for the stanza (sorted, prefixes it chose):
+  @prefix saf: <https://example.org/saffron#> .
+  @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+  
+  saf:W-std-2291 a saf:StandardWarranty ;
+      saf:validFrom "2025-03-10"^^xsd:date ;
+      saf:validUntil "2027-03-09"^^xsd:date .
+
+D. Datatypes: what the literal says about its value
+---------------------------------------------------
+OWL 2 Section 4 'Datatype Maps' of the saved specification names 37 xsd datatypes and facets
+  xsd:string         named
+  xsd:boolean        named
+  xsd:integer        named
+  xsd:decimal        named
+  xsd:dateTime       named
+  xsd:dateTimeStamp  named
+  xsd:date           NOT named
+  as stored by the parser   python value  (?o = 12)  same term as r1
+  r1  "12"^^xsd:integer      12       true   True
+  r2  "12.0"^^xsd:decimal    12.0     true   False
+  r3  "12"                   12       false  False
+  r4  "12.0"^^xsd:double     12.0     true   False
+  r5  "12"^^xsd:integer      12       true   True
+  r6  "12.0"^^xsd:decimal    12.0     true   False
+parser warnings while loading the boolean file: ["Parsing weird boolean, 'yes' does not map to True or False"]
+boolean literals as stored by the parser (b1 true, b2 "1", b3 "True", b4 "yes", b5 untyped "false", b6 bare true):
+  b1 "true"^^xsd:boolean      value True   FILTER(?v) rows 1  FILTER(!?v) rows 0
+  b2 "true"^^xsd:boolean      value True   FILTER(?v) rows 1  FILTER(!?v) rows 0
+  b3 "true"^^xsd:boolean      value True   FILTER(?v) rows 1  FILTER(!?v) rows 0
+  b4 "false"^^xsd:boolean     value False  FILTER(?v) rows 0  FILTER(!?v) rows 1
+  b5 "false"                  value false  FILTER(?v) rows 1  FILTER(!?v) rows 0
+  b6 "true"^^xsd:boolean      value True   FILTER(?v) rows 1  FILTER(!?v) rows 0
+boundary mapper: {'True': '"true"^^xsd:boolean', 'yes': '"true"^^xsd:boolean', '1': '"true"^^xsd:boolean', 'maybe': 'refused'}
+
+E. Calendar days and instants
+-----------------------------
+XSD 1.1 says dateTimeStamp is dateTime with a required time zone offset: True
+XSD 1.1 says equal values with different offsets are not identical: True
+lexical forms accepted as xsd:dateTimeStamp: {'2026-05-21T00:00:00': False, '2026-05-21T00:00:00Z': True, '2026-05-21T00:00:00+05:30': True}
+rdflib 7.6.0 and xsd:dateTimeStamp: python value of s1 None, of the dateTime twin s3 True; unzoned lexical form accepted without complaint: True; two stamps of one instant (=): None; stamp vs the same dateTime (=): false
+FILTER(?v = probe): which of w1..w5 match each probe literal
+  "2026-05-21"^^xsd:date                        -> w1
+  "2026-05-21T00:00:00"^^xsd:dateTime           -> w2
+  "2026-05-21T00:00:00Z"^^xsd:dateTime          -> w3
+  "2026-05-21T00:00:00+05:30"^^xsd:dateTime     -> w4, w5
+  "2026-05-20T18:30:00Z"^^xsd:dateTime          -> w4, w5
+w4 vs w5: (?a = ?b) true, sameTerm false
+unzoned w2 vs zoned w3: (=) false, (<) true;  date w1 vs dateTime w3: (=) false
+XPath F&O 3.1 says an operand without a time zone gets the implicit timezone of the dynamic context: True
+loader normalizes lexical forms = True: 'Z' form kept as '2026-05-21T00:00:00+00:00'; '+00:00' form kept as '2026-05-21T00:00:00+00:00'; same term True; value equal True
+loader normalizes lexical forms = False: 'Z' form kept as '2026-05-21T00:00:00Z'; '+00:00' form kept as '2026-05-21T00:00:00+00:00'; same term False; value equal True
+DAY(w5's literal) = 20 and STR = 2026-05-20T18:30:00+00:00: DAY reads the components as written; it does not convert to India's day
+the instant 2027-03-09T20:00:00Z falls on 2027-03-09 in UTC and on 2027-03-10 in Asia/Calcutta (+05:30)
+'midnight on the 21st' written by a UTC runner: 2026-05-21T00:00:00Z; by a mapper told +05:30: 2026-05-21T00:00:00+05:30; hours apart: 5.5
+sheet: saf:W-std-2291 validFrom 2025-03-10 validUntil 2027-03-09 (both xsd:date; the last day is covered)
+claim instant          in India                       naive-UTC-midnight  UTC-day  India-day (policy)
+2025-03-09T18:29:59Z   23:59:59 IST on 9 Mar 2025     False              False    False
+2025-03-09T18:30:00Z   00:00:00 IST on 10 Mar 2025    False              False    True
+2027-03-09T00:00:00Z   05:30 IST on the last day      True               True     True
+2027-03-09T18:29:59Z   23:59:59 IST on the last day   False              True     True
+2027-03-09T18:30:00Z   00:00:00 IST the day after     False              True     False
+2027-03-09T20:00:00Z   01:30 IST the day after        False              True     False
+half-open instants and 'convert, then compare days' agree on 288 of 288 half-hourly instants around both boundaries
+policies disagree on 4 of 6 instants
+
+F. Unicode and encoding
+-----------------------
+'Café' precomposed 0xe9 vs decomposed ['0x65', '0x301']: equal as strings False; equal after NFC True
+rdflib stores 2 distinct subjects for the two spellings (RDF compares IRIs character by character)
+RFC 3987 §5.3.2.2 says equivalence 'MUST rely on' IRIs being pre-normalized: True
+hyphen U+002D vs en dash U+2013 in SB-01: equal False; SHACL-style pattern SB-[0-9]+ matches the dash copy: False
+Latin vs Cyrillic 'a' in cust_anita_k: look alike, equal False, ascii True vs False, code point of the first difference 0x430
+UTF-8 file with a byte-order mark: decoded text starts with '@prefix': False
+  parse(data=<bytes>)                        -> BadSyntax
+  parse(data=<str decoded as utf-8>)         -> BadSyntax
+  parse(data=<str decoded as utf-8-sig>)     -> 1 triple(s)
+  parse(source=<BytesIO>)                    -> 1 triple(s)
+  parse(<file path>)                         -> 1 triple(s)
+  parse(open(path, 'r', encoding='utf-8'))   -> BadSyntax
+plain UTF-8 bytes via parse(data=<bytes>): 1 triple(s)
+UTF-16 copy decoded as UTF-8: UnicodeDecodeError: 'utf-8' codec can't decode byte 0xff in position 0: inva
+Turtle 1.1 says the content encoding is always UTF-8: True
+mint_local: {'cafe + U+0301': None, 'cyrillic a': None, 'cust_anita_k': 'cust_anita_k'}
+
+G. Graph layout: five named graphs, a write gate, and a description that matches the data
+-----------------------------------------------------------------------------------------
+graph sizes (triples): {'gr:inferred': 3, 'gr:master': 110, 'gr:ontology': 11, 'gr:run/r-2026-12-02-001': 2, 'gr:staging': 4}
+inferred graph rebuilt from master twice: 3 then 3 triples (disposable and rebuildable)
+  agent     -> gr:master                      validated=False refused: agent may not write master
+  agent     -> gr:staging                     validated=False allowed
+  agent     -> gr:run/r-2026-12-02-001        validated=False allowed
+  reasoner  -> gr:inferred                    validated=False allowed
+  reasoner  -> gr:master                      validated=False refused: reasoner may not write master
+  promoter  -> gr:master                      validated=False refused: promotion needs validation and review
+  promoter  -> gr:master                      validated=True  allowed
+  steward   -> gr:ontology                    validated=False allowed
+'who owns what' rows: GRAPH master 3; GRAPH staging 2; default graph (default_union=False) 0; GRAPH ?g over every graph 5
+same data with default_union=True: default graph answers 5 rows, i.e. staging claims are mixed in
+promotion of the two staged claims:
+  cust_anita_k owns FL340-2295: promoted, saf:promotion_001
+  cust_anita_p owns W-std-2291 : refused by SHACL
+after promotion: master 111 staging 3 provenance 4
+every VoID / SPARQL SD term used below appears in the saved specification: True
+description counts equal recounted graph sizes: True
+  sd:name gr:inferred                      void:triples    3  void:distinctSubjects   2
+  sd:name gr:master                        void:triples  111  void:distinctSubjects  45
+  sd:name gr:ontology                      void:triples   11  void:distinctSubjects   7
+  sd:name gr:provenance                    void:triples    4  void:distinctSubjects   1
+  sd:name gr:run/r-2026-12-02-001          void:triples    2  void:distinctSubjects   1
+  sd:name gr:staging                       void:triples    3  void:distinctSubjects   2
+
+H. Durable references: blank nodes, skolem IRIs, natural keys and relative IRIs
+-------------------------------------------------------------------------------
+one anonymous warranty parsed three times: label sets overlap 0 times; isomorphic: True
+N-Triples round trip keeps the label: False; isomorphic: True
+JSON-LD round trip keeps the label: True; isomorphic: True
+skolemized IRIs start with https://example.org/.well-known/genid/ : True; the same IRI from two parses: False
+minted from ('FL340-2291', 'standard', 1): saf:W-65483fa1be; sequence 2: saf:W-ac07cfc1b5
+minted from (unit, kind, sequence): same inputs twice -> same IRI True; next sequence -> different IRI True; naming policy admits it: True
+if the key includes a date that is later corrected, the IRI changes: True (so keep corrected facts out of the key)
+  base https://example.org/saffron/     -> https://example.org/saffron/warranty/FL340-2291-2025
+  base file:///home/runner/work/        -> file:///home/runner/work/warranty/FL340-2291-2025
+citation check on the kinds of name an agent may be handed:
+  https://example.org/saffron#W-std-2291       citable
+  saf:W-std-2291                               citable after expansion to https://example.org/saffron#W-std-2291
+  _:w239                                       identifier_not_stable
+  store://node/88                              identifier_not_stable
+  warranty/FL340-2291-2025                     relative_iri_unpinned_base
+  "FL340-2291"                                 literal: lookup key only, bind then cite the IRI
+  "Anita Kulkarni"@en                          literal: lookup key only, bind then cite the IRI
+
+I. Changing a name: deprecation, replacement and migration
+----------------------------------------------------------
+a serial mistyped at minting: 5 triple(s) use saf:FL304-2290; 0 use the correct saf:FL340-2290
+resolve a -> b -> c: saf:c (ok); resolve a -> b -> a: loop
+after migration: 110 -> 113 triples (3 deprecation-record triples added); other uses of the old IRI: 0; the rest equals the reference sheet: True
+triples that mention either name, excluding the link triples: keep the old name and assert owl:sameAs: 5 asserted, 10 after OWL 2 RL closure; migrate and record the replacement: 5 asserted, 5 after closure
+lab done

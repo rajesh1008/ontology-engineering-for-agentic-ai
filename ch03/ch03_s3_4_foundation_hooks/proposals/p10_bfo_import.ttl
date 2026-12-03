@@ -1,0 +1,4 @@
+@prefix owl:  <http://www.w3.org/2002/07/owl#> .
+# P10 (fictional): an analytics module that imports BFO 2020 by its version IRI, after review.
+<https://example.org/saffron-analytics> a owl:Ontology ;
+    owl:imports <http://purl.obolibrary.org/obo/bfo/2020/bfo-core.ttl> .

@@ -1,0 +1,45 @@
+# Chapter 108: the pattern library as data. Each row names the failure it prevents and,
+# for each desk where this handbook demonstrates it, the lab output and a line that must be in it.
+# All desks are fictional teaching cases.
+rows:
+  - pattern: Identity, not a name
+    evidence:
+      - {desk: Meridian, chapter: 105, file: ch105_meridian.txt, line: "1. customer is not an accepted customer identifier"}
+      - {desk: Investigations, chapter: 107, file: ch107_desk.txt, line: "accepted identity link: False"}
+      - {desk: Saffron, chapter: 106, file: ch106_pedigree.txt, line: "-> refused"}
+  - pattern: Eligibility and official cover, not a brochure
+    evidence:
+      - {desk: Meridian, chapter: 105, file: ch105_meridian.txt, line: "3. no current Gold eligibility for this customer today (unknown is not yes)"}
+  - pattern: Consent and purpose, not a tone
+    evidence:
+      - {desk: Meridian, chapter: 105, file: ch105_meridian.txt, line: "2. no current marketing consent for this customer today"}
+      - {desk: Harbour Clinic, chapter: 101, file: ch101_agent.txt, line: "no role, care relationship or consent gives"}
+      - {desk: Saffron, chapter: 111, file: ch111_fetch_bulletin.txt, line: "purpose 'marketing' is not granted for bulletins"}
+  - pattern: Traceability as pedigree, not a similar shipment
+    evidence:
+      - {desk: Saffron, chapter: 106, file: ch106_pedigree.txt, line: "-> uncertified_document"}
+  - pattern: Evidence, decision and justification, not a fluent brief
+    evidence:
+      - {desk: Investigations, chapter: 107, file: ch107_desk.txt, line: "completeness     3/5 competency questions answered"}
+      - {desk: Meridian, chapter: 112, file: ch112_accountability.txt, line: "a write with no approving human role"}
+  - pattern: Event, role and time, not a flag on a node
+    evidence:
+      - {desk: Meridian, chapter: 105, file: ch105_meridian.txt, line: "eligible 15 Jun? True"}
+      - {desk: Saffron, chapter: 106, file: ch106_pedigree.txt, line: "as_of=2026-10-10"}
+  - pattern: Capability before action, not a prompt request
+    evidence:
+      - {desk: Meridian, chapter: 105, file: ch105_meridian.txt, line: "nominate: no verification step recorded"}
+      - {desk: Saffron, chapter: 111, file: ch111_fetch_bulletin.txt, line: "raw paths are not accepted"}
+      - {desk: Saffron, chapter: 113, file: ch113_restore.txt, line: "parameterised query returned 0 customers"}
+  - pattern: Retrieval as a cited passage, not as a record
+    evidence:
+      - {desk: Saffron, chapter: 97, file: lab10_hybrid.txt, line: "hybrid+graph  hit@1=11  hit@3=12  MRR=0.96  bad@3=0"}
+      - {desk: Investigations, chapter: 107, file: ch107_desk.txt, line: "m4  case K207  marking restricted"}
+      - {desk: Saffron, chapter: 95, file: lab08_graphrag.txt, line: "OVERRIDDEN (model said 'yes'"}
+      - {desk: Harbour Clinic, chapter: 100, file: ch100_obir.txt, line: "combined+negation"}
+  - pattern: Memory with time and rights, not a transcript
+    evidence:
+      - {desk: Saffron, chapter: 113, file: ch113_restore.txt, line: "PASS  C3 erased email for Asha stays erased"}
+      - {desk: Meridian, chapter: 112, file: ch112_accountability.txt, line: "purge or justify"}
+  - pattern: Community or structure graphs for retrieval, not a second master
+    evidence: []

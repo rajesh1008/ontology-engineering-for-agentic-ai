@@ -1,0 +1,35 @@
+Use case run on 2026-12-03 over 20 open or scheduled tickets
+
+   ticket_101  GeneralRepair        booked: Meera Joshi, Ravi Deshmukh
+   ticket_102  GeneralRepair        ALT cover lapsed or missing: refuse on cover, offer paid visit
+   ticket_103  GasIntervention      booked: Meera Joshi
+   ticket_104  GasIntervention      ALT cover lapsed or missing: refuse on cover, offer paid visit
+   ticket_106  GeneralRepair        ALT cover lapsed or missing: refuse on cover, offer paid visit
+   ticket_108  GeneralRepair        ALT cover lapsed or missing: refuse on cover, offer paid visit
+   ticket_109  GasIntervention      ALT cover lapsed or missing: refuse on cover, offer paid visit
+   ticket_113  GeneralRepair        ALT cover lapsed or missing: refuse on cover, offer paid visit
+   ticket_115  GeneralRepair        ALT cover lapsed or missing: refuse on cover, offer paid visit
+   ticket_119  GeneralRepair        ALT cover lapsed or missing: refuse on cover, offer paid visit
+   ticket_120  GeneralRepair        ALT cover lapsed or missing: refuse on cover, offer paid visit
+   ticket_124  RefrigerantHandling  ALT cover lapsed or missing: refuse on cover, offer paid visit
+   ticket_126  GeneralRepair        ALT cover lapsed or missing: refuse on cover, offer paid visit
+   ticket_127  RefrigerantHandling  6 explain: no technician in range for this model
+   ticket_130  GeneralRepair        ALT cover lapsed or missing: refuse on cover, offer paid visit
+   ticket_132  GeneralRepair        ALT cover lapsed or missing: refuse on cover, offer paid visit
+   ticket_136  GeneralRepair        ALT cover lapsed or missing: refuse on cover, offer paid visit
+   ticket_137  GeneralRepair        ALT cover lapsed or missing: refuse on cover, offer paid visit
+   ticket_139  GeneralRepair        ALT cover lapsed or missing: refuse on cover, offer paid visit
+   ticket_143  GeneralRepair        ALT cover lapsed or missing: refuse on cover, offer paid visit
+
+Outcomes:
+   17  ALT cover lapsed or missing: refuse on cover, offer paid visit   e.g. ['ticket_102', 'ticket_104', 'ticket_106', 'ticket_108']
+    2  booked   e.g. ['ticket_101', 'ticket_103']
+    1  6 explain: no technician in range for this model   e.g. ['ticket_127']
+
+Normal-flow steps reached: 1 identify x20, 2 classify x20, 3 cover x20, 4 candidates x3, 5 certification x1, 6 offer x2, 7 write x2
+Alternative flows in the use case never exercised by this data: ['ALT identity: stop and ask', 'ALT register unreachable', 'ALT supervisor override']
+
+Why cover failed (per refused ticket, first matching reason):
+   14  warranty expired before 2026-12-03
+    3  warranty does not cover this work type
+   of which tickets already had cover failing on the day they were opened: 14

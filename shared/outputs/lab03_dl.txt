@@ -1,0 +1,14 @@
+B1 pack, HermiT: consistent (0.5s)
+B1 pack, Pellet: could not run -> Exception in thread "main" java.lang.UnsupportedClassVersionError: org/apache/jena/riot/lang/LangRDFXML has been compiled by a more recent version of 
+B2 with 'validFrom rdfs:domain Warranty': INCONSISTENT (0.5s)
+B3a appliance with two models: consistent (0.5s)
+     OWL RL infers FrostLine340 owl:sameAs FrostLine520: True
+     FrostLine340 now has names: ['FrostLine 340', 'FrostLine 520']
+B3b same, plus AllDifferent on product models: INCONSISTENT (0.4s)
+B4 ontology with SelfRepairingAppliance: consistent (0.5s)
+     unsatisfiable classes: ['SelfRepairingAppliance', 'Nothing']
+B5 without a closure axiom for Ravi: consistent (0.7s)
+     inferred NotGH200Technician: []
+B5 with a closure axiom for Ravi: consistent (0.7s)
+     inferred NotGH200Technician: ['tech_ravi']
+B6 SPARQL NOT EXISTS: ['tech_imran', 'tech_kiran', 'tech_leela', 'tech_nikhil', 'tech_ravi', 'tech_sunil']

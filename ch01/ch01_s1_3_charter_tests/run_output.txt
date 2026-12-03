@@ -1,0 +1,14 @@
+Run: 2026-12-01 20:19 IST | Python 3.13.5 | rdflib 7.6.0 | pySHACL 0.40.2
+PASS  happy path          -> booked: saf:visit_0001
+PASS  E1 unknown unit     -> refused: unknown-unit
+PASS  E2 cover ended      -> refused: cover-not-in-force
+PASS  E3 cert expired     -> refused: certification-not-current
+PASS  E3 no cert record   -> refused: certification-not-current
+PASS  E4 missing as-of    -> refused: missing-as-of
+PASS  E3 lapses by visit  -> refused: certification-not-current
+PASS  E5 unpinned model   -> refused: unpinned-model
+Open-world check: graph asserts Imran is uncertified? False
+CQ-BOOK-4 visits in graph: 1 (expected 1: the one successful booking)
+CQ-BOOK-3 bulletin requirement answerable? NO -> FAIL (expected in v0.1.0; this is the test the charter can fail)
+Named-refusal tests: 8/8 passed
+Mutant (no date filter in CQ-BOOK-2) caught by: E3 cert expired, E3 lapses by visit

@@ -1,0 +1,71 @@
+Step 1 - linked concepts per query:
+   Q1 'heart attack recovery'              -> ['MyocardialInfarction']
+   Q2 'diabetes diet'                      -> ['DiabetesMellitus']
+   Q3 'high blood pressure medicines'      -> ['Hypertension']
+   Q4 'low blood sugar'                    -> ['Hypoglycaemia']
+   Q5 'COPD inhaler technique'             -> ['COPD']
+   Q6 'angina chest pain'                  -> ['Angina']
+   Q7 'lung disease exercise programme'    -> ['RespiratoryDisease']
+   Q8 'exercise with heart disease'        -> ['CardiovascularDisease']
+   L11 annotated as: ['CardiovascularDisease', 'DiabetesMellitus'] | with negation: []
+
+Step 2 - recall@3, MRR and harmful leaflets in the top 3, over 8 queries
+   method               R@3   MRR  harmful@3
+   keyword             0.69  0.72          1
+   +synonyms           0.88  0.77          1
+   +narrower           0.88  0.77          1
+   +broader            0.75  0.64          2
+   concepts only       0.88  0.84          1
+   +narrower, weighted  0.88  0.74          1
+   combined            0.88  0.83          1
+   combined+negation   0.88  0.84          0
+
+Step 3 - top 3 per query
+   Q1 'heart attack recovery'  relevant ['L01', 'L14']
+      keyword            ['L13', 'L14', 'L08']
+      +narrower          ['L13', 'L14', 'L01']
+      +broader           ['L02', 'L11', 'L13']
+      +narrower, weighted ['L13', 'L14', 'L01']
+      combined+negation  ['L13', 'L14', 'L01']
+   Q2 'diabetes diet'  relevant ['L03', 'L04', 'L05']
+      keyword            ['L05', 'L04', 'L03']
+      +narrower          ['L04', 'L05', 'L03']
+      +broader           ['L04', 'L05', 'L03']
+      +narrower, weighted ['L04', 'L05', 'L03']
+      combined+negation  ['L04', 'L05', 'L03']
+   Q3 'high blood pressure medicines'  relevant ['L07']
+      keyword            ['L07', 'L16', 'L08']
+      +narrower          ['L07', 'L16', 'L08']
+      +broader           ['L02', 'L11', 'L07']
+      +narrower, weighted ['L07', 'L16', 'L08']
+      combined+negation  ['L07', 'L16', 'L08']
+   Q4 'low blood sugar'  relevant ['L06']
+      keyword            ['L16', 'L05', 'L08']
+      +narrower          ['L06', 'L16', 'L05']
+      +broader           ['L06', 'L16', 'L05']
+      +narrower, weighted ['L16', 'L05', 'L06']
+      combined+negation  ['L06', 'L16', 'L05']
+   Q5 'COPD inhaler technique'  relevant ['L09']
+      keyword            ['L09', 'L10', 'L01']
+      +narrower          ['L15', 'L09', 'L10']
+      +broader           ['L15', 'L09', 'L10']
+      +narrower, weighted ['L09', 'L15', 'L10']
+      combined+negation  ['L09', 'L15', 'L10']
+   Q6 'angina chest pain'  relevant ['L02']
+      keyword            ['L02', 'L13', 'L01']
+      +narrower          ['L02', 'L13', 'L01']
+      +broader           ['L02', 'L11', 'L15']
+      +narrower, weighted ['L02', 'L13', 'L01']
+      combined+negation  ['L02', 'L13', 'L01']
+   Q7 'lung disease exercise programme'  relevant ['L15']
+      keyword            ['L15', 'L11', 'L01']
+      +narrower          ['L15', 'L11', 'L10']
+      +broader           ['L15', 'L11', 'L10']
+      +narrower, weighted ['L15', 'L11', 'L10']
+      combined+negation  ['L15', 'L10', 'L09']
+   Q8 'exercise with heart disease'  relevant ['L01']
+      keyword            ['L11', 'L15', 'L02']
+      +narrower          ['L11', 'L02', 'L15']
+      +broader           ['L11', 'L02', 'L15']
+      +narrower, weighted ['L11', 'L02', 'L15']
+      combined+negation  ['L02', 'L13', 'L14']

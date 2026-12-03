@@ -1,0 +1,16 @@
+# Saffron approved predicate list, version 1 (fictional). One full IRI per line.
+http://www.w3.org/1999/02/22-rdf-syntax-ns#type
+http://www.w3.org/2000/01/rdf-schema#label
+http://purl.org/dc/terms/created
+https://example.org/saffron#name
+https://example.org/saffron#owns
+https://example.org/saffron#livesIn
+https://example.org/saffron#inCity
+https://example.org/saffron#serves
+https://example.org/saffron#certifiedFor
+https://example.org/saffron#ofModel
+https://example.org/saffron#coveredBy
+https://example.org/saffron#validFrom
+https://example.org/saffron#validUntil
+https://example.org/saffron#concerns
+https://example.org/saffron#serial

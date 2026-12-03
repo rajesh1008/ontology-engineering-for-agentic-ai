@@ -1,0 +1,49 @@
+{
+  "part_a": {
+    "artifact_sha256": "3653f8e53f034b4808df6825bb119a2fd6264616a46fec639eff4f31db1a4ef4",
+    "sig_prefix": "de2d86f8ee0c5108969b00dcad23217c",
+    "verify_intact": true,
+    "tampered_digest_matches": false,
+    "verify_tampered_att": false,
+    "verify_wrong_key": false
+  },
+  "part_b": {
+    "pinned_status": "ok",
+    "unpinned_status": "import_not_pinned",
+    "diamond_conflicts": {
+      "https://example.org/saffron-kernel": [
+        "https://example.org/saffron-kernel/1.0.0",
+        "https://example.org/saffron-kernel/2.0.0"
+      ]
+    }
+  },
+  "part_c": {
+    "v100_consistent": true,
+    "v110_status": "COMPATIBLE (all baseline entailments preserved, consistent)",
+    "v200_status": "BREAKING (entailment dropped: ['anita_is_Party'])",
+    "v201_status": "BREAKING (HermiT inconsistency introduced)"
+  },
+  "part_d": {
+    "attack_priv": {
+      "findings": [
+        "privilege_escalation:cust_anita_k->ApprovedRefundRecipient"
+      ],
+      "hermit_consistent": true,
+      "priv_escalated": true
+    },
+    "attack_dor": {
+      "findings": [
+        "dor_cardinality_bomb:50000"
+      ],
+      "hermit_consistent": null,
+      "priv_escalated": false
+    },
+    "attack_prompt": {
+      "findings": [
+        "annotation_prompt_injection:Fridge"
+      ],
+      "hermit_consistent": true,
+      "priv_escalated": false
+    }
+  }
+}

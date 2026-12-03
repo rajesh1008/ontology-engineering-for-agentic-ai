@@ -1,0 +1,56 @@
+# Chapter 106 teaching data: a linked-pedigree trail for serialised igniters.
+# Saffron Appliances, its suppliers, trader and carrier are FICTIONAL.
+# The vocabulary (ped:) is a small local vocabulary written AFTER the entities of
+# Solanki's OntoPedigree pattern (Hitzler et al. 2016, ch. 14); it does not reuse the pattern's IRIs.
+@prefix ped:  <https://example.org/saffron/pedigree#> .
+@prefix saf:  <https://example.org/saffron#> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
+
+ped:kiran     a ped:Organisation ; ped:name "Kiran Components (supplier)" .
+ped:delta     a ped:Organisation ; ped:name "Delta Spares (supplier)" .
+ped:coastline a ped:Organisation ; ped:name "Coastline Traders (repacker)" .
+ped:blueline  a ped:Organisation ; ped:name "BlueLine Freight (carrier)" .
+ped:saffron   a ped:Organisation ; ped:name "Saffron Appliances (Pune dock)" .
+
+# serialised igniters: all are part P-IG-200 in the Saffron pack
+ped:IGN_8841 a ped:SerialisedItem ; ped:serial "IGN-8841" ; ped:ofPart saf:P_IG200 .
+ped:IGN_8842 a ped:SerialisedItem ; ped:serial "IGN-8842" ; ped:ofPart saf:P_IG200 .
+ped:IGN_8850 a ped:SerialisedItem ; ped:serial "IGN-8850" ; ped:ofPart saf:P_IG200 .
+
+# consignments
+ped:CN_5520 a ped:Consignment ; ped:code "CN-5520" ; ped:contains ped:IGN_8841 .
+ped:CN_7702 a ped:Consignment ; ped:code "CN-7702" ; ped:contains ped:IGN_8842, ped:IGN_8850 .
+ped:CN_5531 a ped:Consignment ; ped:code "CN-5531" ; ped:contains ped:IGN_8841, ped:IGN_8842, ped:IGN_8850 .
+
+# pedigrees (certified records), linked upstream by hasReceivedPedigree
+ped:PED_K77 a ped:Pedigree, prov:Entity ; ped:id "PED-K77" ; ped:creationStatus ped:initial ;
+  ped:createdBy ped:kiran ; ped:createdOn "2026-10-02"^^xsd:date ; ped:signedBy ped:kiran ;
+  ped:certifiesConsignment ped:CN_5520 ; ped:transaction ped:sale ; ped:owner ped:kiran ;
+  ped:readableBy "quality-investigation" .
+ped:PED_D80 a ped:Pedigree, prov:Entity ; ped:id "PED-D80" ; ped:creationStatus ped:initial ;
+  ped:createdBy ped:delta ; ped:createdOn "2026-10-04"^^xsd:date ; ped:signedBy ped:delta ;
+  ped:certifiesConsignment ped:CN_7702 ; ped:transaction ped:sale ; ped:owner ped:delta .
+  # no readableBy: Delta has not granted Saffron any dereference right
+ped:PED_C12 a ped:Pedigree, prov:Entity ; ped:id "PED-C12" ; ped:creationStatus ped:intermediate ;
+  ped:createdBy ped:coastline ; ped:createdOn "2026-10-09"^^xsd:date ; ped:signedBy ped:coastline ;
+  ped:certifiesConsignment ped:CN_5531 ; ped:transaction ped:sale ; ped:owner ped:coastline ;
+  ped:hasReceivedPedigree ped:PED_K77, ped:PED_D80 ;
+  ped:readableBy "quality-investigation", "receiving-clerk" .
+ped:PED_S03 a ped:Pedigree, prov:Entity ; ped:id "PED-S03" ; ped:creationStatus ped:final ;
+  ped:createdBy ped:saffron ; ped:createdOn "2026-10-14"^^xsd:date ; ped:signedBy ped:saffron ;
+  ped:certifiesConsignment ped:CN_5531 ; ped:transaction ped:receipt ; ped:owner ped:saffron ;
+  ped:hasReceivedPedigree ped:PED_C12 ;
+  ped:readableBy "quality-investigation", "receiving-clerk", "customer-chat" .
+
+# trace events (custody): who held the consignment, when, where
+ped:ev1 a ped:TraceEvent ; ped:recordedBy ped:kiran ; ped:action "ship"    ; ped:consignment ped:CN_5520 ; ped:custodian ped:kiran     ; ped:on "2026-10-03"^^xsd:date .
+ped:ev2 a ped:TraceEvent ; ped:recordedBy ped:delta ; ped:action "ship"    ; ped:consignment ped:CN_7702 ; ped:custodian ped:delta     ; ped:on "2026-10-05"^^xsd:date .
+ped:ev3 a ped:TraceEvent ; ped:recordedBy ped:coastline ; ped:action "repack"  ; ped:consignment ped:CN_5531 ; ped:custodian ped:coastline ; ped:on "2026-10-09"^^xsd:date .
+ped:ev4 a ped:TraceEvent ; ped:recordedBy ped:saffron ; ped:action "carry"   ; ped:consignment ped:CN_5531 ; ped:custodian ped:blueline  ; ped:on "2026-10-11"^^xsd:date .
+ped:ev5 a ped:TraceEvent ; ped:recordedBy ped:saffron ; ped:action "receive" ; ped:consignment ped:CN_5531 ; ped:custodian ped:saffron   ; ped:on "2026-10-14"^^xsd:date .
+ped:ev6 a ped:TraceEvent ; ped:recordedBy ped:saffron ; ped:action "fit"     ; ped:item ped:IGN_8841 ; ped:fittedTo saf:unit_SN_441 ; ped:custodian ped:saffron ; ped:on "2026-11-02"^^xsd:date .
+
+# a document: evidence, not an event, not a pedigree
+ped:doc_PL_118 a ped:Document ; ped:title "Coastline packing list PL-118 (PDF)" ; ped:receivedOn "2026-10-14"^^xsd:date ;
+  ped:mentionsSerial "IGN-8841", "IGN-8842", "IGN-9100" .

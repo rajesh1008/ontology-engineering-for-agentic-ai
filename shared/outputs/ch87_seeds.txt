@@ -1,0 +1,26 @@
+1. Reproducibility with the shipped seed 20261128
+   shipped data.ttl sha 13a6d99e3488; rebuild 1 13a6d99e3488; rebuild 2 13a6d99e3488
+   byte-identical to shipped: True | isomorphic: True
+
+2. Answers across 20 seeds (shipped seed vs 19 others)
+   CQ1             seed-invariant         shipped: [Meera Joshi] (n=1)
+   CQ2             seed-invariant         shipped: [Farah Shaikh, Meera Joshi, Tara Kulkarni] (n=3)
+   CQ3             seed-invariant         shipped: [Gold] (n=1)
+   CQ4             20 distinct answers    shipped: [ticket_102, ticket_106, ticket_119, ticket_124 ...] (n=9)  sizes 2..9
+   CQ5             seed-invariant         shipped: [SB-11] (n=1)
+   CQ6             seed-invariant         shipped: [P-CR-340] (n=1)
+   CQ7             seed-invariant         shipped: [F12] (n=1)
+   CQ8             20 distinct answers    shipped: [Aarav Bhosale, Anita Kulkarni, Deepa Pillai, Harsh Iyer ...] (n=8)  sizes 8..8
+   open tickets    9 distinct answers     shipped: [13] (n=1)  sizes 6..17
+   SHACL conforms  seed-invariant         shipped: [False] (n=1)
+
+3. Seeds whose data fails the shipped shapes: [20261128, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19]
+
+4. What fails, shipped seed, and how many seeds share each violation
+   unit_SN_441    serialNumber   PatternConstraintComponent   in 20/20 seeds
+   violations seen only under other seeds: 2 e.g. [('w_5389', 'validFrom', 'MaxCountConstraintComponent'), ('w_5389', 'validUntil', 'MaxCountConstraintComponent')]
+
+5. Where the extra violations come from
+   seed 6: w_5389 is shared by unit_FL520_5389 + unit_DP12_5389
+   seed 6: appliances 31, warranties 31 (shipped: 31 and 32)
+   27 generated serials drawn from 9000 four-digit numbers: P(at least one collision) = 3.8% per seed

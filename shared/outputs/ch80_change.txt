@@ -1,0 +1,15 @@
+1. Register unreachable
+   decide(T-450, Meera, register=up  ) -> booked
+   decide(T-451, Dev  , register=up  ) -> refused
+   decide(T-452, Meera, register=down) -> pending
+   decide(T-453, Dev  , register=down) -> pending
+   PASS  pending is neither visit nor refusal
+   PASS  no pending ticket has a performer
+   PASS  every pending names what it awaits
+   pending tickets: ['T-452', 'T-453']
+   'simplified' rows: T-451 (refused, Dev expired) and T-452 (register down) both booked=false -> identical rows: True
+
+2. A trainee (Ravi) joins Meera's visit V-441-tue
+   pattern model: 6/6 tests pass; new properties: none; new class: TraineeRole
+   'simplified' model: new properties: ['trainee']; row names both people: True; records a certification the gas work relied on: False
+   does anything certify Ravi? False -> the trainee role must not satisfy desc_GasIntervention; visit still relies on Meera's C-17 only: ['cert_C-17', 'cover_W-19']

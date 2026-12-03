@@ -1,0 +1,23 @@
+Pages retrieved over HTTPS from the box on 2 December 2026, ~17:12-17:16 IST (UTC+5:30), with curl; each response's headers are in <name>.hdr and its body in <name>.body.
+The lab reads six of them at run time (owl2syntax, xsd11dt, rfc3987, turtle, void, sd, fo31) to confirm that quoted sentences and terms occur in the saved text; the others document verified facts (see the research ledger RV256-RV275).
+
+name           sha256                                                               bytes  url
+ark            d7c85f779005a8b993036f649e654a0349316ebbfd9cf3fac7406f495203e728     46881  https://arks.org/about/
+coolbasics     64984ac640052ef9565838f692254fd71f70c5bdf23fe376b88d14b4625bdb88     18910  https://www.w3.org/Provider/Style/URI
+coolsw         71c25a8c9ab567a238eab66f7023bf5d70efba50ce8f60515f97ad2e363a2c7a     71641  https://www.w3.org/TR/cooluris/
+dcat3          068b43f7814525ea784b7d565ada8de2b4538f5377517c4f0ec9b162a34dedfb    664822  https://www.w3.org/TR/vocab-dcat-3/
+dctermsrepl    c0b4f8a0215628885531d38832f776f16c9e5a22d866168b3da22a84f31d7b93     75347  https://www.dublincore.org/specifications/dublin-core/dcmi-terms/terms/isReplacedBy/
+fo31           b5bdcfb2e8b6edbe5a997f8971b0829da124bcd6d071c7f651ee71be99b2a988   2650378  https://www.w3.org/TR/xpath-functions-31/
+obofp3         46b9a85167403d4bf61ee2f9817fb8b51a9c68f9ea97b56921d7dd862033026d     26701  https://obofoundry.org/principles/fp-003-uris.html
+owl2syntax     2849f489758f82df474536d66ddd86bca8cf96f67500ce063faa172dc29ebf7a    480916  https://www.w3.org/TR/owl2-syntax/
+purlorg        8a0854a398874ceef81a902d50e4f1e74d227e95f2e57f82c255cb0be2fe21b1      5368  https://purl.archive.org/
+rdf11concepts  3838c992097f72ee8784b6c96194d9879f86f2e08f53ced5a05aa4031750c5ac    120924  https://www.w3.org/TR/rdf11-concepts/
+rfc3987        7cc9e3c4e61ea326130d29d959b723209fe3a6c75cdcfb5badbd315d96cd7878    111190  https://www.rfc-editor.org/rfc/rfc3987.txt
+sd             13051c90e06766d36b8cdff73f4946045e32ef2d4034f8acf93ef6547b6f3cda     56053  https://www.w3.org/TR/sparql11-service-description/
+skolemgenid    02d45caeb86c00197d30428472102bb558881fa61937804330c1242a0be5b5dc     26866  https://www.rfc-editor.org/rfc/rfc8615.txt
+sparql         93c68d597452c329908cd48f7755baf8c89752b7c4c80070556889b7f5477363    487771  https://www.w3.org/TR/sparql11-query/
+turtle         f1ff33edbd9dbac6a472e001064ef70b4aee849972f3d8b5afa837b5f9cc6580    142947  https://www.w3.org/TR/turtle/
+unicodeUAX15   efcf19da85342bd87fb93b590975ca422597243f2e19c6cb46e941d0d2d48d73    141588  https://www.unicode.org/reports/tr15/
+void           54e5a4fcd28ea26b77e54402a944774d6de1af528e8ca8ad21b3d8601b8051ce     91675  https://www.w3.org/TR/void/
+w3id           c1d89996a4193ca7ad0e220b3db31510cf1bebf2fa252920e92f1b398ebf501e      6621  https://w3id.org/
+xsd11dt        cc2ae20cdeab02600c73fd13f1cc31dbbdd61f62aa455026fa84388b540443b8   1508774  https://www.w3.org/TR/xmlschema11-2/

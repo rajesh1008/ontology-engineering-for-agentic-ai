@@ -1,0 +1,7 @@
+@prefix saf:  <https://example.org/saffron#> .
+@prefix gufo: <http://purl.org/nemo/gufo#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+# A colleague's unreviewed additions (fictional): "a ticket is the repair job", "technician is a role"
+# (written as a subclass of the metaclass instead of an instance of it).
+saf:ServiceTicket rdfs:subClassOf gufo:Event .
+saf:Technician    rdfs:subClassOf gufo:Role .

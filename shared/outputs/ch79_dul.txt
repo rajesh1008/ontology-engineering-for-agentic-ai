@@ -1,0 +1,13 @@
+DUL 3.34: 1895 triples, 93 classes, 112 object properties
+
+== thin hook (reviewed mapping): 11801 triples after closure (1241 Saffron triples before)
+   Saffron individuals: 178; DUL types gained per individual: min 0, max 5
+   e.g. ticket_104 is now: ['Entity', 'InformationEntity', 'InformationObject', 'Object', 'SocialObject']
+   DUL disjointness violations: none
+   negative test 'no ServiceTicket is a dul:Event': PASS
+
+== same hook, but 'a ticket is an event' (a plausible-looking mistake): 11951 triples after closure (1241 Saffron triples before)
+   Saffron individuals: 178; DUL types gained per individual: min 0, max 4
+   e.g. ticket_104 is now: ['Entity', 'Event']
+   DUL disjointness violations: none
+   negative test 'no ServiceTicket is a dul:Event': FAIL 43 tickets

@@ -1,0 +1,62 @@
+{
+ "entity": "Appliance",
+ "Appliance-categorySpec": "gasHob",
+ "parts": [
+  {
+   "entity": "GasSafety",
+   "variables": [
+    "lastInspection",
+    "certificationRequired"
+   ]
+  },
+  {
+   "entity": "Identity",
+   "variables": [
+    "serialNumber",
+    "model",
+    "purchaseDate"
+   ]
+  },
+  {
+   "entity": "Coverage",
+   "aspect": "Coverage-policyDec",
+   "parts": [
+    {
+     "entity": "Warranty",
+     "variables": [
+      "validFrom",
+      "validUntil"
+     ]
+    },
+    {
+     "entity": "ServicePlan",
+     "variables": [
+      "planCode",
+      "renewalDate"
+     ]
+    }
+   ]
+  },
+  {
+   "entity": "History",
+   "aspect": "History-Dec",
+   "parts": [
+    {
+     "entity": "Visits",
+     "aspect": "Visits-Dec",
+     "parts": [
+      {
+       "entity": "Visit",
+       "variables": [
+        "visitDate",
+        "technician",
+        "faultCode"
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "aspect": "Appliance-serviceDec"
+}

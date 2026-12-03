@@ -1,0 +1,4 @@
+@prefix saf: <https://example.org/saffron#> .
+# The ownership slice of the reference sheet, written with the usual prefix (fictional teaching data).
+saf:cust_anita_k saf:name "Anita Kulkarni" ;
+    saf:owns saf:FL340-2291 .

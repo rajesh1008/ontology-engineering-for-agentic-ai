@@ -1,0 +1,13 @@
+@prefix nl: <https://example.org/northline#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+# Northline's rules (prescriptive). Anquetil et al.'s axiom "every maintainer knows at least one technology and one
+# activity" becomes a check that data is complete, which OWL's open world cannot give you.
+nl:MaintainerSkills a sh:NodeShape ; sh:targetClass nl:Maintainer ;
+  sh:property [ sh:path nl:knowsTechnology ; sh:minCount 1 ; sh:message "Maintainer has no recorded technology." ] ;
+  sh:property [ sh:path nl:knowsActivity ; sh:minCount 1 ; sh:message "Maintainer has no recorded maintenance activity." ] .
+nl:AssigneeIsQualified a sh:NodeShape ; sh:targetClass nl:ModificationRequest ;
+  sh:sparql [ sh:message "Proposed assignee does not know a technology the request needs: {?missing}" ;
+    sh:prefixes nl:prefixes ;
+    sh:select """SELECT $this ?missing WHERE { $this nl:proposedAssignee ?m ; nl:needsTechnology ?missing .
+                 FILTER NOT EXISTS { ?m nl:knowsTechnology ?missing } }""" ] .
+nl:prefixes sh:declare [ sh:prefix "nl" ; sh:namespace "https://example.org/northline#"^^<http://www.w3.org/2001/XMLSchema#anyURI> ] .

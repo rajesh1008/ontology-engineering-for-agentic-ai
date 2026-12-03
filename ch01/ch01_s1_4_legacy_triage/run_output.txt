@@ -1,0 +1,31 @@
+Run: 2026-12-01 21:15 IST
+Python 3.13.5 | rdflib 7.6.0
+== inherited/warranty_2002.daml
+   syntax: extension suggests unknown; parsed as xml; 16 triples
+   (1) imports: ['http://www.daml.org/2001/03/daml+oil']
+   (2) version: ['2002-05 draft']
+   (3) language families used: DAML+OIL (legacy), RDF, RDFS
+       OWL 2-only constructs: none
+       triples an OWL tool would read as OWL: 0 of 16
+   (4)-(5) verdict: UNAPPROVED INPUT
+       - legacy DAML+OIL vocabulary: needs a reviewed translation, not a namespace swap
+       - unrecognized extension: record the real syntax (xml)
+== inherited/saffron_terms.owl
+   syntax: extension suggests xml; parsed as turtle; 18 triples
+   (1) imports: ['https://example.org/vendor/parts-catalog']
+   (2) version: ['https://example.org/saffron/0.3.2']
+   (3) language families used: OWL, RDF, RDFS, SHACL, SKOS
+       OWL 2-only constructs: ['hasKey']
+       triples an OWL tool would read as OWL: 6 of 18
+   (4)-(5) verdict: UNAPPROVED INPUT
+       - mixed content: shapes inside the ontology file; move them to a shapes graph
+       - extension says xml but content is turtle: record the real syntax
+       - import closure incomplete: no approved local copy of https://example.org/vendor/parts-catalog
+== inherited/saffron_core_0.4.0.ttl
+   syntax: extension suggests turtle; parsed as turtle; 13 triples
+   (1) imports: none
+   (2) version: ['https://example.org/saffron/0.4.0']
+   (3) language families used: OWL, RDF, RDFS, SKOS
+       OWL 2-only constructs: none
+       triples an OWL tool would read as OWL: 8 of 13
+   (4)-(5) verdict: READY FOR REVIEW

@@ -1,0 +1,36 @@
+@prefix sh:  <http://www.w3.org/ns/shacl#> .
+@prefix m:   <https://example.org/meridian#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+m: sh:declare [ sh:prefix "m" ; sh:namespace "https://example.org/meridian#"^^xsd:anyURI ] .
+
+m:RecommendGoldShape a sh:NodeShape ; sh:targetClass m:RecommendGoldCall ;
+  sh:property [ sh:path m:customer ; sh:minCount 1 ; sh:nodeKind sh:IRI ; sh:class m:Customer ;
+                sh:message "1. customer is not an accepted customer identifier" ] ;
+  sh:sparql [ sh:prefixes m: ; sh:message "2. no current marketing consent for this customer today" ;
+    sh:select """SELECT $this WHERE { $this m:customer ?c ; m:onDate ?d .
+      FILTER NOT EXISTS { ?k a m:ConsentSituation ; m:who ?c ; m:purpose m:Marketing ; m:status "current" ;
+                          m:validFrom ?f ; m:validTo ?t . FILTER (?f <= ?d && ?d <= ?t) } }""" ] ;
+  sh:sparql [ sh:prefixes m: ; sh:message "3. no current Gold eligibility for this customer today (unknown is not yes)" ;
+    sh:select """SELECT $this WHERE { $this m:customer ?c ; m:onDate ?d .
+      FILTER NOT EXISTS { ?e a m:EligibilitySituation ; m:who ?c ; m:product m:GoldSavings ; m:eligible true ;
+                          m:validFrom ?f ; m:validTo ?t . FILTER (?f <= ?d && ?d <= ?t) } }""" ] ;
+  sh:sparql [ sh:prefixes m: ; sh:message "3b. eligibility rests on a policy superseded before this call: pending, not yes" ;
+    sh:select """SELECT $this WHERE { $this m:customer ?c ; m:onDate ?d ; m:atTime ?now .
+      ?e a m:EligibilitySituation ; m:who ?c ; m:product m:GoldSavings ; m:eligible true ; m:validFrom ?f ; m:validTo ?t ; m:basis ?p .
+      FILTER (?f <= ?d && ?d <= ?t) ?p m:supersededAt ?s . FILTER (?s <= ?now) }""" ] ;
+  sh:sparql [ sh:prefixes m: ; sh:message "4. described product version is not current on this date" ;
+    sh:select """SELECT $this WHERE { $this m:version ?v ; m:onDate ?d . ?v m:supersededOn ?s . FILTER (?s <= ?d) }""" ] ;
+  sh:property [ sh:path m:version ; sh:minCount 1 ; sh:message "4. no product version to cite" ] .
+
+m:ExplainGoldShape a sh:NodeShape ; sh:targetClass m:ExplainGoldCall ;
+  sh:property [ sh:path m:version ; sh:minCount 1 ; sh:message "explain: no product version to cite" ] ;
+  sh:property [ sh:path m:sentenceClass ; sh:in ( "explanation" ) ; sh:message "explain: may not emit an eligibility or recommendation sentence" ] ;
+  sh:sparql [ sh:prefixes m: ; sh:message "explain: cited product version is superseded" ;
+    sh:select """SELECT $this WHERE { $this m:version ?v ; m:onDate ?d . ?v m:supersededOn ?s . FILTER (?s <= ?d) }""" ] .
+
+m:ChangeNominationShape a sh:NodeShape ; sh:targetClass m:ChangeNominationCall ;
+  sh:property [ sh:path m:customer ; sh:minCount 1 ; sh:nodeKind sh:IRI ; sh:class m:Customer ; sh:message "nominate: customer is not an identifier" ] ;
+  sh:property [ sh:path m:nominee ; sh:minCount 1 ; sh:nodeKind sh:IRI ; sh:class m:Party ;
+                sh:message "nominate: nominee is a mention, not an identified party" ] ;
+  sh:property [ sh:path m:verifiedBy ; sh:minCount 1 ; sh:message "nominate: no verification step recorded" ] ;
+  sh:property [ sh:path m:justification ; sh:minCount 1 ; sh:message "nominate: no justification written" ] .

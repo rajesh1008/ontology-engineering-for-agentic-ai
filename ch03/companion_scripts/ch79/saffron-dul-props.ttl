@@ -1,0 +1,6 @@
+# Chapter 79: property alignments added to the thin hook for the cross-source test. Saffron is fictional.
+@prefix saf:  <https://example.org/saffron#> .
+@prefix dul:  <http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+saf:assignedTo rdfs:subPropertyOf dul:hasParticipant .
+saf:visitDate  rdfs:subPropertyOf dul:hasEventDate .

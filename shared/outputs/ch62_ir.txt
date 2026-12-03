@@ -1,0 +1,33 @@
+Ad hoc binary relation table generated from saffron-core 0.4.0 (22 relations):
+  relation         source          max target          math   inverse
+  addressesFault   ServiceBulletin N   Concept         -      -
+  appliesToModel   ServiceBulletin N   ProductModel    -      -
+  assignedTo       ServiceVisit    N   Technician      -      -
+  attends          ServiceVisit    N   ServiceTicket   -      -
+  certifiedFor     Technician      N   ProductModel    -      -
+  concerns         ServiceTicket   N   Appliance       -      -
+  coveredBy        Appliance       N   Warranty        -      -
+  coversWorkType   Warranty        N   Concept         -      -
+  fitsModel        Part            N   ProductModel    -      -
+  hasCategory      ProductModel    N   Concept         -      -
+  hasFault         ServiceTicket   N   Concept         -      -
+  holder           Certification   1   Technician      -      -
+  livesIn          Customer        N   City            -      -
+  ofModel          Appliance       1   ProductModel    -      -
+  ownedBy          -               N   -               -      owns
+  owns             Customer        N   Appliance       -      ownedBy
+  raisedBy         ServiceTicket   N   Customer        -      -
+  recommendsPart   ServiceBulletin N   Part            -      -
+  replacedPart     ServiceVisit    N   Part            -      -
+  requiresWorkType ServiceTicket   N   Concept         -      -
+  scope            Certification   N   Concept         -      -
+  servesCity       Technician      N   City            -      -
+
+Drift between the chapter's first-cut IR and the formal model:
+  concerns      agrees
+  covers        not in the model; the model has the reverse direction: ['coveredBy']
+  assignedTo    IR says ServiceTicket -> Technician; model says ServiceVisit -> Technician
+  certifiedFor  IR says Technician -> ProductFamily; model says Technician -> ProductModel
+
+Inverse pairs:
+  ownedBy/owns: one side declares no source or target; the inverse axiom is the only place they are stated

@@ -1,0 +1,7 @@
+# Test fixture (fictional): the GasTechnician sub-role Chapter 81 warns about, with no rule and no mediation of its own.
+@prefix saf: <https://example.org/saffron#> .
+@prefix st:  <https://example.org/stereotype#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+saf:GasTechnician a owl:Class ; rdfs:subClassOf saf:Technician ; rdfs:label "Gas technician" .
+saf:GasTechnician st:is st:role .

@@ -1,0 +1,18 @@
+Source graph: 1382 triples; CQs on the source: 8/8
+
+1. Re-imported by a second tool
+  A. RDF -> JSON-LD -> RDF           triples  1382   CQs 8/8   failing [] (isomorphic: True)
+  B. node/edge CSV, string properties triples  1365   CQs 5/8   failing ['CQ2', 'CQ3', 'CQ7'] 
+       lost:   14 blank-node triples (an OWL axiom and its list)
+       lost:  217 datatype or language tag dropped
+       lost:    3 multi-valued property collapsed to one value
+       collapsed: saf:F12 skos:altLabel kept 'no cooling', dropped 'fridge warm'
+       collapsed: saf:GasHob skos:altLabel kept 'gas stove', dropped 'cooktop'
+  C. node/edge CSV, typed + lang columns triples  1366   CQs 7/8   failing ['CQ7'] 
+       lost:   14 blank-node triples (an OWL axiom and its list)
+       lost:    2 multi-valued property collapsed to one value
+  D. glossary (labels, definitions)  triples    26   CQs 0/8   failing ['CQ1', 'CQ2', 'CQ3', 'CQ4', 'CQ5', 'CQ6', 'CQ7', 'CQ8'] 
+
+2. What the typed CSV still cannot carry
+  blank-node triples in the source: 14 (the owl:AllDisjointClasses axiom and its member list in saffron-core.ttl)
+  triples in the source but not after C, by predicate: {'rdf:first': 6, 'rdf:rest': 6, 'skos:altLabel': 2, 'owl:members': 1, 'rdf:type': 1}

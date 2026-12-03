@@ -1,0 +1,19 @@
+A1 which work type does the ticket need, and where is the customer?
+   20 rows
+A2 which technicians hold a certificate for that work, valid today?
+   4 rows
+A3 which technicians serve which city?
+   10 rows
+A4 is the ticket's appliance under a warranty today that covers that work?
+   11 rows
+
+Composed from the atomic answers: 1 (ticket, technician) pairs
+   ticket_103 tech_meera
+Monolithic query: 1 pairs; same as composed: True
+
+Regulated open tickets and the first atomic question that leaves them without a technician:
+   ticket_103  GasIntervention      pune       -> answerable
+   ticket_104  GasIntervention      nagpur     -> A3: no certified technician serves nagpur
+   ticket_109  GasIntervention      nagpur     -> A3: no certified technician serves nagpur
+   ticket_124  RefrigerantHandling  nagpur     -> A4: not under cover for this work today
+   ticket_127  RefrigerantHandling  nashik     -> A3: no certified technician serves nashik

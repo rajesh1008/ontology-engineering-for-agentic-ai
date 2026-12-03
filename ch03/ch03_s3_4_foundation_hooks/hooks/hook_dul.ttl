@@ -1,0 +1,21 @@
+@prefix saf:  <https://example.org/saffron#> .
+@prefix hk:   <https://example.org/saffron-hook#> .
+@prefix dul:  <http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#> .
+@prefix owl:  <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+# A thin hook from Saffron classes to DOLCE+DnS Ultralite 3.34 (fictional teaching data). Names only.
+# Ticket, warranty and product model follow the Section 20.5 mapping (saffron-dul-map.ttl).
+<https://example.org/saffron-hook/dul> a owl:Ontology ;
+    owl:versionIRI <https://example.org/saffron-hook/dul/1.0.0> ;
+    hk:foundation <http://www.ontologydesignpatterns.org/ont/dul/DUL.owl> ;
+    rdfs:comment "Reviewed subclass links from Saffron classes to DUL 3.34 classes. No equivalences." .
+saf:Appliance            rdfs:subClassOf dul:DesignedArtifact .
+saf:Component            rdfs:subClassOf dul:DesignedArtifact .
+saf:Person               rdfs:subClassOf dul:NaturalPerson .
+saf:ServiceVisit         rdfs:subClassOf dul:Event .
+saf:ServiceTicket        rdfs:subClassOf dul:InformationObject .
+saf:Warranty             rdfs:subClassOf dul:Description .
+saf:ProductModel         rdfs:subClassOf dul:Description .
+saf:CustomerRelationship rdfs:subClassOf dul:Situation .
+# Left local: saf:Technician (in DUL a role is a dul:Role individual that classifies a person; the class of
+# technicians is a class of persons, already under saf:Person).

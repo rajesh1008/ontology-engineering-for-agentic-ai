@@ -1,0 +1,52 @@
+draft graph: 37 asserted triples, 211 after OWL 2 RL closure
+revised graph: 226 asserted triples (sheet + lab), 627 after OWL 2 RL closure
+
+=== A. How many FrostLine 340s? (as of 2026-11-30)
+  revised: 2 product models; 4 IRIs denote FrostLine 340 units, 3 distinct units
+    FL340-2290  ENDED    W-std-2290 2024-07-01 to 2026-06-30
+    FL340-2291  IN FORCE W-std-2291 2025-03-10 to 2027-03-09
+    FL340-2295  UNKNOWN  no warranty recorded (absence is not proof of no cover)
+  draft: the warranty date sits on the design, so every unit inherits it
+    FL340-2290  IN FORCE (until 2027-03-09)
+    FL340-2291  IN FORCE (until 2027-03-09)
+    FL340-2295  IN FORCE (until 2027-03-09)
+
+=== B. Is-a versus part-of
+  draft: 6 individuals in Fridge: FL340-2290; FL340-2291; FL340-2295; FrostLine340; comp_2291; motor_2291
+  revised: 3 individuals in Refrigerator: FL340-2290; FL340-2291 = unit_FL_2291; FL340-2295
+  revised: motor_2291 partOf -> FL340-2291, comp_2291, unit_FL_2291 (transitive); motor_2291 types: Component, Motor
+
+=== C. Roles, relationships and time
+  draft clashes: ['tech_ravi is both Engineer and Customer']
+  revised clashes: none
+  2026-11-01: customers ['cust_anita_k', 'cust_anita_p']; employees ['tech_meera', 'tech_ravi']
+  2026-11-30: customers ['cust_anita_k', 'cust_anita_p', 'tech_ravi']; employees ['tech_meera', 'tech_ravi']
+  tech_ravi types: Party, Person, Technician (Technician is a role class here, not declared disjoint with anything)
+
+=== D. Events versus a 'last visit' spreadsheet
+  FL340-2291  sheet: last 2026-10-27 by Meera, count 3 | events: last 2026-10-27 by tech_meera, count 3 -> AGREE
+  AW7-0817    sheet: last 2026-10-08 by Meera, count 1 | events: last 2026-10-08 by tech_meera, count 1 -> AGREE
+  questions only the events answer:
+    visit_301  2026-06-12  ticket_301  fault F12  tech_ravi  fixed
+    visit_302  2026-10-20  ticket_302  fault F12  tech_ravi  part ordered
+    visit_303  2026-10-27  ticket_302  fault F12  tech_meera fixed
+    repeat fault F12 on FL340-2291 within 180 days: 3 tickets (ticket_301, ticket_302, ticket_101) -> REPEAT
+    Ravi's visits to FrostLine 340 units in October 2026: 1
+
+=== E. Identifiers and keys (owl:hasKey, owl:sameAs)
+  owlrl 7.6.2's own prp-key on four appliances infers: [('AW7-0817', 'FL340-2290'), ('AW7-0817', 'FL340-2291'), ('AW7-0817', 'unit_FL_2291'), ('FL340-2290', 'FL340-2291'), ('FL340-2290', 'unit_FL_2291'), ('FL340-2291', 'unit_FL_2291')]
+  revised key (serial), rule written out: FL340-2291 sameAs ['unit_FL_2291']; installedBy reaches the sales record: True
+  revised: cust_anita_k sameAs nothing (first name and city are not a key)
+  draft key (firstName, city): cust_anita_k sameAs ['cust_anita_p']
+    after the merge cust_anita_k has names ['Anita Kulkarni', 'Anita Patil'] and owns ['AW7-0817', 'FL340-2290', 'FL340-2291']
+  draft + one owl:differentFrom: ['cust_anita_k is declared different from cust_anita_p, yet inferred the same', 'tech_ravi is both Engineer and Customer']
+
+=== F. Values with units (SHACL field contract, conversion tool)
+  conforms=False; 2 result(s)
+    visit_302: unit_missing (duration has no unit)
+    visit_303: unit_mismatch (distance contract is kilometers)
+    in_minutes(visit_301.duration) -> 90 min
+    in_minutes(visit_302.duration) -> refuse: unit_missing
+    in_minutes(visit_303.duration) -> 90 min
+    in_minutes(visit_304.duration) -> 45 min
+    in_minutes(2 FORTNIGHT) -> refuse: unknown-unit (FORTNIGHT)

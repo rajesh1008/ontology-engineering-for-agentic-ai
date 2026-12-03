@@ -1,0 +1,25 @@
+# Teaching data (fictional Saffron desk utterances). Labels: which clauses the turn contains: cover, fault, booking.
+Is SN-441 still under the Gold plan?	cover
+The hob igniter on SN-441 clicks but never lights.	fault
+Can you book Meera for Thursday morning?	booking
+Igniter dead again on the 441, are they covered for the part?	cover,fault
+Customer wants someone out tomorrow, the oven fan is grinding.	fault,booking
+Does extended warranty pay for labour?	cover
+E7 code flashing on the display after the descale.	fault
+Please move the visit to next week.	booking
+Gold or Standard, which one is the Patel account on?	cover
+Burner won't stay lit once I let go of the knob.	fault
+Book a gas-certified tech and check whether the part is free under their plan.	cover,booking
+Spark keeps ticking after ignition, smells faintly of gas.	fault
+Can we get someone round Friday?	booking
+Their contract ran out last month, can they still claim?	cover
+It trips the breaker as soon as the grill heats up.	fault
+Swap P-19 today if their policy pays, otherwise just quote.	cover,fault
+Need a slot for the annual service.	booking
+Who pays for the call-out if it turns out to be user error?	cover
+Fan noise and the door seal is torn, send someone this week.	fault,booking
+Is the thermocouple a covered part on Standard?	cover,fault
+Water pooling under the dishwasher after every cycle.	fault
+Could the engineer come after 3pm instead?	booking
+Has the Gold renewal gone through for SN-512?	cover
+Igniter replaced last month and failing again, book a revisit under warranty.	cover,fault,booking

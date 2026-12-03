@@ -1,0 +1,522 @@
+@prefix : <https://example.org/saffron-enterprise#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix xml: <http://www.w3.org/XML/1998/namespace> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@base <https://example.org/saffron-enterprise> .
+
+<https://example.org/saffron-enterprise> rdf:type owl:Ontology .
+
+#################################################################
+#    Datatypes
+#################################################################
+
+###  http://www.w3.org/2001/XMLSchema#date
+xsd:date rdf:type rdfs:Datatype .
+
+
+#################################################################
+#    Object Properties
+#################################################################
+
+###  https://example.org/saffron#assignedToHub
+<https://example.org/saffron#assignedToHub> rdf:type owl:ObjectProperty ;
+                                            rdfs:domain <https://example.org/saffron#Technician> ;
+                                            rdfs:label "assigned to hub"@en .
+
+
+###  https://example.org/saffron#auditedBy
+<https://example.org/saffron#auditedBy> rdf:type owl:ObjectProperty ;
+                                        rdfs:range <https://example.org/saffron#Supervisor> ;
+                                        rdfs:label "audited by"@en .
+
+
+###  https://example.org/saffron#backedByWarranty
+<https://example.org/saffron#backedByWarranty> rdf:type owl:ObjectProperty ;
+                                               rdfs:domain <https://example.org/saffron#WarrantyClaim> ;
+                                               rdfs:range <https://example.org/saffron#Warranty> ;
+                                               rdfs:label "backed by warranty"@en .
+
+
+###  https://example.org/saffron#billedTo
+<https://example.org/saffron#billedTo> rdf:type owl:ObjectProperty ;
+                                       rdfs:domain <https://example.org/saffron#Invoice> ;
+                                       rdfs:range <https://example.org/saffron#Party> ;
+                                       rdfs:label "billed to"@en .
+
+
+###  https://example.org/saffron#calibratesKit
+<https://example.org/saffron#calibratesKit> rdf:type owl:ObjectProperty ;
+                                            rdfs:range <https://example.org/saffron#GasTestingKit> ;
+                                            rdfs:label "calibrates kit"@en .
+
+
+###  https://example.org/saffron#carriesKit
+<https://example.org/saffron#carriesKit> rdf:type owl:ObjectProperty ;
+                                         rdfs:domain <https://example.org/saffron#ServiceVan> ;
+                                         rdfs:range <https://example.org/saffron#ToolKit> ;
+                                         rdfs:label "carries kit"@en .
+
+
+###  https://example.org/saffron#concernsAsset
+<https://example.org/saffron#concernsAsset> rdf:type owl:ObjectProperty ;
+                                            rdfs:range <https://example.org/saffron#Asset> ;
+                                            rdfs:label "concerns asset"@en .
+
+
+###  https://example.org/saffron#coversAppliance
+<https://example.org/saffron#coversAppliance> rdf:type owl:ObjectProperty ;
+                                              rdfs:domain <https://example.org/saffron#Warranty> ;
+                                              rdfs:range <https://example.org/saffron#Appliance> ;
+                                              rdfs:label "covers appliance"@en .
+
+
+###  https://example.org/saffron#coversZone
+<https://example.org/saffron#coversZone> rdf:type owl:ObjectProperty ;
+                                         rdfs:range <https://example.org/saffron#DispatchZone> ;
+                                         rdfs:label "covers zone"@en .
+
+
+###  https://example.org/saffron#drivesVehicle
+<https://example.org/saffron#drivesVehicle> rdf:type owl:ObjectProperty ;
+                                            rdfs:domain <https://example.org/saffron#Technician> ;
+                                            rdfs:range <https://example.org/saffron#FleetVehicle> ;
+                                            rdfs:label "drives vehicle"@en .
+
+
+###  https://example.org/saffron#filedBy
+<https://example.org/saffron#filedBy> rdf:type owl:ObjectProperty ;
+                                      rdfs:range <https://example.org/saffron#Customer> ;
+                                      rdfs:label "filed by"@en .
+
+
+###  https://example.org/saffron#hasTaxLine
+<https://example.org/saffron#hasTaxLine> rdf:type owl:ObjectProperty ;
+                                         rdfs:domain <https://example.org/saffron#Invoice> ;
+                                         rdfs:range <https://example.org/saffron#TaxLine> ;
+                                         rdfs:label "has tax line"@en .
+
+
+###  https://example.org/saffron#holdsCertification
+<https://example.org/saffron#holdsCertification> rdf:type owl:ObjectProperty ;
+                                                 rdfs:domain <https://example.org/saffron#Technician> ;
+                                                 rdfs:label "holds certification"@en .
+
+
+###  https://example.org/saffron#locatedInBin
+<https://example.org/saffron#locatedInBin> rdf:type owl:ObjectProperty ;
+                                           rdfs:domain <https://example.org/saffron#DepotStockItem> ;
+                                           rdfs:label "located in bin"@en .
+
+
+###  https://example.org/saffron#offsetsInvoice
+<https://example.org/saffron#offsetsInvoice> rdf:type owl:ObjectProperty ;
+                                             rdfs:domain <https://example.org/saffron#CreditNote> ;
+                                             rdfs:range <https://example.org/saffron#Invoice> ;
+                                             rdfs:label "offsets invoice"@en .
+
+
+###  https://example.org/saffron#orderedVia
+<https://example.org/saffron#orderedVia> rdf:type owl:ObjectProperty ;
+                                         rdfs:domain <https://example.org/saffron#DepotStockItem> ;
+                                         rdfs:range <https://example.org/saffron#PurchaseOrder> ;
+                                         rdfs:label "ordered via"@en .
+
+
+###  https://example.org/saffron#ownsAsset
+<https://example.org/saffron#ownsAsset> rdf:type owl:ObjectProperty ;
+                                        rdfs:domain <https://example.org/saffron#Party> ;
+                                        rdfs:range <https://example.org/saffron#Asset> ;
+                                        rdfs:label "owns asset"@en .
+
+
+###  https://example.org/saffron#partOfAppliance
+<https://example.org/saffron#partOfAppliance> rdf:type owl:ObjectProperty ,
+                                                       owl:TransitiveProperty ;
+                                              rdfs:domain <https://example.org/saffron#Component> ;
+                                              rdfs:range <https://example.org/saffron#Appliance> ;
+                                              rdfs:label "part of appliance"@en .
+
+
+###  https://example.org/saffron#postedToCostCentre
+<https://example.org/saffron#postedToCostCentre> rdf:type owl:ObjectProperty ;
+                                                 rdfs:domain <https://example.org/saffron#LedgerEntry> ;
+                                                 rdfs:label "posted to cost centre"@en .
+
+
+###  https://example.org/saffron#storedAt
+<https://example.org/saffron#storedAt> rdf:type owl:ObjectProperty ;
+                                       rdfs:domain <https://example.org/saffron#DepotStockItem> ;
+                                       rdfs:range <https://example.org/saffron#Warehouse> ;
+                                       rdfs:label "stored at"@en .
+
+
+###  https://example.org/saffron#suppliedBy
+<https://example.org/saffron#suppliedBy> rdf:type owl:ObjectProperty ;
+                                         rdfs:domain <https://example.org/saffron#DepotStockItem> ;
+                                         rdfs:range <https://example.org/saffron#Supplier> ;
+                                         rdfs:label "supplied by"@en .
+
+
+#################################################################
+#    Data properties
+#################################################################
+
+###  https://example.org/saffron#auditDate
+<https://example.org/saffron#auditDate> rdf:type owl:DatatypeProperty ;
+                                        rdfs:range xsd:date ;
+                                        rdfs:label "audit date"@en .
+
+
+###  https://example.org/saffron#gstRatePct
+<https://example.org/saffron#gstRatePct> rdf:type owl:DatatypeProperty ;
+                                         rdfs:domain <https://example.org/saffron#TaxLine> ;
+                                         rdfs:range xsd:decimal ;
+                                         rdfs:label "GST rate percentage"@en .
+
+
+###  https://example.org/saffron#hasSerialNumber
+<https://example.org/saffron#hasSerialNumber> rdf:type owl:DatatypeProperty ,
+                                                       owl:FunctionalProperty ;
+                                              rdfs:domain <https://example.org/saffron#Asset> ;
+                                              rdfs:range xsd:string ;
+                                              rdfs:label "has serial number"@en .
+
+
+###  https://example.org/saffron#invoiceTotalINR
+<https://example.org/saffron#invoiceTotalINR> rdf:type owl:DatatypeProperty ;
+                                              rdfs:domain <https://example.org/saffron#Invoice> ;
+                                              rdfs:range xsd:decimal ;
+                                              rdfs:label "invoice total INR"@en .
+
+
+###  https://example.org/saffron#odometerKm
+<https://example.org/saffron#odometerKm> rdf:type owl:DatatypeProperty ;
+                                         rdfs:domain <https://example.org/saffron#FleetVehicle> ;
+                                         rdfs:range xsd:decimal ;
+                                         rdfs:label "odometer km"@en .
+
+
+###  https://example.org/saffron#plateNumber
+<https://example.org/saffron#plateNumber> rdf:type owl:DatatypeProperty ,
+                                                   owl:FunctionalProperty ;
+                                          rdfs:domain <https://example.org/saffron#FleetVehicle> ;
+                                          rdfs:range xsd:string ;
+                                          rdfs:label "plate number"@en .
+
+
+###  https://example.org/saffron#reorderPoint
+<https://example.org/saffron#reorderPoint> rdf:type owl:DatatypeProperty ;
+                                           rdfs:domain <https://example.org/saffron#DepotStockItem> ;
+                                           rdfs:range xsd:integer ;
+                                           rdfs:label "reorder point"@en .
+
+
+###  https://example.org/saffron#unitCostINR
+<https://example.org/saffron#unitCostINR> rdf:type owl:DatatypeProperty ;
+                                          rdfs:domain <https://example.org/saffron#DepotStockItem> ;
+                                          rdfs:range xsd:decimal ;
+                                          rdfs:label "unit cost INR"@en .
+
+
+###  https://example.org/saffron#validFrom
+<https://example.org/saffron#validFrom> rdf:type owl:DatatypeProperty ;
+                                        rdfs:domain <https://example.org/saffron#Warranty> ;
+                                        rdfs:range xsd:date ;
+                                        rdfs:label "valid from"@en .
+
+
+###  https://example.org/saffron#validUntil
+<https://example.org/saffron#validUntil> rdf:type owl:DatatypeProperty ;
+                                         rdfs:domain <https://example.org/saffron#Warranty> ;
+                                         rdfs:range xsd:date ;
+                                         rdfs:label "valid until"@en .
+
+
+#################################################################
+#    Classes
+#################################################################
+
+###  https://example.org/saffron#Agreement
+<https://example.org/saffron#Agreement> rdf:type owl:Class ;
+                                        owl:disjointWith <https://example.org/saffron#Asset> ,
+                                                         <https://example.org/saffron#Party> ;
+                                        rdfs:label "Agreement"@en .
+
+
+###  https://example.org/saffron#Appliance
+<https://example.org/saffron#Appliance> rdf:type owl:Class ;
+                                        rdfs:subClassOf <https://example.org/saffron#Asset> ;
+                                        owl:disjointWith <https://example.org/saffron#Component> ,
+                                                         <https://example.org/saffron#FleetVehicle> ,
+                                                         <https://example.org/saffron#ToolKit> ;
+                                        rdfs:label "Appliance"@en .
+
+
+###  https://example.org/saffron#Asset
+<https://example.org/saffron#Asset> rdf:type owl:Class ;
+                                    owl:disjointWith <https://example.org/saffron#FinancialDocument> ,
+                                                     <https://example.org/saffron#Party> ;
+                                    rdfs:label "Asset"@en .
+
+
+###  https://example.org/saffron#BurnerAssembly
+<https://example.org/saffron#BurnerAssembly> rdf:type owl:Class ;
+                                             rdfs:subClassOf <https://example.org/saffron#Component> ;
+                                             rdfs:label "Burner assembly"@en .
+
+
+###  https://example.org/saffron#CentralDepot
+<https://example.org/saffron#CentralDepot> rdf:type owl:Class ;
+                                           rdfs:subClassOf <https://example.org/saffron#Warehouse> ;
+                                           rdfs:label "Central depot"@en .
+
+
+###  https://example.org/saffron#Component
+<https://example.org/saffron#Component> rdf:type owl:Class ;
+                                        rdfs:subClassOf <https://example.org/saffron#Asset> ;
+                                        owl:disjointWith <https://example.org/saffron#FleetVehicle> ;
+                                        rdfs:label "Component"@en .
+
+
+###  https://example.org/saffron#Compressor
+<https://example.org/saffron#Compressor> rdf:type owl:Class ;
+                                         rdfs:subClassOf <https://example.org/saffron#Component> ;
+                                         rdfs:label "Compressor"@en .
+
+
+###  https://example.org/saffron#CoveredClaim
+<https://example.org/saffron#CoveredClaim> rdf:type owl:Class ;
+                                           owl:equivalentClass [ owl:intersectionOf ( <https://example.org/saffron#WarrantyClaim>
+                                                                                      [ rdf:type owl:Restriction ;
+                                                                                        owl:onProperty <https://example.org/saffron#backedByWarranty> ;
+                                                                                        owl:someValuesFrom <https://example.org/saffron#InForceWarranty>
+                                                                                      ]
+                                                                                    ) ;
+                                                                 rdf:type owl:Class
+                                                               ] ;
+                                           rdfs:subClassOf <https://example.org/saffron#WarrantyClaim> ;
+                                           owl:disjointWith <https://example.org/saffron#OutOfCoverageClaim> ;
+                                           rdfs:label "Covered claim"@en .
+
+
+###  https://example.org/saffron#CreditNote
+<https://example.org/saffron#CreditNote> rdf:type owl:Class ;
+                                         rdfs:subClassOf <https://example.org/saffron#FinancialDocument> ;
+                                         owl:disjointWith <https://example.org/saffron#Invoice> ;
+                                         rdfs:label "Credit note"@en .
+
+
+###  https://example.org/saffron#Customer
+<https://example.org/saffron#Customer> rdf:type owl:Class ;
+                                       rdfs:subClassOf <https://example.org/saffron#Party> ;
+                                       rdfs:label "Customer"@en .
+
+
+###  https://example.org/saffron#DepotStockItem
+<https://example.org/saffron#DepotStockItem> rdf:type owl:Class ;
+                                             rdfs:subClassOf <https://example.org/saffron#Asset> ;
+                                             rdfs:label "Depot stock item"@en .
+
+
+###  https://example.org/saffron#DispatchZone
+<https://example.org/saffron#DispatchZone> rdf:type owl:Class ;
+                                           owl:disjointWith <https://example.org/saffron#Warehouse> ;
+                                           rdfs:label "Dispatch zone"@en .
+
+
+###  https://example.org/saffron#DoorSeal
+<https://example.org/saffron#DoorSeal> rdf:type owl:Class ;
+                                       rdfs:subClassOf <https://example.org/saffron#Component> ;
+                                       rdfs:label "Door seal"@en .
+
+
+###  https://example.org/saffron#ElectricVan
+<https://example.org/saffron#ElectricVan> rdf:type owl:Class ;
+                                          rdfs:subClassOf <https://example.org/saffron#ServiceVan> ;
+                                          rdfs:label "Electric van"@en .
+
+
+###  https://example.org/saffron#ExpiredWarranty
+<https://example.org/saffron#ExpiredWarranty> rdf:type owl:Class ;
+                                              rdfs:subClassOf <https://example.org/saffron#Warranty> ;
+                                              owl:disjointWith <https://example.org/saffron#InForceWarranty> ;
+                                              rdfs:label "Expired warranty"@en .
+
+
+###  https://example.org/saffron#ExtendedWarranty
+<https://example.org/saffron#ExtendedWarranty> rdf:type owl:Class ;
+                                               rdfs:subClassOf <https://example.org/saffron#Warranty> ;
+                                               rdfs:label "Extended warranty"@en .
+
+
+###  https://example.org/saffron#FinancialDocument
+<https://example.org/saffron#FinancialDocument> rdf:type owl:Class ;
+                                                owl:disjointWith <https://example.org/saffron#Party> ;
+                                                rdfs:label "Financial document"@en .
+
+
+###  https://example.org/saffron#FleetVehicle
+<https://example.org/saffron#FleetVehicle> rdf:type owl:Class ;
+                                           rdfs:subClassOf <https://example.org/saffron#Asset> ;
+                                           rdfs:label "Fleet vehicle"@en .
+
+
+###  https://example.org/saffron#GasHob
+<https://example.org/saffron#GasHob> rdf:type owl:Class ;
+                                     rdfs:subClassOf <https://example.org/saffron#Appliance> ;
+                                     owl:disjointWith <https://example.org/saffron#Refrigerator> ,
+                                                      <https://example.org/saffron#WashingMachine> ;
+                                     rdfs:label "Gas hob"@en .
+
+
+###  https://example.org/saffron#GasSafetyClaim
+<https://example.org/saffron#GasSafetyClaim> rdf:type owl:Class ;
+                                             rdfs:subClassOf <https://example.org/saffron#WarrantyClaim> ;
+                                             rdfs:label "Gas safety claim"@en .
+
+
+###  https://example.org/saffron#GasTestingKit
+<https://example.org/saffron#GasTestingKit> rdf:type owl:Class ;
+                                            rdfs:subClassOf <https://example.org/saffron#ToolKit> ;
+                                            rdfs:label "Gas testing kit"@en .
+
+
+###  https://example.org/saffron#InForceWarranty
+<https://example.org/saffron#InForceWarranty> rdf:type owl:Class ;
+                                              rdfs:subClassOf <https://example.org/saffron#Warranty> ;
+                                              rdfs:label "In-force warranty"@en .
+
+
+###  https://example.org/saffron#Invoice
+<https://example.org/saffron#Invoice> rdf:type owl:Class ;
+                                      rdfs:subClassOf <https://example.org/saffron#FinancialDocument> ;
+                                      rdfs:label "Invoice"@en .
+
+
+###  https://example.org/saffron#LedgerEntry
+<https://example.org/saffron#LedgerEntry> rdf:type owl:Class ;
+                                          rdfs:subClassOf <https://example.org/saffron#FinancialDocument> ;
+                                          rdfs:label "Ledger entry"@en .
+
+
+###  https://example.org/saffron#Organisation
+<https://example.org/saffron#Organisation> rdf:type owl:Class ;
+                                           rdfs:subClassOf <https://example.org/saffron#Party> ;
+                                           owl:disjointWith <https://example.org/saffron#Person> ;
+                                           rdfs:label "Organisation"@en .
+
+
+###  https://example.org/saffron#OutOfCoverageClaim
+<https://example.org/saffron#OutOfCoverageClaim> rdf:type owl:Class ;
+                                                 rdfs:subClassOf <https://example.org/saffron#WarrantyClaim> ;
+                                                 rdfs:label "Out-of-coverage claim"@en .
+
+
+###  https://example.org/saffron#Party
+<https://example.org/saffron#Party> rdf:type owl:Class ;
+                                    rdfs:label "Party"@en .
+
+
+###  https://example.org/saffron#PaymentReceipt
+<https://example.org/saffron#PaymentReceipt> rdf:type owl:Class ;
+                                             rdfs:subClassOf <https://example.org/saffron#FinancialDocument> ;
+                                             rdfs:label "Payment receipt"@en .
+
+
+###  https://example.org/saffron#Person
+<https://example.org/saffron#Person> rdf:type owl:Class ;
+                                     rdfs:subClassOf <https://example.org/saffron#Party> ;
+                                     rdfs:label "Person"@en .
+
+
+###  https://example.org/saffron#PurchaseOrder
+<https://example.org/saffron#PurchaseOrder> rdf:type owl:Class ;
+                                            rdfs:subClassOf <https://example.org/saffron#Agreement> ;
+                                            owl:disjointWith <https://example.org/saffron#Warranty> ;
+                                            rdfs:label "Purchase order"@en .
+
+
+###  https://example.org/saffron#RecallOrder
+<https://example.org/saffron#RecallOrder> rdf:type owl:Class ;
+                                          rdfs:subClassOf <https://example.org/saffron#Agreement> ;
+                                          rdfs:label "Recall order"@en .
+
+
+###  https://example.org/saffron#Refrigerator
+<https://example.org/saffron#Refrigerator> rdf:type owl:Class ;
+                                           rdfs:subClassOf <https://example.org/saffron#Appliance> ;
+                                           owl:disjointWith <https://example.org/saffron#WashingMachine> ;
+                                           rdfs:label "Refrigerator"@en .
+
+
+###  https://example.org/saffron#ServiceVan
+<https://example.org/saffron#ServiceVan> rdf:type owl:Class ;
+                                         rdfs:subClassOf <https://example.org/saffron#FleetVehicle> ;
+                                         rdfs:label "Service van"@en .
+
+
+###  https://example.org/saffron#StandardWarranty
+<https://example.org/saffron#StandardWarranty> rdf:type owl:Class ;
+                                               rdfs:subClassOf <https://example.org/saffron#Warranty> ;
+                                               rdfs:label "Standard warranty"@en .
+
+
+###  https://example.org/saffron#Supervisor
+<https://example.org/saffron#Supervisor> rdf:type owl:Class ;
+                                         rdfs:subClassOf <https://example.org/saffron#Person> ;
+                                         rdfs:label "Supervisor"@en .
+
+
+###  https://example.org/saffron#Supplier
+<https://example.org/saffron#Supplier> rdf:type owl:Class ;
+                                       rdfs:subClassOf <https://example.org/saffron#Organisation> ;
+                                       rdfs:label "Supplier"@en .
+
+
+###  https://example.org/saffron#TaxLine
+<https://example.org/saffron#TaxLine> rdf:type owl:Class ;
+                                      rdfs:subClassOf <https://example.org/saffron#FinancialDocument> ;
+                                      rdfs:label "Tax line"@en .
+
+
+###  https://example.org/saffron#Technician
+<https://example.org/saffron#Technician> rdf:type owl:Class ;
+                                         rdfs:subClassOf <https://example.org/saffron#Person> ;
+                                         rdfs:label "Technician"@en .
+
+
+###  https://example.org/saffron#ToolKit
+<https://example.org/saffron#ToolKit> rdf:type owl:Class ;
+                                      rdfs:subClassOf <https://example.org/saffron#Asset> ;
+                                      rdfs:label "Tool kit"@en .
+
+
+###  https://example.org/saffron#Warehouse
+<https://example.org/saffron#Warehouse> rdf:type owl:Class ;
+                                        rdfs:label "Warehouse"@en .
+
+
+###  https://example.org/saffron#Warranty
+<https://example.org/saffron#Warranty> rdf:type owl:Class ;
+                                       rdfs:subClassOf <https://example.org/saffron#Agreement> ;
+                                       rdfs:label "Warranty"@en .
+
+
+###  https://example.org/saffron#WarrantyClaim
+<https://example.org/saffron#WarrantyClaim> rdf:type owl:Class ;
+                                            rdfs:subClassOf [ rdf:type owl:Restriction ;
+                                                              owl:onProperty <https://example.org/saffron#concernsAsset> ;
+                                                              owl:allValuesFrom <https://example.org/saffron#Appliance>
+                                                            ] ;
+                                            rdfs:label "Warranty claim"@en .
+
+
+###  https://example.org/saffron#WashingMachine
+<https://example.org/saffron#WashingMachine> rdf:type owl:Class ;
+                                             rdfs:subClassOf <https://example.org/saffron#Appliance> ;
+                                             rdfs:label "Washing machine"@en .
+
+
+###  Generated by the OWL API (version 4.5.29) https://github.com/owlcs/owlapi

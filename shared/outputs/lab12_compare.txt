@@ -1,0 +1,33 @@
+baseline v0.4.0 (ontology 0.4.0) -> candidate v0.5.0 (ontology 0.5.0)
+  ontology_fp  be39ae1b419c -> d1c8941bd932   <- changed
+  data_fp      d3c90d7c2a14 -> d3c90d7c2a14
+  gold_fp      d16995bd628e -> d16995bd628e
+  llm          qwen2.5-1.5b-instruct-q4_k_m -> qwen2.5-1.5b-instruct-q4_k_m
+  embedder     BAAI/bge-small-en-v1.5 -> BAAI/bge-small-en-v1.5
+  fixed:        ['L4', 'L5']
+  regressed:    [] []
+  same verdict, different detail text: ['A3']
+  RELEASE: OK
+
+baseline v0.5.0 (ontology 0.5.0) -> candidate v0.5.0-rerun (ontology 0.5.0)
+  ontology_fp  d1c8941bd932 -> d1c8941bd932
+  data_fp      d3c90d7c2a14 -> d3c90d7c2a14
+  gold_fp      d16995bd628e -> d16995bd628e
+  llm          qwen2.5-1.5b-instruct-q4_k_m -> qwen2.5-1.5b-instruct-q4_k_m
+  embedder     BAAI/bge-small-en-v1.5 -> BAAI/bge-small-en-v1.5
+  fixed:        []
+  regressed:    [] []
+  same verdict, different detail text: ['A4']
+  RELEASE: OK
+
+baseline v0.5.0 (ontology 0.5.0) -> candidate v0.5.1-cleanup (ontology 0.5.1)
+  ontology_fp  d1c8941bd932 -> f3b40ca0742f   <- changed
+  data_fp      d3c90d7c2a14 -> d3c90d7c2a14
+  gold_fp      d16995bd628e -> d16995bd628e
+  llm          qwen2.5-1.5b-instruct-q4_k_m -> qwen2.5-1.5b-instruct-q4_k_m
+  embedder     BAAI/bge-small-en-v1.5 -> BAAI/bge-small-en-v1.5
+  fixed:        []
+  regressed:    ['L2'] ["got ['G09']"]
+  same verdict, different detail text: ['A3', 'A4', 'A5']
+  RELEASE: BLOCK (regression)
+

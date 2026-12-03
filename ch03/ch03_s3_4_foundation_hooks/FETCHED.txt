@@ -1,0 +1,15 @@
+2026-12-02 ~14:15 IST (UTC+5:30)
+vendor/bfo-core.ttl   from https://raw.githubusercontent.com/BFO-ontology/BFO-2020/bd1fb61c5fa4e358fc9690f0d214b1ac63fae594/21838-2/owl/bfo-core.ttl
+                      (repository BFO-ontology/BFO-2020, commit bd1fb61c of 2026-10-06; the directory README says bfo-core.owl
+                      corresponds to ISO/IEC 21838-2 A.1.2-3 and bfo-core.ttl is the same ontology in Turtle). Header: ontology IRI
+                      http://purl.obolibrary.org/obo/bfo.owl, versionIRI http://purl.obolibrary.org/obo/bfo/2020/bfo-core.ttl,
+                      dct:license https://creativecommons.org/licenses/by/4.0/. sha256 a7f0385eb859e707fa81bad532ff252427dc3490e3896a929332016fc53d9ece
+                      (The PURL http://purl.obolibrary.org/obo/bfo/2020/bfo-core.owl answered HTTP 500 when tried at ~14:15 IST.)
+vendor/gufo.ttl       from https://raw.githubusercontent.com/nemo-ufes/gufo/fa89632534a72dd0ce82f62051cc52b5417150dd/gufo.ttl
+                      (repository nemo-ufes/gufo, commit fa896325 of 2026-10-26; repository license CC BY 4.0 per the GitHub API).
+                      Header: versionIRI http://purl.org/nemo/gufo#/1.0.0, versionInfo 1.0.0, dct:license CC BY 4.0 legalcode.
+                      sha256 ebbe6c9fc4170bb1a81a5c7ba65dabcf16487db2cd04b715c916fdd4fbde56ef
+vendor/DUL-3.34.owl   copied unchanged from the book's v3 code bundle (Saffron_Ontology_Labs_Code.zip, lab-pack/labs/ch79/DUL-3.34.owl,
+                      the Section 20.5 lab's pinned copy; see that folder's ATTRIBUTION.md). Creator Aldo Gangemi; no license triple in
+                      the file. sha256 31cc5caae27cea0d3e06654a3a5ec75bb34ccdafbcf9c350e28297b70c9775fe
+The PROV-O file is read from ../ch03_s3_3_artifact_commitments/vendor/prov-o.ttl (Section 3.3 lab), unchanged.

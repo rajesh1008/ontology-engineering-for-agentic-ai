@@ -1,0 +1,119 @@
+@prefix : <https://example.org/saffron-enterprise#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix xml: <http://www.w3.org/XML/1998/namespace> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@base <https://example.org/saffron-enterprise> .
+
+<https://example.org/saffron-enterprise> rdf:type owl:Ontology .
+
+#################################################################
+#    Object Properties
+#################################################################
+
+###  https://example.org/saffron#backedByWarranty
+<https://example.org/saffron#backedByWarranty> rdf:type owl:ObjectProperty ;
+                                               rdfs:domain <https://example.org/saffron#WarrantyClaim> ;
+                                               rdfs:range <https://example.org/saffron#Warranty> ;
+                                               rdfs:label "backed by warranty"@en .
+
+
+###  https://example.org/saffron#concernsAsset
+<https://example.org/saffron#concernsAsset> rdf:type owl:ObjectProperty ;
+                                            rdfs:domain <https://example.org/saffron#Claim> ;
+                                            rdfs:range <https://example.org/saffron#Asset> ;
+                                            rdfs:label "concerns asset"@en .
+
+
+###  https://example.org/saffron#coversAppliance
+<https://example.org/saffron#coversAppliance> rdf:type owl:ObjectProperty ;
+                                              rdfs:domain <https://example.org/saffron#Warranty> ;
+                                              rdfs:range <https://example.org/saffron#Appliance> ;
+                                              rdfs:label "covers appliance"@en .
+
+
+#################################################################
+#    Classes
+#################################################################
+
+###  https://example.org/saffron#Agreement
+<https://example.org/saffron#Agreement> rdf:type owl:Class ;
+                                        rdfs:subClassOf <https://example.org/saffron#DomainEntity> ;
+                                        owl:disjointWith <https://example.org/saffron#Asset> ;
+                                        rdfs:label "Agreement"@en .
+
+
+###  https://example.org/saffron#Appliance
+<https://example.org/saffron#Appliance> rdf:type owl:Class ;
+                                        rdfs:subClassOf <https://example.org/saffron#Asset> ;
+                                        owl:disjointWith <https://example.org/saffron#Component> ;
+                                        rdfs:label "Appliance"@en .
+
+
+###  https://example.org/saffron#Asset
+<https://example.org/saffron#Asset> rdf:type owl:Class ;
+                                    rdfs:subClassOf <https://example.org/saffron#DomainEntity> ;
+                                    rdfs:label "Asset"@en .
+
+
+###  https://example.org/saffron#Claim
+<https://example.org/saffron#Claim> rdf:type owl:Class ;
+                                    rdfs:subClassOf <https://example.org/saffron#ServiceRecord> ;
+                                    rdfs:label "Claim"@en .
+
+
+###  https://example.org/saffron#Component
+<https://example.org/saffron#Component> rdf:type owl:Class ;
+                                        rdfs:subClassOf <https://example.org/saffron#Asset> ;
+                                        rdfs:label "Component"@en .
+
+
+###  https://example.org/saffron#CoveredClaim
+<https://example.org/saffron#CoveredClaim> rdf:type owl:Class ;
+                                           owl:equivalentClass [ owl:intersectionOf ( <https://example.org/saffron#WarrantyClaim>
+                                                                                      [ rdf:type owl:Restriction ;
+                                                                                        owl:onProperty <https://example.org/saffron#backedByWarranty> ;
+                                                                                        owl:someValuesFrom <https://example.org/saffron#InForceWarranty>
+                                                                                      ]
+                                                                                    ) ;
+                                                                 rdf:type owl:Class
+                                                               ] ;
+                                           rdfs:subClassOf <https://example.org/saffron#WarrantyClaim> ;
+                                           rdfs:label "Covered claim"@en .
+
+
+###  https://example.org/saffron#DomainEntity
+<https://example.org/saffron#DomainEntity> rdf:type owl:Class ;
+                                           rdfs:label "Domain entity"@en .
+
+
+###  https://example.org/saffron#InForceWarranty
+<https://example.org/saffron#InForceWarranty> rdf:type owl:Class ;
+                                              rdfs:subClassOf <https://example.org/saffron#Warranty> ;
+                                              rdfs:label "In-force warranty"@en .
+
+
+###  https://example.org/saffron#ServiceRecord
+<https://example.org/saffron#ServiceRecord> rdf:type owl:Class ;
+                                            rdfs:subClassOf <https://example.org/saffron#DomainEntity> ;
+                                            rdfs:label "Service record"@en .
+
+
+###  https://example.org/saffron#Warranty
+<https://example.org/saffron#Warranty> rdf:type owl:Class ;
+                                       rdfs:subClassOf <https://example.org/saffron#Agreement> ;
+                                       rdfs:label "Warranty"@en .
+
+
+###  https://example.org/saffron#WarrantyClaim
+<https://example.org/saffron#WarrantyClaim> rdf:type owl:Class ;
+                                            rdfs:subClassOf <https://example.org/saffron#Claim> ,
+                                                            [ rdf:type owl:Restriction ;
+                                                              owl:onProperty <https://example.org/saffron#concernsAsset> ;
+                                                              owl:allValuesFrom <https://example.org/saffron#Appliance>
+                                                            ] ;
+                                            rdfs:label "Warranty claim"@en .
+
+
+###  Generated by the OWL API (version 4.5.29) https://github.com/owlcs/owlapi

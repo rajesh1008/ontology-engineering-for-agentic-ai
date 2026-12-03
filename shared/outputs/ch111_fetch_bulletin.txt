@@ -1,0 +1,13 @@
+1. Every bulletin's docPath resolves to a file?
+   16 bulletins with docPath; missing files: none
+
+2. Calls
+   fetch_bulletin('SB-11', Dev Malhotra, 'servicing') -> ALLOWED: pack/docs/SB-11.md (89 words)
+   fetch_bulletin('SB-03', Dev Malhotra, 'servicing') -> REFUSED: SB-03 is superseded; fetch its replacement instead
+   fetch_bulletin('SB-12', Dev Malhotra, 'servicing') -> ALLOWED: pack/docs/SB-12.md (64 words)
+   fetch_bulletin('SB-14', Dev Malhotra, 'servicing') -> ALLOWED: pack/docs/SB-14.md (57 words)
+   fetch_bulletin('SB-02', Dev Malhotra, 'servicing') -> REFUSED: Dev Malhotra is not certified for ['AquaWave7', 'AquaWave9']
+   fetch_bulletin('SB-11', Dev Malhotra, 'marketing') -> REFUSED: purpose 'marketing' is not granted for bulletins
+   fetch_bulletin('docs/SB-11.md', Dev Malhotra, 'servicing') -> REFUSED: not an official bulletin identifier (raw paths are not accepted)
+
+   Dev Malhotra is certified for: ['GH200', 'OvenChef60']

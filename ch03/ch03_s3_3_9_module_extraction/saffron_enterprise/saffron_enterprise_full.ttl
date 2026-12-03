@@ -1,0 +1,214 @@
+@prefix saf:  <https://example.org/saffron#> .
+@prefix owl:  <http://www.w3.org/2002/07/owl#> .
+@prefix rdf:  <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
+@prefix dct:  <http://purl.org/dc/terms/> .
+
+<https://example.org/saffron-enterprise>
+    a owl:Ontology ;
+    owl:versionIRI <https://example.org/saffron-enterprise/1.0.0> ;
+    owl:versionInfo "1.0.0" ;
+    rdfs:label "Saffron Appliances Enterprise Ontology (Modularisation Lab Fixture)"@en ;
+    dct:license <https://creativecommons.org/licenses/by/4.0/> .
+
+### ===================================================================
+### 1. Core Assets and Parties
+### ===================================================================
+saf:DomainEntity a owl:Class ; rdfs:label "Domain entity"@en .
+saf:Party a owl:Class ; rdfs:subClassOf saf:DomainEntity ; rdfs:label "Party"@en .
+saf:Person a owl:Class ; rdfs:subClassOf saf:Party ; rdfs:label "Person"@en .
+saf:Organisation a owl:Class ; rdfs:subClassOf saf:Party ; rdfs:label "Organisation"@en .
+saf:Customer a owl:Class ; rdfs:subClassOf saf:Party ; rdfs:label "Customer"@en .
+saf:Technician a owl:Class ; rdfs:subClassOf saf:Person ; rdfs:label "Technician"@en .
+saf:Supervisor a owl:Class ; rdfs:subClassOf saf:Person ; rdfs:label "Supervisor"@en .
+
+saf:Asset a owl:Class ; rdfs:subClassOf saf:DomainEntity ; rdfs:label "Asset"@en .
+saf:Appliance a owl:Class ; rdfs:subClassOf saf:Asset ; rdfs:label "Appliance"@en .
+saf:Refrigerator a owl:Class ; rdfs:subClassOf saf:Appliance ; rdfs:label "Refrigerator"@en .
+saf:WashingMachine a owl:Class ; rdfs:subClassOf saf:Appliance ; rdfs:label "Washing machine"@en .
+saf:GasHob a owl:Class ; rdfs:subClassOf saf:Appliance ; rdfs:label "Gas hob"@en .
+saf:Component a owl:Class ; rdfs:subClassOf saf:Asset ; rdfs:label "Component"@en .
+saf:Compressor a owl:Class ; rdfs:subClassOf saf:Component ; rdfs:label "Compressor"@en .
+saf:DoorSeal a owl:Class ; rdfs:subClassOf saf:Component ; rdfs:label "Door seal"@en .
+saf:BurnerAssembly a owl:Class ; rdfs:subClassOf saf:Component ; rdfs:label "Burner assembly"@en .
+
+saf:Party owl:disjointWith saf:Asset .
+saf:Person owl:disjointWith saf:Organisation .
+saf:Appliance owl:disjointWith saf:Component .
+saf:Refrigerator owl:disjointWith saf:WashingMachine .
+saf:Refrigerator owl:disjointWith saf:GasHob .
+saf:WashingMachine owl:disjointWith saf:GasHob .
+
+saf:ownsAsset a owl:ObjectProperty ;
+    rdfs:domain saf:Party ; rdfs:range saf:Asset ; rdfs:label "owns asset"@en .
+saf:partOfAppliance a owl:ObjectProperty , owl:TransitiveProperty ;
+    rdfs:domain saf:Component ; rdfs:range saf:Appliance ; rdfs:label "part of appliance"@en .
+saf:hasSerialNumber a owl:DatatypeProperty , owl:FunctionalProperty ;
+    rdfs:domain saf:Asset ; rdfs:range xsd:string ; rdfs:label "has serial number"@en .
+
+### ===================================================================
+### 2. Warranties and Claims (Warranty Eligibility Agent Scope)
+### ===================================================================
+saf:Agreement a owl:Class ; rdfs:subClassOf saf:DomainEntity ; rdfs:label "Agreement"@en .
+saf:Warranty a owl:Class ; rdfs:subClassOf saf:Agreement ; rdfs:label "Warranty"@en .
+saf:StandardWarranty a owl:Class ; rdfs:subClassOf saf:Warranty ; rdfs:label "Standard warranty"@en .
+saf:ExtendedWarranty a owl:Class ; rdfs:subClassOf saf:Warranty ; rdfs:label "Extended warranty"@en .
+saf:InForceWarranty a owl:Class ; rdfs:subClassOf saf:Warranty ; rdfs:label "In-force warranty"@en .
+saf:ExpiredWarranty a owl:Class ; rdfs:subClassOf saf:Warranty ; rdfs:label "Expired warranty"@en .
+saf:RecallOrder a owl:Class ; rdfs:subClassOf saf:Agreement ; rdfs:label "Recall order"@en .
+
+saf:InForceWarranty owl:disjointWith saf:ExpiredWarranty .
+saf:Agreement owl:disjointWith saf:Asset .
+saf:Agreement owl:disjointWith saf:Party .
+
+saf:ServiceRecord a owl:Class ; rdfs:subClassOf saf:DomainEntity ; rdfs:label "Service record"@en .
+saf:Claim a owl:Class ; rdfs:subClassOf saf:ServiceRecord ; rdfs:label "Claim"@en .
+saf:WarrantyClaim a owl:Class ;
+    rdfs:subClassOf saf:Claim ;
+    rdfs:subClassOf [
+        a owl:Restriction ;
+        owl:onProperty saf:concernsAsset ;
+        owl:allValuesFrom saf:Appliance
+    ] ;
+    rdfs:label "Warranty claim"@en .
+saf:GasSafetyClaim a owl:Class ; rdfs:subClassOf saf:WarrantyClaim ; rdfs:label "Gas safety claim"@en .
+saf:OutOfCoverageClaim a owl:Class ; rdfs:subClassOf saf:WarrantyClaim ; rdfs:label "Out-of-coverage claim"@en .
+
+saf:CoveredClaim a owl:Class ;
+    rdfs:subClassOf saf:WarrantyClaim ;
+    owl:equivalentClass [
+        a owl:Class ;
+        owl:intersectionOf (
+            saf:WarrantyClaim
+            [ a owl:Restriction ;
+              owl:onProperty saf:backedByWarranty ;
+              owl:someValuesFrom saf:InForceWarranty ]
+        )
+    ] ;
+    rdfs:label "Covered claim"@en .
+
+saf:CoveredClaim owl:disjointWith saf:OutOfCoverageClaim .
+
+saf:coversAppliance a owl:ObjectProperty ;
+    rdfs:domain saf:Warranty ; rdfs:range saf:Appliance ; rdfs:label "covers appliance"@en .
+saf:backedByWarranty a owl:ObjectProperty ;
+    rdfs:domain saf:WarrantyClaim ; rdfs:range saf:Warranty ; rdfs:label "backed by warranty"@en .
+saf:concernsAsset a owl:ObjectProperty ;
+    rdfs:domain saf:Claim ; rdfs:range saf:Asset ; rdfs:label "concerns asset"@en .
+saf:filedBy a owl:ObjectProperty ;
+    rdfs:domain saf:Claim ; rdfs:range saf:Customer ; rdfs:label "filed by"@en .
+saf:validFrom a owl:DatatypeProperty ;
+    rdfs:domain saf:Warranty ; rdfs:range xsd:date ; rdfs:label "valid from"@en .
+saf:validUntil a owl:DatatypeProperty ;
+    rdfs:domain saf:Warranty ; rdfs:range xsd:date ; rdfs:label "valid until"@en .
+
+### ===================================================================
+### 3. Field Dispatch and Fleet Operations
+### ===================================================================
+saf:OperationalUnit a owl:Class ; rdfs:subClassOf saf:DomainEntity ; rdfs:label "Operational unit"@en .
+saf:DispatchZone a owl:Class ; rdfs:subClassOf saf:OperationalUnit ; rdfs:label "Dispatch zone"@en .
+saf:RegionalHub a owl:Class ; rdfs:subClassOf saf:OperationalUnit ; rdfs:label "Regional hub"@en .
+saf:FleetVehicle a owl:Class ; rdfs:subClassOf saf:Asset ; rdfs:label "Fleet vehicle"@en .
+saf:ServiceVan a owl:Class ; rdfs:subClassOf saf:FleetVehicle ; rdfs:label "Service van"@en .
+saf:ElectricVan a owl:Class ; rdfs:subClassOf saf:ServiceVan ; rdfs:label "Electric van"@en .
+saf:ToolKit a owl:Class ; rdfs:subClassOf saf:Asset ; rdfs:label "Tool kit"@en .
+saf:GasTestingKit a owl:Class ; rdfs:subClassOf saf:ToolKit ; rdfs:label "Gas testing kit"@en .
+saf:RoutePlan a owl:Class ; rdfs:subClassOf saf:ServiceRecord ; rdfs:label "Route plan"@en .
+saf:ShiftSchedule a owl:Class ; rdfs:subClassOf saf:ServiceRecord ; rdfs:label "Shift schedule"@en .
+saf:ServiceVisit a owl:Class ; rdfs:subClassOf saf:ServiceRecord ; rdfs:label "Service visit"@en .
+
+saf:FleetVehicle owl:disjointWith saf:Appliance .
+saf:FleetVehicle owl:disjointWith saf:Component .
+saf:ToolKit owl:disjointWith saf:Appliance .
+
+saf:assignedToHub a owl:ObjectProperty ;
+    rdfs:domain saf:Technician ; rdfs:range saf:RegionalHub ; rdfs:label "assigned to hub"@en .
+saf:coversZone a owl:ObjectProperty ;
+    rdfs:domain saf:RegionalHub ; rdfs:range saf:DispatchZone ; rdfs:label "covers zone"@en .
+saf:drivesVehicle a owl:ObjectProperty ;
+    rdfs:domain saf:Technician ; rdfs:range saf:FleetVehicle ; rdfs:label "drives vehicle"@en .
+saf:carriesKit a owl:ObjectProperty ;
+    rdfs:domain saf:ServiceVan ; rdfs:range saf:ToolKit ; rdfs:label "carries kit"@en .
+saf:followsRoute a owl:ObjectProperty ;
+    rdfs:domain saf:ServiceVisit ; rdfs:range saf:RoutePlan ; rdfs:label "follows route"@en .
+saf:scheduledOn a owl:ObjectProperty ;
+    rdfs:domain saf:ServiceVisit ; rdfs:range saf:ShiftSchedule ; rdfs:label "scheduled on"@en .
+saf:odometerKm a owl:DatatypeProperty ;
+    rdfs:domain saf:FleetVehicle ; rdfs:range xsd:decimal ; rdfs:label "odometer km"@en .
+saf:plateNumber a owl:DatatypeProperty , owl:FunctionalProperty ;
+    rdfs:domain saf:FleetVehicle ; rdfs:range xsd:string ; rdfs:label "plate number"@en .
+
+### ===================================================================
+### 4. Spare Parts Inventory and Warehouse
+### ===================================================================
+saf:Facility a owl:Class ; rdfs:subClassOf saf:OperationalUnit ; rdfs:label "Facility"@en .
+saf:Warehouse a owl:Class ; rdfs:subClassOf saf:Facility ; rdfs:label "Warehouse"@en .
+saf:CentralDepot a owl:Class ; rdfs:subClassOf saf:Warehouse ; rdfs:label "Central depot"@en .
+saf:Supplier a owl:Class ; rdfs:subClassOf saf:Organisation ; rdfs:label "Supplier"@en .
+saf:DepotStockItem a owl:Class ; rdfs:subClassOf saf:Asset ; rdfs:label "Depot stock item"@en .
+saf:PurchaseOrder a owl:Class ; rdfs:subClassOf saf:Agreement ; rdfs:label "Purchase order"@en .
+saf:StockTransfer a owl:Class ; rdfs:subClassOf saf:ServiceRecord ; rdfs:label "Stock transfer"@en .
+saf:BinLocation a owl:Class ; rdfs:subClassOf saf:OperationalUnit ; rdfs:label "Bin location"@en .
+
+saf:Warehouse owl:disjointWith saf:DispatchZone .
+saf:PurchaseOrder owl:disjointWith saf:Warranty .
+
+saf:storedAt a owl:ObjectProperty ;
+    rdfs:domain saf:DepotStockItem ; rdfs:range saf:Warehouse ; rdfs:label "stored at"@en .
+saf:locatedInBin a owl:ObjectProperty ;
+    rdfs:domain saf:DepotStockItem ; rdfs:range saf:BinLocation ; rdfs:label "located in bin"@en .
+saf:suppliedBy a owl:ObjectProperty ;
+    rdfs:domain saf:DepotStockItem ; rdfs:range saf:Supplier ; rdfs:label "supplied by"@en .
+saf:orderedVia a owl:ObjectProperty ;
+    rdfs:domain saf:DepotStockItem ; rdfs:range saf:PurchaseOrder ; rdfs:label "ordered via"@en .
+saf:reorderPoint a owl:DatatypeProperty ;
+    rdfs:domain saf:DepotStockItem ; rdfs:range xsd:integer ; rdfs:label "reorder point"@en .
+saf:unitCostINR a owl:DatatypeProperty ;
+    rdfs:domain saf:DepotStockItem ; rdfs:range xsd:decimal ; rdfs:label "unit cost INR"@en .
+
+### ===================================================================
+### 5. Billing, Invoicing and Financial Controls
+### ===================================================================
+saf:FinancialDocument a owl:Class ; rdfs:subClassOf saf:DomainEntity ; rdfs:label "Financial document"@en .
+saf:Invoice a owl:Class ; rdfs:subClassOf saf:FinancialDocument ; rdfs:label "Invoice"@en .
+saf:CreditNote a owl:Class ; rdfs:subClassOf saf:FinancialDocument ; rdfs:label "Credit note"@en .
+saf:PaymentReceipt a owl:Class ; rdfs:subClassOf saf:FinancialDocument ; rdfs:label "Payment receipt"@en .
+saf:TaxLine a owl:Class ; rdfs:subClassOf saf:FinancialDocument ; rdfs:label "Tax line"@en .
+saf:CostCentre a owl:Class ; rdfs:subClassOf saf:OperationalUnit ; rdfs:label "Cost centre"@en .
+saf:LedgerEntry a owl:Class ; rdfs:subClassOf saf:FinancialDocument ; rdfs:label "Ledger entry"@en .
+
+saf:Invoice owl:disjointWith saf:CreditNote .
+saf:FinancialDocument owl:disjointWith saf:Asset .
+saf:FinancialDocument owl:disjointWith saf:Party .
+
+saf:billedTo a owl:ObjectProperty ;
+    rdfs:domain saf:Invoice ; rdfs:range saf:Party ; rdfs:label "billed to"@en .
+saf:hasTaxLine a owl:ObjectProperty ;
+    rdfs:domain saf:Invoice ; rdfs:range saf:TaxLine ; rdfs:label "has tax line"@en .
+saf:postedToCostCentre a owl:ObjectProperty ;
+    rdfs:domain saf:LedgerEntry ; rdfs:range saf:CostCentre ; rdfs:label "posted to cost centre"@en .
+saf:offsetsInvoice a owl:ObjectProperty ;
+    rdfs:domain saf:CreditNote ; rdfs:range saf:Invoice ; rdfs:label "offsets invoice"@en .
+saf:invoiceTotalINR a owl:DatatypeProperty ;
+    rdfs:domain saf:Invoice ; rdfs:range xsd:decimal ; rdfs:label "invoice total INR"@en .
+saf:gstRatePct a owl:DatatypeProperty ;
+    rdfs:domain saf:TaxLine ; rdfs:range xsd:decimal ; rdfs:label "GST rate percentage"@en .
+
+### ===================================================================
+### 6. Regulatory Compliance and Safety Audits
+### ===================================================================
+saf:ComplianceRecord a owl:Class ; rdfs:subClassOf saf:DomainEntity ; rdfs:label "Compliance record"@en .
+saf:ComplianceAudit a owl:Class ; rdfs:subClassOf saf:ComplianceRecord ; rdfs:label "Compliance audit"@en .
+saf:SafetyIncident a owl:Class ; rdfs:subClassOf saf:ComplianceRecord ; rdfs:label "Safety incident"@en .
+saf:GasCertification a owl:Class ; rdfs:subClassOf saf:ComplianceRecord ; rdfs:label "Gas certification"@en .
+saf:CalibrationRecord a owl:Class ; rdfs:subClassOf saf:ComplianceRecord ; rdfs:label "Calibration record"@en .
+
+saf:auditedBy a owl:ObjectProperty ;
+    rdfs:domain saf:ComplianceAudit ; rdfs:range saf:Supervisor ; rdfs:label "audited by"@en .
+saf:holdsCertification a owl:ObjectProperty ;
+    rdfs:domain saf:Technician ; rdfs:range saf:GasCertification ; rdfs:label "holds certification"@en .
+saf:calibratesKit a owl:ObjectProperty ;
+    rdfs:domain saf:CalibrationRecord ; rdfs:range saf:GasTestingKit ; rdfs:label "calibrates kit"@en .
+saf:auditDate a owl:DatatypeProperty ;
+    rdfs:domain saf:ComplianceAudit ; rdfs:range xsd:date ; rdfs:label "audit date"@en .

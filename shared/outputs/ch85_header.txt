@@ -1,0 +1,3 @@
+pack/saffron-v0.3.ttl: 3/10   missing: ['description', 'licence', 'version IRI', 'prior version', 'created / modified date', 'preferred prefix', 'preferred namespace']
+pack/saffron-core.ttl: 4/10   missing: ['description', 'licence', 'version IRI', 'created / modified date', 'preferred prefix', 'preferred namespace']
+labs/lab11/saffron-core-0.5.0.ttl: 4/10   missing: ['description', 'licence', 'version IRI', 'created / modified date', 'preferred prefix', 'preferred namespace']

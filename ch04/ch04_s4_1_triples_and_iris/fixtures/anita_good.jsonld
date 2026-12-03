@@ -1,0 +1,6 @@
+{
+  "@context": {"saf": "https://example.org/saffron#"},
+  "@id": "saf:cust_anita_k",
+  "saf:name": "Anita Kulkarni",
+  "saf:owns": {"@id": "saf:FL340-2291"}
+}

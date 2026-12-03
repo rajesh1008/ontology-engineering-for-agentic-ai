@@ -1,0 +1,123 @@
+
+A. The atoms: what the reference sheet and the Section 3.1 data are made of
+---------------------------------------------------------------------------
+reference sheet: 110 triples; distinct subjects 45, predicates 19, objects 63
+  subject   IRI 110
+  predicate IRI 110
+  object    IRI 81, literal 29
+sheet + Section 3.1 data: 205 triples; distinct subjects 71, predicates 35, objects 118
+  subject   IRI 190, blank 15
+  predicate IRI 205
+  object    IRI 131, blank 8, literal 66
+Section 3.1 revised model: 21 triples; distinct subjects 17, predicates 9, objects 13
+  subject   IRI 19, blank 2
+  predicate IRI 21
+  object    IRI 20, blank 1
+literal objects by datatype (sheet + 3.1 data): xsd:date 19; xsd:decimal 2; xsd:integer 6; xsd:string (no datatype written) 39
+TBox triples 21, ABox triples 205 (model + sheet + 3.1 data, 226 in all)
+Triples about saf:cust_anita_k on the reference sheet, as N-Triples (full IRIs are the identity):
+  <https://example.org/saffron#cust_anita_k> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://example.org/saffron#Customer> .
+  <https://example.org/saffron#cust_anita_k> <https://example.org/saffron#livesIn> <https://example.org/saffron#KoregaonPark> .
+  <https://example.org/saffron#cust_anita_k> <https://example.org/saffron#name> "Anita Kulkarni" .
+  <https://example.org/saffron#cust_anita_k> <https://example.org/saffron#owns> <https://example.org/saffron#AW7-0817> .
+  <https://example.org/saffron#cust_anita_k> <https://example.org/saffron#owns> <https://example.org/saffron#FL340-2291> .
+Chapter 3's distinctions, each written as one triple of the data:
+  kind (3.1.1)                             saf:FL340-2291 rdf:type saf:Refrigerator .
+  part of, not subclass of (3.1.2)         saf:comp_2291 saf:directPartOf saf:FL340-2291 .
+  role in a dated relationship (3.1.3)     saf:cr_anita_k saf:party saf:cust_anita_k .
+  event with a date (3.1.4)                saf:visit_301 saf:onDate "2026-06-12"^^xsd:date .
+  identity: the serial as a value (3.1.5)  saf:FL340-2291 saf:serial "FL340-2291" .
+  design vs unit (3.1.1)                   saf:FL340-2291 saf:ofModel saf:FrostLine340 .
+
+B. IRIs are names, not pages
+----------------------------
+prefix saf: vs prefix s: (same namespace, other triple order): isomorphic True | shared triples 2
+saf: bound to https vs http namespace:                        isomorphic False | shared triples 0
+  cust_anita_k owns <https://example.org/saffron#FL340-2291> ? yes
+  cust_anita_k owns <http://example.org/saffron#FL340-2291> ? no
+  cust_anita_k owns <https://example.org/saffron#fl340-2291> ? no
+  cust_anita_k owns <https://example.org/saffron#FL340%2D2291> ? no
+  cust_anita_k owns <https://example.org/saffron-service#unit_FL_2291> ? no
+svc:unit_FL_2291 and saf:FL340-2291 carry the same serial: True | owl:sameAs stated: False | same RDF term: False
+http://purl.obolibrary.org/obo/BFO_0000015 in the pinned BFO 2020 file: label "process"@en; 10 triples with it as subject, 17 as object; used as object in the Section 3.4 hook by saf:ServiceVisit
+Recorded HTTP behavior of the same names (fetched before the run; see FETCHED.txt):
+  bfo15: HTTP/2 303 | location: http://www.ontobee.org/browser/rdf.php?o=BFO&iri=http://purl.obolibrary.org/obo/BFO_0000015
+  bfo_owl: HTTP/2 302 | location: https://raw.githubusercontent.com/BFO-ontology/BFO/v2019-08-26/bfo_classes_only.owl | HTTP/2 200
+  bfo2020_ttl: HTTP/2 302 | location: https://raw.githubusercontent.com/BFO-ontology/BFO-2020/release-2024-01-29/src/owl/bfo-core.ttl | HTTP/2 200
+  pinned copy (Section 3.4 lab)  ontology IRI obo:bfo.owl; version IRI obo:bfo/2020/bfo-core.ttl; 1014 triples; 36 named classes; label of BFO_0000015 "process"@en; sha256 a7f0385eb859
+  fetched via version IRI        ontology IRI obo:bfo.owl; version IRI obo:bfo/2020/bfo-core.ttl; 1015 triples; 36 named classes; label of BFO_0000015 "process"@en; sha256 6944e2c96a0d
+  fetched via ontology IRI       ontology IRI obo:bfo.owl; version IRI obo:bfo/2019-08-26/bfo.owl; 1221 triples; 35 named classes; label of BFO_0000015 "process"@en; sha256 ca399c2b8b79
+same version IRI, isomorphic graphs? False: 996 triples shared, 18 only in the pinned copy, 19 only in the fetched file
+  predicates of the differing triples: skos:definition 4, skos:scopeNote 33
+
+C. Literals: lexical form, datatype, language
+---------------------------------------------
+warranties in force on 2026-12-02, typed (reference sheet): 2 -> saf:W-std-0817 2027-08-17; saf:W-std-2291 2027-03-09
+warranties in force on 2026-12-02, untyped export: 3 -> saf:W-std-0817 2027-08-17; saf:W-std-2290 2026-06-30; saf:W-std-2291 2027-03-09
+same lexical form, typed vs untyped, same RDF term? False
+"1.5"^^xsd:decimal vs "1.50"^^xsd:decimal: same RDF term False; same value True; SPARQL "=" -> true
+"2027-02-30"^^xsd:date: parsed and kept True; ill-typed True; value None
+prefLabels of saf:Refrigerator: "Refrigerator"@en, "रेफ्रिजरेटर"@hi, "फ्रिज"@mr
+  langMatches "en": Refrigerator
+  langMatches "hi": रेफ्रिजरेटर
+  langMatches "mr": फ्रिज
+altLabels: "fridge", "fridge"@EN | "fridge"@EN equals "fridge"@en: True | "fridge"@en equals "fridge": False
+RDF 1.2 directional string "..."@ur--rtl with rdflib: BadSyntax
+
+D. One slice, five syntaxes, three JSON-LD payloads
+---------------------------------------------------
+slice: 11 triples about cust_anita_k, FL340-2291 and W-std-2291
+  turtle     487 bytes,  17 lines; reparsed 11 triples; isomorphic True
+  nt        1396 bytes,  11 lines; reparsed 11 triples; isomorphic True
+  json-ld   1389 bytes,  60 lines; reparsed 11 triples; isomorphic True
+  xml       1261 bytes,  23 lines; reparsed 11 triples; isomorphic True
+  trig       571 bytes,  19 lines; into a plain Graph 0 triples; into a Dataset 11 triples in 1 graph named by a blank; isomorphic True
+anita_good.jsonld: 2 triples; isomorphic with the Turtle True
+    saf:cust_anita_k saf:name "Anita Kulkarni"  [object is literal]
+    saf:cust_anita_k saf:owns saf:FL340-2291  [object is IRI]
+anita_string_object.jsonld: 2 triples; isomorphic with the Turtle False
+    saf:cust_anita_k saf:name "Anita Kulkarni"  [object is literal]
+    saf:cust_anita_k saf:owns "saf:FL340-2291"  [object is literal]
+anita_vocab_schema.jsonld: 2 triples; isomorphic with the Turtle False
+    saf:cust_anita_k <http://schema.org/name> "Anita Kulkarni"  [object is literal]
+    saf:cust_anita_k saf:owns saf:FL340-2291  [object is IRI]
+
+E. Blank nodes: local names
+---------------------------
+two parses of the same file: 6 and 6 triples; blank-node labels equal False; isomorphic True; union has 12 triples
+a later write that says '_:b0' in its own document: visit_301 now has 2 durations [90, 95]
+skolemized: 2 objects of visit_301 are now IRIs (2 under https://example.org/.well-known/genid/saffron/); blank nodes left 0; skolemizing the second parse gives the same IRIs: False
+
+F. Named graphs, and statements about statements
+------------------------------------------------
+  graph gr:facts         110 triples
+  graph gr:meta            3 triples
+  graph gr:staging         1 triples
+  graph gr:tbox/3.1       21 triples
+who owns FL340-2291, by graph: gr:facts saf:cust_anita_k; gr:staging saf:cust_anita_p
+the same question scoped to gr:facts: saf:cust_anita_k
+  trig    217 lines; quads 135; every named graph isomorphic after reparse True
+  nquads  136 lines; quads 135; every named graph isomorphic after reparse True
+RDF 1.1 reification: 6 triples describe claim_502; is 'cust_anita_p owns FL340-2291' asserted in that graph? False
+RDF 1.2 Turtle (VERSION, ~ reifier, {| annotation |}) with rdflib: BadSyntax on line 1, expected directive or statement
+
+G. The predicate intake gate
+----------------------------
+approved list v1: 15 predicate IRIs; sha256 943c8d821ca9
+predicates in sheet + 3.1 data not on the list: qudt:numericValue, qudt:unit, rdfs:comment, saf:byTechnician, saf:city, saf:directPartOf, saf:distance, saf:duration, saf:faultCode, saf:firstName, saf:forTicket, saf:onDate, saf:opened, saf:outcome, saf:party, <https://example.org/saffron-ref#block>, <https://example.org/saffron-ref#idPrefix>, <https://example.org/saffron-ref#ownsUnit>, <https://example.org/saffron-ref#scope>, <https://example.org/saffron-ref#sections>, svc:installedBy
+  admitted                  saf:FL340-2291 saf:coveredBy saf:W-std-2291
+  predicate_not_approved    saf:FL340-2291 saf:hasOwner saf:cust_anita_k
+  predicate_not_approved    saf:FL340-2291 saf:hasWarrenty saf:W-std-2291
+  admitted                  saf:FL340-2291 saf:serial "FL340-2291"
+  admitted                  saf:KoregaonPark saf:inCity saf:Pune
+  predicate_not_approved    saf:KoregaonPark saf:located saf:Pune
+  admitted                  saf:cust_anita_k saf:owns saf:FL340-2291
+  predicate_not_approved    saf:cust_anita_k saf:ownss saf:AW7-0817
+  admitted                  saf:tech_meera saf:certifiedFor saf:AquaWave7
+  predicate_not_approved    saf:tech_meera saf:relatedTo saf:cust_anita_k
+  admitted                  saf:ticket_101 rdfs:label "Fridge not cooling"
+  admitted                  saf:ticket_101 saf:concerns saf:FL340-2291
+  context_minted_predicate  saf:ticket_102 <http://example.org/vocab/owns2> saf:cust_anita_k
+  admitted                  saf:ticket_102 saf:concerns saf:AW7-0817
+tally: admitted 8, context_minted_predicate 1, predicate_not_approved 5 (of 14)
+template 'what does cust_anita_k own?' over the raw batch: saf:FL340-2291 | over admitted triples: saf:FL340-2291 | on the sheet: saf:AW7-0817, saf:FL340-2291

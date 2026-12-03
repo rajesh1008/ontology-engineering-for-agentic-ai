@@ -1,0 +1,16 @@
+1. size and focus
+   Gas booking end to end     sentences=2 actions=7 -> SPLIT
+   Who may do gas work        sentences=1 actions=0 -> ok
+   Is the appliance covered   sentences=1 actions=0 -> ok
+   Book a technician          sentences=1 actions=2 -> ok
+   Recommended parts          sentences=1 actions=0 -> ok
+   Notify the supervisor      sentences=1 actions=2 -> ok
+2. order (dependencies first, then priority)
+    Who may do gas work -> Is the appliance covered -> Book a technician -> Recommended parts -> Notify the supervisor
+   a two-card cycle is rejected: Loop A -> Loop B -> Loop A
+3. instance-free generalisation
+   [Who may do gas work] a Technician holds a Certification for gas work until a date and serves a City.
+   [Is the appliance covered] an Appliance is covered by a Standard plan for general repair and gas work until a date.   (still concrete: ['Standard'])
+   [Book a technician] a Customer in a City rang on a date about an Appliance and was booked with a Technician.
+   [Recommended parts] The bulletin for a ProductModel recommends a new igniter when an Appliance shows fault a Fault.
+   [Notify the supervisor] The supervisor of a City is told when a Technician is booked for gas work.

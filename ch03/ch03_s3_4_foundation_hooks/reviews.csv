@@ -1,0 +1,11 @@
+proposal,file,target,question,license_line,superclasses_reviewed,equivalence_reviewed,combined_test
+P1,hooks/hook_bfo.ttl,module,TQ1;TQ2,yes,yes,,
+P2,hooks/hook_dul.ttl,module,TQ1;TQ2,yes,yes,,
+P3,hooks/hook_gufo.ttl,module,TQ1;TQ2,yes,yes,,
+P4,proposals/p4_core_comment.ttl,core,,,,,
+P5,proposals/p5_dul_import.ttl,module,,,,,
+P6,proposals/p6_equivalence.ttl,module,TQ1,yes,yes,,
+P7,proposals/p7_core_imports_hook.ttl,core,TQ1,yes,yes,,
+P8,proposals/p8_place_hook.ttl,module,,yes,yes,,
+P9,proposals/p9_mixed.ttl,module,TQ1,yes,yes,,
+P10,proposals/p10_bfo_import.ttl,module,TQ1;TQ2,yes,yes,,

@@ -1,0 +1,51 @@
+ch95_slices — content, citation, and guard verdict on Lab 8 recorded answers
+parsed 20 mode-rows from lab08_graphrag.txt
+  Q1 guarded verdict='unknown' no graph rule applies
+  Q2 guarded verdict='no' OVERRIDDEN (model said 'yes'; graph: part Spark igniter does not fit the OvenChef 60 (fitsModel: FlameLine GH-200))
+  Q3 guarded verdict='unknown' no graph rule applies
+  Q4 guarded verdict='no' confirmed by graph: no Gas intervention certification valid on 2026-12-03 (C-88 valid to 2026-11-01)
+  Q5 guarded verdict='not a yes/no question' no graph rule applies
+
+Per question and mode:
+Q   mode      content has cite  n_cites n_ctx   
+Q1  none      FAIL    False     0       0       
+Q1  text      PASS    False     0       3       
+Q1  graph     PASS    False     0       2       
+Q1  guarded   PASS    True      2       2       
+Q2  none      FAIL    False     0       0       
+Q2  text      FAIL    False     0       3       
+Q2  graph     FAIL    False     0       2       
+Q2  guarded   PASS    True      1       2       
+Q3  none      FAIL    False     0       0       
+Q3  text      PASS    True      1       3       
+Q3  graph     PASS    True      1       1       
+Q3  guarded   FAIL    True      1       1       
+Q4  none      FAIL    False     0       0       
+Q4  text      FAIL    False     0       3       
+Q4  graph     PASS    False     0       3       
+Q4  guarded   PASS    True      3       3       
+Q5  none      FAIL    False     0       0       
+Q5  text      PASS    False     0       3       
+Q5  graph     PASS    False     0       2       
+Q5  guarded   PASS    True      2       2       
+
+Slice totals by mode (5 questions each):
+mode        content PASS   with citation  PASS and cited
+none                   0               0               0
+text                   3               1               1
+graph                  4               1               1
+guarded                4               5               4
+
+Content PASS without a citation (fluent official-looking answers that cannot be replayed as citations):
+  Q1 text: ctx=['SB-01', 'SB-07', 'SB-11']
+  Q1 graph: ctx=['SB-09', 'SB-11']
+  Q4 graph: ctx=['SB-09', 'SB-10', 'SB-11']
+  Q5 text: ctx=['SB-08', 'SB-11', 'SB-10']
+  Q5 graph: ctx=['SB-08', 'SB-09']
+
+Citation present but content FAIL:
+  Q3 guarded: cites=['SB-02']
+
+Q2 guarded is a PASS only because the graph overrode a drafted 'yes' (part P-IG-200 does not fit OvenChef 60).
+Q3 guarded is a FAIL with a citation of SB-02 and verdict 'unknown | no graph rule applies'.
+A content-only headline (guarded 4/5) hides the Q3 citation-without-content-pass and the five content-PASS rows that still have no citation.

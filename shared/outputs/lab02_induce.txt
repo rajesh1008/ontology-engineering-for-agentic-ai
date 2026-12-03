@@ -1,0 +1,41 @@
+1. Candidates induced from the shipped data.ttl: 109
+   class      11 induced | hold under all 19 other seeds  11 | already in a hand-written shape  3
+   datatype   21 induced | hold under all 19 other seeds  21 | already in a hand-written shape  5
+   in          3 induced | hold under all 19 other seeds   3 | already in a hand-written shape  1
+   maxCount   35 induced | hold under all 19 other seeds  32 | already in a hand-written shape 13
+   minCount   39 induced | hold under all 19 other seeds  39 | already in a hand-written shape 17
+   total: stable 106, sample accidents 3, already hand-written 39
+
+2. Sample accidents (true in the shipped sample, false under some other seed), first 8:
+   Warranty.plan maxCount 1                                               fails under 1/19 seeds
+   Warranty.validFrom maxCount 1                                          fails under 1/19 seeds
+   Warranty.validUntil maxCount 1                                         fails under 1/19 seeds
+
+3. Stable candidates the hand-written shapes do not state, for the properties Part D found uncovered:
+   Appliance.coveredBy minCount 1
+   Appliance.purchaseDate maxCount 1
+   Appliance.purchaseDate minCount 1
+   Customer.livesIn class City
+   Customer.livesIn maxCount 1
+   Customer.livesIn minCount 1
+   Customer.owns class Appliance
+   Customer.owns minCount 1
+   ExtendedWarranty.plan maxCount 1
+   ExtendedWarranty.plan minCount 1
+   ServiceTicket.hasFault maxCount 1
+   ServiceTicket.hasFault minCount 1
+   ServiceTicket.openedOn maxCount 1
+   ServiceTicket.openedOn minCount 1
+   ServiceVisit.replacedPart class Part
+   ServiceVisit.replacedPart maxCount 1
+   ServiceVisit.visitDate maxCount 1
+   ServiceVisit.visitDate minCount 1
+   Technician.servesCity class City
+   Technician.servesCity maxCount 1
+   Technician.servesCity minCount 1
+   Warranty.plan in ['Gold', 'Standard']
+   Warranty.plan minCount 1
+
+4. Two checks on what 'stable' means
+   Warranty.plan in [Gold, Standard] after RDFS closure (ExtendedWarranty is a Warranty): violations 1 [('xw_5530', 'Extended')]
+   sample accidents that a hand-written shape already states: 2 ['Warranty.validFrom maxCount 1', 'Warranty.validUntil maxCount 1']

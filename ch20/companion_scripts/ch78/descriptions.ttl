@@ -1,0 +1,13 @@
+# Two versions of Saffron's gas-intervention policy as Descriptions (DnS style). Fictional teaching data.
+@prefix dns: <https://example.org/dns#> .
+@prefix saf: <https://example.org/saffron#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+dns:gas_policy_v1 a dns:Description ; dns:label "Gas intervention policy, version 1" ;
+    dns:effectiveFrom "2025-01-01"^^xsd:date ; dns:effectiveUntil "2026-11-30"^^xsd:date ;
+    dns:classifiesWorkType saf:GasIntervention ;
+    dns:requiresCertScope saf:GasIntervention ; dns:requiresModelCertification false ; dns:requiresCityServed true .
+dns:gas_policy_v2 a dns:Description ; dns:label "Gas intervention policy, version 2 (adds model certification; allows travel within the western region)" ;
+    dns:effectiveFrom "2026-12-01"^^xsd:date ;
+    dns:classifiesWorkType saf:GasIntervention ;
+    dns:requiresCertScope saf:GasIntervention ; dns:requiresModelCertification true ; dns:requiresCityServed true ;
+    dns:travelRegion saf:pune , saf:mumbai , saf:nashik .

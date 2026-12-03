@@ -1,0 +1,21 @@
+core declares 71 saf: terms: class 13, property 35, concept 23, individual 0
+
+1. Vocabulary each artefact uses that the core does not declare
+   Step 3 CQs (cqs.yaml)        uses  30; undeclared 0: []
+   Step 8 data (data.ttl)       uses  40; undeclared 0: []
+   Step 8 bulletins             uses   8; undeclared 0: []
+   Step 9 shapes (shapes.ttl)   uses  16; undeclared 0: []
+
+2. Declared vocabulary no artefact uses
+   classes: ['Party']
+   properties: ['ownedBy']
+
+3. Vocabulary the data uses that no CQ asks about and no shape checks
+   13: ['City', 'Customer', 'ExtendedWarranty', 'Part', 'ProductModel', 'Technician', 'hasCategory', 'hasFault', 'issuer', 'purchaseDate', 'replacedPart', 'requiresWorkType', 'visitDate']
+
+4. Vocabulary a CQ asks about that no shape checks
+   ['addressesFault (CQ5)', 'appliesToModel (CQ5)', 'coveredBy (CQ3,CQ4)', 'coversWorkType (CQ3)', 'fitsModel (CQ6)', 'holder (CQ2)', 'name (CQ1,CQ2,CQ5,CQ8)', 'openedOn (CQ4)', 'owns (CQ8)', 'partNumber (CQ6)', 'plan (CQ3)', 'scope (CQ2)']
+
+5. Why section 4 matters: drop openedOn from ticket_106 and rerun CQ4 and the shapes
+   before: CQ4 n=9, shape violations 1
+   after:  CQ4 n=8, shape violations 1; ticket_106 in CQ4: False

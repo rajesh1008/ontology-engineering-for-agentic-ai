@@ -1,0 +1,4 @@
+@prefix owl:  <http://www.w3.org/2002/07/owl#> .
+# P5 (fictional): a qualities module that imports DUL by its ontology IRI, "for the qualities".
+<https://example.org/saffron-qualities> a owl:Ontology ;
+    owl:imports <http://www.ontologydesignpatterns.org/ont/dul/DUL.owl> .

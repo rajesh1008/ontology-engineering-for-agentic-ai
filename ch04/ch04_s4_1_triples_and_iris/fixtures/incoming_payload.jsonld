@@ -1,0 +1,10 @@
+{
+  "@context": {
+    "saf": "https://example.org/saffron#",
+    "owner": {"@id": "http://example.org/vocab/owns2", "@type": "@id"},
+    "unit": {"@id": "saf:concerns", "@type": "@id"}
+  },
+  "@id": "saf:ticket_102",
+  "unit": "saf:AW7-0817",
+  "owner": "saf:cust_anita_k"
+}

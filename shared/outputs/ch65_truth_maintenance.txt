@@ -1,0 +1,8 @@
+materialised eligibility conclusions today: 4
+example ('tech_meera', 'pune', 'GasIntervention'): provenance {'source': 'cert_C91 + servesCity', 'currency': '2026-11-28 load', 'authoritativeness': 'issuer register (fictional)', 'method': 'forward chaining'}
+
+after C-91 is revoked:
+  A cache, no truth maintenance: still holds 4 conclusions; stale ones about Meera's gas work: [('tech_meera', 'pune', 'GasIntervention')]
+  B justifications: retracted 1 conclusion(s) whose support included cert_C91; 3 remain
+  C backward chaining, asked ('tech_meera', 'pune', 'GasIntervention'): False (support found: none)
+  recompute from scratch: 3 conclusions (B matches: True)

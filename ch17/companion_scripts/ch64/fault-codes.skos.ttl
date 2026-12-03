@@ -1,0 +1,123 @@
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix fault: <https://saffron.example/fault/> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+<https://saffron.example/fault/AquaWave/E07> a skos:Concept ;
+    skos:broader fault:AquaWave ;
+    skos:inScheme fault:scheme ;
+    skos:notation "E07" ;
+    skos:prefLabel "Inlet valve not opening"@en ;
+    fault:severity "Medium" .
+
+<https://saffron.example/fault/AquaWave/W01> a skos:Concept ;
+    skos:broader fault:AquaWave ;
+    skos:inScheme fault:scheme ;
+    skos:notation "W01" ;
+    skos:prefLabel "Drum does not spin"@en ;
+    fault:severity "High" .
+
+<https://saffron.example/fault/AquaWave/W02> a skos:Concept ;
+    skos:broader fault:AquaWave ;
+    skos:inScheme fault:scheme ;
+    skos:notation "W02" ;
+    skos:prefLabel "Water not draining"@en ;
+    fault:severity "Medium" .
+
+<https://saffron.example/fault/AquaWave/W03> a skos:Concept ;
+    skos:broader fault:AquaWave ;
+    skos:inScheme fault:scheme ;
+    skos:notation "W03" ;
+    skos:prefLabel "Door lock fault"@en ;
+    fault:severity "Medium" .
+
+<https://saffron.example/fault/BreezeMax/A01> a skos:Concept ;
+    skos:broader fault:BreezeMax ;
+    skos:inScheme fault:scheme ;
+    skos:notation "A01" ;
+    skos:prefLabel "Unit blows warm air"@en ;
+    fault:severity "High" .
+
+<https://saffron.example/fault/FrostLine/E07> a skos:Concept ;
+    skos:broader fault:FrostLine ;
+    skos:inScheme fault:scheme ;
+    skos:notation "E07" ;
+    skos:prefLabel "Thermistor reading out of range"@en ;
+    fault:severity "Medium" .
+
+<https://saffron.example/fault/FrostLine/R02> a skos:Concept ;
+    skos:broader fault:FrostLine ;
+    skos:inScheme fault:scheme ;
+    skos:notation "R02" ;
+    skos:prefLabel "Compressor runs but no cooling"@en ;
+    fault:severity "High" .
+
+<https://saffron.example/fault/FrostLine/R03> a skos:Concept ;
+    skos:broader fault:FrostLine ;
+    skos:inScheme fault:scheme ;
+    skos:notation "R03" ;
+    skos:prefLabel "Frost build-up on rear panel"@en ;
+    fault:severity "Medium" .
+
+<https://saffron.example/fault/FrostLine/R04> a skos:Concept ;
+    skos:broader fault:FrostLine ;
+    skos:inScheme fault:scheme ;
+    skos:notation "R04" ;
+    skos:prefLabel "Door gasket leaking"@en ;
+    fault:severity "Low" .
+
+<https://saffron.example/fault/FrostLine/R05> a skos:Concept ;
+    dcterms:isReplacedBy <https://saffron.example/fault/FrostLine/R01> ;
+    skos:broader fault:FrostLine ;
+    skos:inScheme fault:scheme ;
+    skos:notation "R05" ;
+    skos:prefLabel "Compr. won't start"@en ;
+    fault:deprecated true ;
+    fault:severity "High" .
+
+<https://saffron.example/fault/GH200/G01> a skos:Concept ;
+    skos:broader fault:GH200 ;
+    skos:inScheme fault:scheme ;
+    skos:notation "G01" ;
+    skos:prefLabel "No hot water"@en ;
+    fault:severity "High" .
+
+<https://saffron.example/fault/GH200/G02> a skos:Concept ;
+    skos:broader fault:GH200 ;
+    skos:inScheme fault:scheme ;
+    skos:notation "G02" ;
+    skos:prefLabel "Thermostat cut-out tripping"@en ;
+    skos:scopeNote "Service action: call back within 24 h"@en ;
+    fault:severity "Medium" .
+
+fault:BreezeMax a skos:Concept ;
+    skos:inScheme fault:scheme ;
+    skos:prefLabel "BreezeMax faults"@en ;
+    skos:topConceptOf fault:scheme .
+
+<https://saffron.example/fault/FrostLine/R01> a skos:Concept ;
+    skos:altLabel "Compr. won't start"@en ;
+    skos:broader fault:FrostLine ;
+    skos:inScheme fault:scheme ;
+    skos:notation "R01" ;
+    skos:prefLabel "Compressor does not start"@en ;
+    fault:severity "High" .
+
+fault:GH200 a skos:Concept ;
+    skos:inScheme fault:scheme ;
+    skos:prefLabel "GH200 faults"@en ;
+    skos:topConceptOf fault:scheme .
+
+fault:AquaWave a skos:Concept ;
+    skos:inScheme fault:scheme ;
+    skos:prefLabel "AquaWave faults"@en ;
+    skos:topConceptOf fault:scheme .
+
+fault:FrostLine a skos:Concept ;
+    skos:inScheme fault:scheme ;
+    skos:prefLabel "FrostLine faults"@en ;
+    skos:topConceptOf fault:scheme .
+
+fault:scheme a skos:ConceptScheme ;
+    skos:prefLabel "Saffron fault codes"@en .
+

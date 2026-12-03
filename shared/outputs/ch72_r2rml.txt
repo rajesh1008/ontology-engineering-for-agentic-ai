@@ -1,0 +1,86 @@
+== v1 (column templates): 240 triples, 40 tickets
+   vs Lab 0 Python mapper: 0 agree, 258 missing, 240 extra
+     type       missing  43  extra  40   e.g. ticket_T-104 -> ServiceTicket
+     concerns   missing  43  extra  40   e.g. ticket_T-104 -> unit_GH200-2570
+     raisedBy   missing  43  extra  40   e.g. ticket_T-104 -> cust_bhavna
+     hasFault   missing  43  extra  40   e.g. ticket_T-104 -> G09
+     status     missing  43  extra  40   e.g. ticket_T-104 -> 'scheduled'
+     openedOn   missing  43  extra  40   e.g. ticket_T-104 -> '2026-09-10'
+   objects unknown to the graph: 21 ['unit_AW7-2148', 'unit_AW7-9159', 'unit_AW9-2013', 'unit_AW9-7737']
+== v2 (crosswalk view): 240 triples, 40 tickets
+   vs Lab 0 Python mapper: 240 agree, 18 missing, 0 extra
+     type       missing   3  extra   0   
+     concerns   missing   3  extra   0   
+     raisedBy   missing   3  extra   0   
+     hasFault   missing   3  extra   0   
+     status     missing   3  extra   0   
+     openedOn   missing   3  extra   0   
+   objects unknown to the graph: 0 []
+== SHACL on v2, export: 1 violations
+   unit_SN_441: Serial number must look like FL340-2291.
+   tickets only in Lab 0's graph (not in the export): ['ticket_101', 'ticket_102', 'ticket_103']
+== v2 on export + new batch, morph-kgc default settings; the new tickets:
+   <saf:ticket_144> <saf:concerns> <saf:unit_GH200_2570> .
+   <saf:ticket_144> <saf:hasFault> <saf:G03> .
+   <saf:ticket_144> <saf:openedOn> "2026-11-27"^^xsd:date .
+   <saf:ticket_144> <saf:raisedBy> <saf:cust_bhavna> .
+   <saf:ticket_144> <saf:status> "pending" .
+   <saf:ticket_144> a <saf:ServiceTicket> .
+   <saf:ticket_145> <saf:concerns> <saf:unit_AW7_9159> .
+   <saf:ticket_145> <saf:hasFault> <saf:None> .
+   <saf:ticket_145> <saf:openedOn> "2026-11-27"^^xsd:date .
+   <saf:ticket_145> <saf:raisedBy> <saf:cust_uday> .
+   <saf:ticket_145> <saf:status> "open" .
+   <saf:ticket_145> a <saf:ServiceTicket> .
+   <saf:ticket_146> <saf:concerns> <saf:None> .
+   <saf:ticket_146> <saf:hasFault> <saf:D02> .
+   <saf:ticket_146> <saf:openedOn> "None"^^xsd:date .
+   <saf:ticket_146> <saf:raisedBy> <saf:cust_mira> .
+   <saf:ticket_146> <saf:status> "open" .
+   <saf:ticket_146> a <saf:ServiceTicket> .
+== v2 + batch (default settings): 258 triples, 43 tickets
+   vs Lab 0 Python mapper: 240 agree, 18 missing, 18 extra
+     type       missing   3  extra   3   e.g. ticket_144 -> ServiceTicket
+     concerns   missing   3  extra   3   e.g. ticket_144 -> unit_GH200_2570
+     raisedBy   missing   3  extra   3   e.g. ticket_144 -> cust_bhavna
+     hasFault   missing   3  extra   3   e.g. ticket_144 -> G03
+     status     missing   3  extra   3   e.g. ticket_144 -> 'pending'
+     openedOn   missing   3  extra   3   e.g. ticket_144 -> '2026-11-27'
+   objects unknown to the graph: 1 ['None']
+== SHACL on v2 + batch (default settings): 5 violations
+   None: Less than 1 values on saf:None->saf:ofModel
+   None: Serial number must look like FL340-2291.
+   ticket_144: Status must be open, scheduled, resolved or cancelled.
+   ticket_146: A ticket needs exactly one well-formed opening date.
+   unit_SN_441: Serial number must look like FL340-2291.
+== v2 on export + new batch, morph-kgc na_values: ,nan,None; the new tickets:
+   <saf:ticket_144> <saf:concerns> <saf:unit_GH200_2570> .
+   <saf:ticket_144> <saf:hasFault> <saf:G03> .
+   <saf:ticket_144> <saf:openedOn> "2026-11-27"^^xsd:date .
+   <saf:ticket_144> <saf:raisedBy> <saf:cust_bhavna> .
+   <saf:ticket_144> <saf:status> "pending" .
+   <saf:ticket_144> a <saf:ServiceTicket> .
+   <saf:ticket_145> <saf:concerns> <saf:unit_AW7_9159> .
+   <saf:ticket_145> <saf:openedOn> "2026-11-27"^^xsd:date .
+   <saf:ticket_145> <saf:raisedBy> <saf:cust_uday> .
+   <saf:ticket_145> <saf:status> "open" .
+   <saf:ticket_145> a <saf:ServiceTicket> .
+   <saf:ticket_146> <saf:hasFault> <saf:D02> .
+   <saf:ticket_146> <saf:raisedBy> <saf:cust_mira> .
+   <saf:ticket_146> <saf:status> "open" .
+   <saf:ticket_146> a <saf:ServiceTicket> .
+== v2 + batch (na_values: ,nan,None): 255 triples, 43 tickets
+   vs Lab 0 Python mapper: 240 agree, 18 missing, 15 extra
+     type       missing   3  extra   3   e.g. ticket_144 -> ServiceTicket
+     concerns   missing   3  extra   2   e.g. ticket_144 -> unit_GH200_2570
+     raisedBy   missing   3  extra   3   e.g. ticket_144 -> cust_bhavna
+     hasFault   missing   3  extra   2   e.g. ticket_144 -> G03
+     status     missing   3  extra   3   e.g. ticket_144 -> 'pending'
+     openedOn   missing   3  extra   2   e.g. ticket_144 -> '2026-11-27'
+   objects unknown to the graph: 0 []
+== SHACL on v2 + batch (na_values: ,nan,None): 5 violations
+   ticket_144: Status must be open, scheduled, resolved or cancelled.
+   ticket_145: A ticket needs a fault code from the fault scheme.
+   ticket_146: A ticket must concern exactly one appliance.
+   ticket_146: A ticket needs exactly one well-formed opening date.
+   unit_SN_441: Serial number must look like FL340-2291.

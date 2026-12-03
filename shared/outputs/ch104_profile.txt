@@ -1,0 +1,32 @@
+schema.org vocabulary: 17,515 triples, 1,016 classes, 1,694 properties
+
+Step 1 - terms in the profile:
+   class    saf:ProductModel   -> schema:ProductModel           exists
+   class    saf:Appliance      -> schema:IndividualProduct      exists
+   class    saf:Part           -> schema:Product                exists
+   class    saf:Warranty       -> schema:WarrantyPromise        exists
+   property saf:name           -> schema:name                       exists   Part in domain, ProductModel in domain, range Text ok
+   property saf:hasCategory    -> schema:category                   exists   ProductModel in domain, range CategoryCode/PhysicalActivityCategory/Text/Thing/URL ok
+   property saf:serialNumber   -> schema:serialNumber               exists   Appliance in domain, range Text ok
+   property saf:ofModel        -> schema:model                      exists   Appliance in domain, range ProductModel/Text ok
+   property saf:purchaseDate   -> schema:purchaseDate               exists   Appliance in domain, range Date ok
+   property saf:partNumber     -> schema:mpn                        exists   Part in domain, range Text ok
+   property saf:fitsModel      -> schema:isAccessoryOrSparePartFor  exists   Part in domain, range Product ok
+   property saf:coveredBy      -> schema:warranty                   exists   Appliance NOT in domain, range WarrantyPromise ok
+            schema:warranty domainIncludes: ['Demand', 'Offer']
+   property saf:coversWorkType -> schema:warrantyScope              exists   Warranty in domain, range WarrantyScope FAILS
+            schema:warrantyScope domainIncludes: ['WarrantyPromise']
+   property saf:validFrom      -> schema:validFrom                  exists   Warranty NOT in domain, range Date/DateTime ok
+            schema:validFrom domainIncludes: ['Certification', 'Demand', 'FinancialIncentive', 'LocationFeatureSpecification', 'MonetaryAmount', 'Offer', 'OpeningHoursSpecification', 'Permit', 'PriceSpecification']
+   property saf:validUntil     -> schema:validThrough               exists   Warranty NOT in domain, range Date/DateTime ok
+            schema:validThrough domainIncludes: ['Demand', 'FinancialIncentive', 'JobPosting', 'LocationFeatureSpecification', 'MonetaryAmount', 'Offer', 'OpeningHoursSpecification', 'PriceSpecification']
+
+Step 2 - generate outward, and account for every triple about a mapped class:
+   published                       136  
+   not published (by decision)      31  ['plan']
+   blocked by domain/range check   129  ['coveredBy', 'coversWorkType', 'validFrom', 'validUntil']
+   no profile entry                  0  
+   documents with nothing but a type and an id: 31 (Counter({'WarrantyPromise': 31}))
+   JSON-LD documents generated: 47 (Counter({'IndividualProduct': 31, 'ProductModel': 8, 'Product': 8}))
+
+   example: {"@context": "https://schema.org", "@type": "IndividualProduct", "@id": "https://saffron.example/id/unit_FL_2291", "serialNumber": ["FL340-2291"], "model": [{"@id": "https://saffron.example/id/FrostLine340"}], "purchaseDate": ["2025-03-10"]}

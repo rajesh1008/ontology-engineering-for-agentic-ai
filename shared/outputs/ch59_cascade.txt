@@ -1,0 +1,17 @@
+24 utterances; local 1.5B model mean 1.97 s per call on this box
+static small (rules)     exact 24/24  cover recall 11/11  model calls  0  model time   0.0 s  s per success 0.00
+static large (1.5B)      exact  8/24  cover recall 4/11  model calls 24  model time  47.3 s  s per success 5.91
+static 1.5B, 3 yes/no    exact 15/24  cover recall 8/11  model calls 24  model time  31.3 s  s per success 2.08
+cascade <0.5 -> 3 yes/no exact 24/24  cover recall 11/11  model calls  0  model time   0.0 s  s per success 0.00
+cascade <0.9 -> 3 yes/no exact 22/24  cover recall 11/11  model calls  8  model time   9.9 s  s per success 0.45
+3 yes/no misses: ['Is SN-441 still under the Gold plan?', 'Customer wants someone out tomorrow, t', 'Does extended warranty pay for labour?', 'Gold or Standard, which one is the Pat', 'Book a gas-certified tech and check wh', 'Their contract ran out last month, can', 'Need a slot for the annual service.', 'Could the engineer come after 3pm inst', 'Has the Gold renewal gone through for ']
+rules misses: []
+=== held-out set
+16 utterances; local 1.5B model mean 4.34 s per call on this box
+static small (rules)     exact  1/16  cover recall 1/7  model calls  0  model time   0.0 s  s per success 0.00
+static large (1.5B)      exact  7/16  cover recall 2/7  model calls 16  model time  69.4 s  s per success 9.91
+static 1.5B, 3 yes/no    exact  8/16  cover recall 3/7  model calls 16  model time 119.5 s  s per success 14.94
+cascade <0.5 -> 3 yes/no exact  8/16  cover recall 3/7  model calls 12  model time  81.5 s  s per success 10.19
+cascade <0.9 -> 3 yes/no exact  8/16  cover recall 3/7  model calls 12  model time  81.5 s  s per success 10.19
+3 yes/no misses: ['Are they entitled to a free repair on ', 'The cooker hood rattles; would their m', 'Pilot flame goes out within a minute, ', 'Is labour included or just parts?', 'What tier is the customer on?', 'Arrange a visit and tell me if the rep', 'Did the renewal lapse before the fault', 'Earliest slot for a gas-safe engineer ']
+rules misses: ['Are they entitled to a free repair on ', 'Oven light flickers and the element is', 'Get an engineer to the Kapoor flat on ', 'The cooker hood rattles; would their m', 'Pilot flame goes out within a minute, ', 'Is labour included or just parts?', 'Display shows F3 and the drum will not', "Reschedule Dev's appointment to the af", 'What tier is the customer on?', 'Arrange a visit and tell me if the rep', 'Knob is loose and the flame is uneven.', 'Pencil us in for a maintenance check.', 'Did the renewal lapse before the fault', 'Fridge is warm and the compressor hums', 'Earliest slot for a gas-safe engineer ']

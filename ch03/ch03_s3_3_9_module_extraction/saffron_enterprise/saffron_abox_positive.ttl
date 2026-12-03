@@ -1,0 +1,24 @@
+@prefix saf:  <https://example.org/saffron#> .
+@prefix owl:  <http://www.w3.org/2002/07/owl#> .
+@prefix rdf:  <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
+
+# Positive ABox fixture (consistent; triggers CoveredClaim inference for claim_391)
+saf:cust_anita_k a saf:Customer , saf:Person .
+saf:FL340-2291 a saf:Refrigerator ;
+    saf:hasSerialNumber "FL340-2291"^^xsd:string .
+saf:AW7-0817 a saf:WashingMachine ;
+    saf:hasSerialNumber "AW7-0817"^^xsd:string .
+saf:comp_2291 a saf:Compressor ;
+    saf:partOfAppliance saf:FL340-2291 .
+
+saf:W-std-2291 a saf:StandardWarranty , saf:InForceWarranty ;
+    saf:coversAppliance saf:FL340-2291 ;
+    saf:validFrom "2025-04-01"^^xsd:date ;
+    saf:validUntil "2027-03-31"^^xsd:date .
+
+saf:claim_391 a saf:WarrantyClaim ;
+    saf:filedBy saf:cust_anita_k ;
+    saf:concernsAsset saf:FL340-2291 ;
+    saf:backedByWarranty saf:W-std-2291 .

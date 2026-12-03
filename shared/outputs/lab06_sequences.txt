@@ -1,0 +1,16 @@
+B1 fanout after the n10s import (instance nodes only):
+   ProductModel     nodes=  8  properties/node= 1.0  relationships/node= 11.5
+   City             nodes=  4  properties/node= 1.0  relationships/node=  8.3
+   Technician       nodes= 10  properties/node= 1.0  relationships/node=  5.2
+   Appliance        nodes= 31  properties/node= 2.0  relationships/node=  4.4
+   ServiceTicket    nodes= 43  properties/node= 2.0  relationships/node=  4.3
+   Customer         nodes= 22  properties/node= 1.0  relationships/node=  4.2
+   Part             nodes=  8  properties/node= 2.0  relationships/node=  3.4
+   ServiceBulletin  nodes= 16  properties/node= 5.0  relationships/node=  2.9
+   ServiceVisit     nodes= 14  properties/node= 1.0  relationships/node=  2.4
+   Warranty         nodes= 31  properties/node= 3.0  relationships/node=  2.1
+   Certification    nodes=  6  properties/node= 4.0  relationships/node=  2.0
+B2 last stop: model A ticket_131 (reads every stop); model B ticket_131 (one hop)
+B3 insert after stop 1: model A rewrote 5 position properties + 1 new; model B deleted 1 and created 2 relationships
+B4 order after insert, model A: ['ticket_103', 'ticket_140', 'ticket_101', 'ticket_118', 'ticket_121', 'ticket_125', 'ticket_131']
+   order after insert, model B: ['ticket_103', 'ticket_140', 'ticket_101', 'ticket_118', 'ticket_121', 'ticket_125', 'ticket_131']; same: True

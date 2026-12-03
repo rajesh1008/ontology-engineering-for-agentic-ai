@@ -1,0 +1,4 @@
+@prefix owl:  <http://www.w3.org/2002/07/owl#> .
+# P7 (fictional): the core imports the gUFO hook, so every agent that loads the core loads the hook.
+<https://example.org/saffron> a owl:Ontology ;
+    owl:imports <https://example.org/saffron-hook/gufo/1.0.0> .

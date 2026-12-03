@@ -1,0 +1,14 @@
+Triples: 1382
+Classes declared: 13
+  ServiceTicket       43
+  Appliance           31
+  Warranty            31
+  Customer            22
+  ServiceBulletin     16
+  ServiceVisit        14
+  Technician          10
+  Part                 8
+  ProductModel         8
+  Certification        6
+  City                 4
+  ExtendedWarranty     1

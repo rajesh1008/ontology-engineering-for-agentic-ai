@@ -1,0 +1,298 @@
+{
+  "part_a_prov": {
+    "FULL": {
+      "axioms": 973,
+      "logical_axioms": 181,
+      "classes": 31,
+      "obj_properties": 44,
+      "triples": 1146,
+      "tokens_cl100k": 19493,
+      "extract_ms": 0.0,
+      "reason_ms": 584.2,
+      "clash_detected": true,
+      "sw_agent_sub_agent": true
+    },
+    "MIREOT": {
+      "axioms": 101,
+      "logical_axioms": 6,
+      "classes": 5,
+      "obj_properties": 3,
+      "triples": 102,
+      "tokens_cl100k": 2288,
+      "extract_ms": 510.2,
+      "reason_ms": 535.4,
+      "clash_detected": false,
+      "sw_agent_sub_agent": true
+    },
+    "BOT": {
+      "axioms": 142,
+      "logical_axioms": 19,
+      "classes": 4,
+      "obj_properties": 7,
+      "triples": 181,
+      "tokens_cl100k": 3522,
+      "extract_ms": 507.1,
+      "reason_ms": 481.9,
+      "clash_detected": true,
+      "sw_agent_sub_agent": true
+    },
+    "TOP": {
+      "axioms": 821,
+      "logical_axioms": 158,
+      "classes": 24,
+      "obj_properties": 42,
+      "triples": 955,
+      "tokens_cl100k": 16033,
+      "extract_ms": 666.5,
+      "reason_ms": 607.2,
+      "clash_detected": true,
+      "sw_agent_sub_agent": true
+    },
+    "STAR": {
+      "axioms": 142,
+      "logical_axioms": 19,
+      "classes": 4,
+      "obj_properties": 7,
+      "triples": 181,
+      "tokens_cl100k": 3522,
+      "extract_ms": 544.5,
+      "reason_ms": 507.8,
+      "clash_detected": true,
+      "sw_agent_sub_agent": true
+    }
+  },
+  "part_b_bfo": {
+    "FULL": {
+      "axioms": 602,
+      "logical_axioms": 192,
+      "classes": 36,
+      "obj_properties": 40,
+      "triples": 1014,
+      "tokens_cl100k": 14545,
+      "extract_ms": 0.0,
+      "reason_ms": 559.3,
+      "clash_detected": true,
+      "keeps_entity_root": true
+    },
+    "MIREOT": {
+      "axioms": 62,
+      "logical_axioms": 9,
+      "classes": 10,
+      "obj_properties": 0,
+      "triples": 64,
+      "tokens_cl100k": 1527,
+      "extract_ms": 527.1,
+      "reason_ms": 449.2,
+      "clash_detected": false,
+      "keeps_entity_root": true
+    },
+    "BOT": {
+      "axioms": 69,
+      "logical_axioms": 11,
+      "classes": 10,
+      "obj_properties": 0,
+      "triples": 77,
+      "tokens_cl100k": 1756,
+      "extract_ms": 472.0,
+      "reason_ms": 405.0,
+      "clash_detected": true,
+      "keeps_entity_root": true
+    },
+    "TOP": {
+      "axioms": 588,
+      "logical_axioms": 189,
+      "classes": 35,
+      "obj_properties": 40,
+      "triples": 965,
+      "tokens_cl100k": 14013,
+      "extract_ms": 557.5,
+      "reason_ms": 683.9,
+      "clash_detected": true,
+      "keeps_entity_root": false
+    },
+    "STAR": {
+      "axioms": 62,
+      "logical_axioms": 9,
+      "classes": 9,
+      "obj_properties": 0,
+      "triples": 70,
+      "tokens_cl100k": 1638,
+      "extract_ms": 552.9,
+      "reason_ms": 502.4,
+      "clash_detected": true,
+      "keeps_entity_root": false
+    }
+  },
+  "part_c_saffron": {
+    "FULL": {
+      "axioms": 334,
+      "logical_axioms": 148,
+      "classes": 60,
+      "obj_properties": 23,
+      "triples": 351,
+      "tokens_cl100k": 3920,
+      "extract_ms": 0.0,
+      "reason_pos_ms": 866.1,
+      "reason_neg_ms": 701.5,
+      "q1_covered_claims": [
+        "claim_391"
+      ],
+      "q2_bad_claim_clash": true,
+      "q3_appliance_subtypes": [
+        "GasHob",
+        "Refrigerator",
+        "WashingMachine"
+      ]
+    },
+    "MIREOT": {
+      "axioms": 44,
+      "logical_axioms": 14,
+      "classes": 12,
+      "obj_properties": 4,
+      "triples": 46,
+      "tokens_cl100k": 591,
+      "extract_ms": 610.7,
+      "reason_pos_ms": 579.1,
+      "reason_neg_ms": 750.9,
+      "q1_covered_claims": [],
+      "q2_bad_claim_clash": false,
+      "q3_appliance_subtypes": []
+    },
+    "BOT": {
+      "axioms": 48,
+      "logical_axioms": 20,
+      "classes": 11,
+      "obj_properties": 3,
+      "triples": 61,
+      "tokens_cl100k": 689,
+      "extract_ms": 605.9,
+      "reason_pos_ms": 647.4,
+      "reason_neg_ms": 468.5,
+      "q1_covered_claims": [
+        "claim_391"
+      ],
+      "q2_bad_claim_clash": true,
+      "q3_appliance_subtypes": []
+    },
+    "TOP": {
+      "axioms": 260,
+      "logical_axioms": 111,
+      "classes": 43,
+      "obj_properties": 21,
+      "triples": 273,
+      "tokens_cl100k": 3006,
+      "extract_ms": 568.4,
+      "reason_pos_ms": 686.9,
+      "reason_neg_ms": 646.1,
+      "q1_covered_claims": [
+        "claim_391"
+      ],
+      "q2_bad_claim_clash": true,
+      "q3_appliance_subtypes": [
+        "GasHob",
+        "Refrigerator",
+        "WashingMachine"
+      ]
+    },
+    "STAR": {
+      "axioms": 36,
+      "logical_axioms": 14,
+      "classes": 8,
+      "obj_properties": 3,
+      "triples": 49,
+      "tokens_cl100k": 567,
+      "extract_ms": 561.6,
+      "reason_pos_ms": 473.2,
+      "reason_neg_ms": 415.9,
+      "q1_covered_claims": [
+        "claim_391"
+      ],
+      "q2_bad_claim_clash": true,
+      "q3_appliance_subtypes": []
+    }
+  },
+  "part_d_locality": {
+    "bot_no_prop": [
+      "ax3"
+    ],
+    "bot": [
+      "ax3",
+      "ax5",
+      "ax2",
+      "ax4"
+    ],
+    "top": [
+      "ax4",
+      "ax5",
+      "ax1"
+    ],
+    "star": [
+      "ax5",
+      "ax4"
+    ]
+  },
+  "part_e_imports": {
+    "cyclic": {
+      "nodes": 2,
+      "cycles": [
+        [
+          "https://example.org/saffron-mod/dispatch-cyclic/1.0.0",
+          "https://example.org/saffron-mod/warranty-cyclic/1.0.0",
+          "https://example.org/saffron-mod/dispatch-cyclic/1.0.0"
+        ]
+      ],
+      "version_conflicts": {},
+      "outcomes": [
+        "import_cycle_detected"
+      ],
+      "topo_order": [
+        "warranty-cyclic/1.0.0",
+        "dispatch-cyclic/1.0.0"
+      ]
+    },
+    "skew": {
+      "nodes": 5,
+      "cycles": [],
+      "version_conflicts": {
+        "https://example.org/saffron-mod/kernel": [
+          "https://example.org/saffron-mod/kernel/1.0.0",
+          "https://example.org/saffron-mod/kernel/2.0.0"
+        ]
+      },
+      "outcomes": [
+        "import_version_conflict"
+      ],
+      "topo_order": [
+        "kernel/1.0.0",
+        "dispatch/1.0.0",
+        "kernel/2.0.0",
+        "warranty/2.0.0",
+        "booking-app-skew/1.0.0"
+      ]
+    },
+    "clean": {
+      "nodes": 4,
+      "cycles": [],
+      "version_conflicts": {},
+      "outcomes": [
+        "ok"
+      ],
+      "topo_order": [
+        "kernel/1.0.0",
+        "dispatch/1.0.0",
+        "warranty/1.0.0",
+        "booking-app-clean/1.0.0"
+      ]
+    }
+  },
+  "part_f_contract": {
+    "v1_count": 5,
+    "v2_safe_added": [],
+    "v2_breaking_added": [
+      [
+        "Warranty",
+        "ServiceRecord"
+      ]
+    ]
+  }
+}

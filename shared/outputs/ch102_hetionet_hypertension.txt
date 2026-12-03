@@ -1,0 +1,38 @@
+Step 1 - loaded 47,031 nodes, 2,250,197 edges in 25 s
+   metagraph: 11 node types, 24 edge types
+
+Step 2 - identifiers come from ontologies and registries:
+   Disease              {'DOID': 137}
+   Compound             {'DB': 1552}
+   Gene                 {'numeric (Entrez Gene)': 20945}
+   Anatomy              {'UBERON': 402}
+   Biological Process   {'GO': 11381}
+   Side Effect          {'C0': 4969, 'C1': 582}
+   Symptom              {'D0': 438}
+   Pharmacologic Class  {'N0': 345}
+   edges per type (selected): {'CtD': 755, 'CpD': 390, 'CbG': 11571, 'DaG': 12623, 'CrC': 6486, 'DrD': 543, 'GpBP': 559504, 'GiG': 147164}
+
+Step 3 - where edges come from (top sources):
+   CtD: {'PharmacotherapyDB': 755}
+   DaG: {'DisGeNET': 5765, 'DISEASES': 3200, 'DISEASES,DisGeNET': 828, 'GWAS Catalog': 799}
+   CbG: {'DrugBank (enzyme)': 3136, 'DrugBank (target)': 2869, 'DrugBank (transporter)': 1468, 'ChEMBL': 812}
+   node licences: {'CC0 1.0': 21603, 'CC BY 4.0': 17309, 'CC BY-NC-SA 4.0': 5734, 'CC BY-NC 4.0': 1552, 'CC BY 3.0': 833}
+
+Step 4 - hypertension (DOID:10763): 68 compounds treat it, 2 palliate it, 496 associated genes
+
+Step 5 - metapath CbGaD: 885 compounds have at least one path; AUROC for known treatments  PC 0.74  DWPC 0.74
+   top 6 by PC  : Carvedilol [treats] (14 paths, DWPC 0.073, binds 26 genes); Mirtazapine (13 paths, DWPC 0.035, binds 25 genes); Loxapine (12 paths, DWPC 0.028, binds 32 genes); Asenapine (12 paths, DWPC 0.029, binds 27 genes); Aripiprazole (12 paths, DWPC 0.026, binds 36 genes); Amoxapine (11 paths, DWPC 0.029, binds 23 genes)
+   top 6 by DWPC: Amiloride [treats] (5 paths, DWPC 0.103, binds 12 genes); Triamterene [treats] (3 paths, DWPC 0.088, binds 5 genes); L-Citrulline (5 paths, DWPC 0.080, binds 12 genes); Carvedilol [treats] (14 paths, DWPC 0.073, binds 26 genes); Ingenol Mebutate (2 paths, DWPC 0.072, binds 2 genes); Acetyldigitoxin (4 paths, DWPC 0.066, binds 8 genes)
+   known treatments with a path: 65/68  Acebutolol (0.008), Amiloride (0.103), Amlodipine (0.004), Atorvastatin (0.016), Benazepril (0.010), Bendroflumethiazide (0.014), Bepridil (0.034), Betaxolol (0.008), Bumetanide (0.024), Candesartan (0.010), Captopril (0.031), Carvedilol (0.073), Chlorothiazide (0.015), Chlorthalidone (0.029), Clonidine (0.033), Diltiazem (0.003), Doxazosin (0.007), Enalapril (0.003), Eplerenone (0.028), Eprosartan (0.009), Esmolol (0.011), Ethacrynic acid (0.030), Felodipine (0.021), Fenoldopam (0.018), Fosinopril (0.005), Furosemide (0.015), Guanabenz (0.034), Guanadrel (0.016), Guanethidine (0.012), Guanfacine (0.031), Hydralazine, Hydrochlorothiazide (0.017), Hydroflumethiazide (0.035), Indapamide (0.030), Irbesartan (0.016), Isradipine, Labetalol (0.008), Lisinopril (0.025), Losartan (0.010), Mecamylamine, Methyldopa (0.012), Metolazone (0.019), Metoprolol (0.007), Minoxidil (0.054), Moexipril (0.025), Nadolol (0.008), Nebivolol (0.008), Nicardipine (0.017), Nifedipine (0.016), Nisoldipine (0.003), Olmesartan (0.008), Penbutolol (0.012), Perindopril (0.004), Pindolol (0.011), Prazosin (0.013), Propranolol (0.012), Quinapril (0.005), Ramipril (0.004), Reserpine (0.004), Spironolactone (0.037), Telmisartan (0.010), Terazosin (0.005), Timolol (0.007), Torasemide (0.020), Trandolapril (0.004), Triamterene (0.088), Valsartan (0.009), Verapamil (0.013)
+
+Step 5 - metapath CrCtD: 138 compounds have at least one path; AUROC for known treatments  PC 0.74  DWPC 0.74
+   top 6 by PC  : Trandolapril [treats] (8, 0.242); Propranolol [treats] (7, 0.149); Ramipril [treats] (6, 0.187); Nimodipine (6, 0.287); Lisinopril [treats] (6, 0.187); Enalapril [treats] (6, 0.219)
+   top 6 by DWPC: Nimodipine (6, 0.287); Trandolapril [treats] (8, 0.242); Isradipine [treats] (5, 0.233); Enalapril [treats] (6, 0.219); Ramipril [treats] (6, 0.187); Lisinopril [treats] (6, 0.187)
+   known treatments with a path: 36/68  Acebutolol, Amiloride, Amlodipine (0.090), Atorvastatin, Benazepril, Bendroflumethiazide, Bepridil, Betaxolol (0.123), Bumetanide, Candesartan, Captopril, Carvedilol, Chlorothiazide, Chlorthalidone (0.110), Clonidine, Diltiazem, Doxazosin (0.119), Enalapril (0.219), Eplerenone, Eprosartan (0.068), Esmolol (0.054), Ethacrynic acid, Felodipine (0.127), Fenoldopam, Fosinopril, Furosemide (0.171), Guanabenz (0.119), Guanadrel, Guanethidine, Guanfacine, Hydralazine, Hydrochlorothiazide (0.127), Hydroflumethiazide (0.110), Indapamide (0.080), Irbesartan (0.058), Isradipine (0.233), Labetalol (0.060), Lisinopril (0.187), Losartan (0.095), Mecamylamine, Methyldopa, Metolazone (0.146), Metoprolol (0.087), Minoxidil, Moexipril (0.100), Nadolol, Nebivolol, Nicardipine, Nifedipine (0.046), Nisoldipine (0.172), Olmesartan (0.169), Penbutolol (0.039), Perindopril (0.041), Pindolol (0.110), Prazosin, Propranolol (0.149), Quinapril (0.086), Ramipril (0.187), Reserpine, Spironolactone (0.025), Telmisartan (0.157), Terazosin (0.154), Timolol (0.058), Torasemide, Trandolapril (0.242), Triamterene, Valsartan (0.131), Verapamil
+
+Step 5 - metapath CtDrD: 1 compounds have at least one path; AUROC for known treatments  PC 0.50  DWPC 0.50
+   top 6 by PC  : Cyclosporine (1, 0.238)
+   top 6 by DWPC: Cyclosporine (1, 0.238)
+   known treatments with a path: 0/68  Acebutolol, Amiloride, Amlodipine, Atorvastatin, Benazepril, Bendroflumethiazide, Bepridil, Betaxolol, Bumetanide, Candesartan, Captopril, Carvedilol, Chlorothiazide, Chlorthalidone, Clonidine, Diltiazem, Doxazosin, Enalapril, Eplerenone, Eprosartan, Esmolol, Ethacrynic acid, Felodipine, Fenoldopam, Fosinopril, Furosemide, Guanabenz, Guanadrel, Guanethidine, Guanfacine, Hydralazine, Hydrochlorothiazide, Hydroflumethiazide, Indapamide, Irbesartan, Isradipine, Labetalol, Lisinopril, Losartan, Mecamylamine, Methyldopa, Metolazone, Metoprolol, Minoxidil, Moexipril, Nadolol, Nebivolol, Nicardipine, Nifedipine, Nisoldipine, Olmesartan, Penbutolol, Perindopril, Pindolol, Prazosin, Propranolol, Quinapril, Ramipril, Reserpine, Spironolactone, Telmisartan, Terazosin, Timolol, Torasemide, Trandolapril, Triamterene, Valsartan, Verapamil
+
+(27 s)

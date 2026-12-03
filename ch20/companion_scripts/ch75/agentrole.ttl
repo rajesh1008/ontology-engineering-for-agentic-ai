@@ -1,0 +1,6 @@
+# A minimal local stand-in for an Agent-Role content pattern (names simplified; see ontologydesignpatterns.org).
+@prefix odp: <https://example.org/odp/agentrole#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+odp:Agent a owl:Class . odp:Role a owl:Class .
+odp:hasRole a owl:ObjectProperty ; rdfs:domain odp:Agent ; rdfs:range odp:Role .

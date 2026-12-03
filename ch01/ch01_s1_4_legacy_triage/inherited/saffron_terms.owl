@@ -1,0 +1,20 @@
+# Fictional inherited file for the Section 1.4 lab. Note the .owl extension.
+@prefix owl:  <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix sh:   <http://www.w3.org/ns/shacl#> .
+@prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
+@prefix saf:  <https://example.org/saffron#> .
+
+<https://example.org/saffron> a owl:Ontology ;
+    owl:versionIRI <https://example.org/saffron/0.3.2> ;
+    owl:imports <https://example.org/vendor/parts-catalog> .
+
+saf:Appliance a owl:Class ; owl:hasKey ( saf:serial ) .
+saf:serial a owl:DatatypeProperty ; rdfs:range xsd:string .
+
+saf:faultCodes a skos:ConceptScheme .
+saf:E21 a skos:Concept ; skos:inScheme saf:faultCodes ; skos:prefLabel "Drain pump blocked"@en .
+
+saf:ApplianceShape a sh:NodeShape ; sh:targetClass saf:Appliance ;
+    sh:property [ sh:path saf:serial ; sh:minCount 1 ] .

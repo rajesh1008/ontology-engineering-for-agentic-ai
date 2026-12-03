@@ -1,0 +1,45 @@
+[zero-shot] R1: Every service ticket records exactly one opening date (saf:openedOn), as an xsd:date.
+   probe: drop saf:openedOn from saf:ticket_106
+   model draft (26 s):
+      sh:NodeShape {
+        sh:hasProperty "saf:openedOn";
+        sh:hasValue "xsd:date";
+      }
+[zero-shot] R2: Every warranty has exactly one start date (saf:validFrom) and exactly one end date (saf:validUntil).
+   probe: add a second saf:validUntil "2029-12-03"^^xsd:date to saf:w_19
+   model draft (25 s):
+      sh:NodeShape {
+        sh:hasProperty "saf:validFrom";
+        sh:hasProperty "saf:validUntil";
+        sh:minCount "1";
+        sh:maxCount "1";
+      }
+[zero-shot] R3: Every certification has exactly one holder (saf:holder), who must be a saf:Technician.
+   probe: add saf:holder saf:cust_asha to saf:cert_C88
+   model draft (126 s):
+      sh:NodeShape {
+        sh:hasProperty saf:holder,
+        sh:hasValue {
+          sh:hasProperty saf:holder,
+          sh:hasValue {
+            sh:hasProperty saf:holder,
+            sh:hasValue {
+              sh:hasProperty saf:holder,
+      ... (32 more lines)
+[one example] R2: Every warranty has exactly one start date (saf:validFrom) and exactly one end date (saf:validUntil).
+   probe: add a second saf:validUntil "2029-12-03"^^xsd:date to saf:w_19
+   model draft (35 s):
+      saf:R2 a sh:NodeShape ; sh:targetClass saf:Warranty ; sh:property [ sh:path saf:validFrom ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:date ] ; sh:property [ sh:path saf:validUntil ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:date ] .
+[one example] R3: Every certification has exactly one holder (saf:holder), who must be a saf:Technician.
+   probe: add saf:holder saf:cust_asha to saf:cert_C88
+   model draft (32 s):
+      saf:R2 a sh:NodeShape ; sh:targetClass saf:Certification ; sh:property [ sh:path saf:holder ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype saf:Technician ] .
+
+zero-shot   R1 model     parses False; err at line 4 of <>:
+zero-shot   R1 reference parses True; triples 9; undeclared []; clean on shipped True; catches probe True
+zero-shot   R2 model     parses False; err at line 4 of <>:
+zero-shot   R2 reference parses True; triples 12; undeclared []; clean on shipped True; catches probe True
+zero-shot   R3 model     parses False; err at line 4 of <>:
+zero-shot   R3 reference parses True; triples 9; undeclared []; clean on shipped True; catches probe True
+one example R2 model     parses True; triples 14; undeclared []; clean on shipped True; catches probe True
+one example R3 model     parses True; triples 9; undeclared []; clean on shipped False; catches probe True

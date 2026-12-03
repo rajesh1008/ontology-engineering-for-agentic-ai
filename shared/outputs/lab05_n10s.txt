@@ -1,0 +1,23 @@
+SHORTEN  labels=['ns0__ServiceTicket'] props=['ns0__openedOn', 'ns0__status', 'uri'] rels=['ns0__concerns']
+IGNORE   labels=['ServiceTicket'] props=['openedOn', 'status', 'uri'] rels=['concerns']
+handleMultival=OVERWRITE F12.altLabel -> no cooling
+handleMultival=ARRAY     F12.altLabel -> ['fridge warm', 'no cooling']
+onto import: {'terminationStatus': 'OK', 'triplesLoaded': 183} 
+skos import: {'terminationStatus': 'OK', 'triplesLoaded': 61} 
+data import: {'terminationStatus': 'OK', 'triplesLoaded': 1084, 'triplesParsed': 1084}
+F12 after import: {'labels': ['Resource', 'Class'], 'name': 'F12', 'pref': ['Not cooling'], 'alt': ['fridge warm', 'no cooling']}
+Refrigerator -> [{'rel': 'SCO', 'target': 'Cooling'}]
+labels: {'Appliance': 31, 'Certification': 6, 'City': 4, 'Class': 36, 'Customer': 22, 'ExtendedWarranty': 1, 'Part': 8, 'ProductModel': 8, 'Property': 13, 'Relationship': 22, 'Resource': 269, 'ServiceBulletin': 16, 'ServiceTicket': 43, 'ServiceVisit': 14, 'Technician': 10, 'Warranty': 31, '_GraphConfig': 1}
+{'openedOn': 'DATE NOT NULL', 'status': 'STRING NOT NULL'}
+[{'technician': 'Dev Malhotra', 'cert': 'C-88', 'until': neo4j.time.Date(2026, 11, 1), 'eligible': False}, {'technician': 'Meera Joshi', 'cert': 'C-91', 'until': neo4j.time.Date(2027, 5, 31), 'eligible': True}]
+[{'cooling_models': ['FrostLine 520', 'FrostLine 340', 'BreezeMax 1.5T']}]
+[{'direct_only': []}]
+[{'bulletin': 'SB-03', 'status': 'superseded', 'replaced_by': 'SB-11'}, {'bulletin': 'SB-11', 'status': 'current', 'replaced_by': None}]
+{'terminationStatus': 'OK', 'triplesDeleted': 1}
+{'meera_certs': 0}
+    https://example.org/saffron#tech_dev http://www.w3.org/1999/02/22-rdf-syntax-ns#type neo4j://graph.schema#Technician
+    https://example.org/saffron#pune http://www.w3.org/1999/02/22-rdf-syntax-ns#type neo4j://graph.schema#City
+    https://example.org/saffron#pune neo4j://graph.schema#name Pune
+    https://example.org/saffron#tech_dev neo4j://graph.schema#name Dev Malhotra
+    {'focusNode': 'https://example.org/saffron#cert_C91', 'resultPath': 'holder', 'propertyShape': 'http://www.w3.org/ns/shacl#CountConstraintComponent', 'offendingValue': None}
+    {'focusNode': 'https://example.org/saffron#ticket_101', 'resultPath': 'status', 'propertyShape': 'http://www.w3.org/ns/shacl#InConstraintComponent', 'offendingValue': 'pending'}
