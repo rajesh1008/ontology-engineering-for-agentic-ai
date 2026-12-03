@@ -4,6 +4,7 @@ Chapter-wise companion code, ontologies, fixtures and tests for **Chapter 19** o
 
 ## Included Laboratories & Scripts
 
+- `ch19_ontology_matching_sssom/` (verified mastery laboratory with `pytest` suite)
 - `companion_scripts/ch104/`
 - `companion_scripts/ch111_release_gate.py`
 - `companion_scripts/ch70_artefact_terms.py`
@@ -25,7 +26,12 @@ Chapter-wise companion code, ontologies, fixtures and tests for **Chapter 19** o
 - `companion_scripts/ch74_review.py`
 - `companion_scripts/ch74_shacl_drafts.py`
 - `companion_scripts/lab09/`
-- `companion_scripts/lab11/`
 - `companion_scripts/lab12/`
 - `companion_scripts/lab12_harness.py`
 - `companion_scripts/test_cqs.py`
+
+## Running the Verified Mastery Labs
+
+```bash
+pytest -q ch19/
+```

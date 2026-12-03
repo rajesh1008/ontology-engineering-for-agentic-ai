@@ -1,0 +1,22 @@
+{
+  "linkml_emitted_targets": [
+    "OWL",
+    "SHACL",
+    "JSON_Schema"
+  ],
+  "linkml_shacl_ok_conforms": true,
+  "linkml_shacl_bad_conforms": false,
+  "entailment_v1": [
+    "Appliance"
+  ],
+  "entailment_v2": [],
+  "semantic_diff_lost_entailments": [
+    "Appliance"
+  ],
+  "oquare_metrics": {
+    "RROnto_rel_richness": 0.67,
+    "AROnto_attr_richness": 3.0,
+    "LCOMOnto_cohesion": 1.2
+  },
+  "mutation_kill_rate": 1.0
+}

@@ -5,6 +5,7 @@ Chapter-wise companion code, ontologies, fixtures and tests for **Chapter 15** o
 ## Included Laboratories & Scripts
 
 - `ch15_memory_pddl_htn/` (verified mastery laboratory with `pytest` suite)
+- `companion_scripts/lab11/`
 
 ## Running the Verified Mastery Labs
 

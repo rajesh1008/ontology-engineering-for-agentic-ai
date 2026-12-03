@@ -1,0 +1,10 @@
+{
+  "candidates_total": 4,
+  "coherent_before_repair": false,
+  "coherent_after_repair": true,
+  "repaired_mappings_count": 3,
+  "precision": 1.0,
+  "recall": 1.0,
+  "recall_plus_nontrivial": 1.0,
+  "sssom_file": "saffron_oem.sssom.tsv"
+}

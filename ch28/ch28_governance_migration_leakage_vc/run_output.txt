@@ -1,0 +1,82 @@
+{
+  "lab": "ch28_governance_migration_leakage_vc",
+  "part1_migration_lab12": {
+    "dual_read_phase_v1_count": 3,
+    "dual_read_phase_v2_count": 3,
+    "post_contract_v1_count": 0,
+    "post_contract_v2_count": 3,
+    "rollback_exact_match": true,
+    "semver_transition": "1.4.0 -> 2.0.0"
+  },
+  "part2_inference_leakage_lab13": {
+    "dp_epsilon": 1.0,
+    "dp_released_buckets": {
+      "US-DE": {
+        "dp_noisy_count": 15.43,
+        "true_count": 14
+      },
+      "US-NY": {
+        "dp_noisy_count": 6.59,
+        "true_count": 9
+      }
+    },
+    "isolated_tenant_b_leakage_detected": false,
+    "k_anonymity_min_k": 3,
+    "prompt_injection_detected": true,
+    "sanitised_graph_label": "Vanguard Logistics LLC",
+    "shared_graph_inference_leakage_detected": true,
+    "suppressed_small_buckets": [
+      "KY",
+      "LU"
+    ]
+  },
+  "part3_w3c_vc2_ed25519": {
+    "cryptosuite": "eddsa-rdfc-2022 (OpenSSL Ed25519)",
+    "signature_bytes": 64,
+    "tampered_claim_verified": false,
+    "valid_signature_verified": true,
+    "vc_context": "https://www.w3.org/ns/credentials/v2"
+  },
+  "part4_conformal_sampling_telemetry": {
+    "conformal_alpha": 0.1,
+    "conformal_empirical_coverage": 0.94,
+    "conformal_q_hat": 0.4108,
+    "human_expert_cohens_kappa": 0.6398,
+    "kg_sample_accuracy": 0.93,
+    "kg_wilson_95_ci": [
+      0.8859,
+      0.9578
+    ],
+    "telemetry_event": {
+      "eventType": "COMPLETE",
+      "inputs": [
+        {
+          "name": "urn:banking:cb:v1.0.0",
+          "namespace": "graph://prod"
+        }
+      ],
+      "job": {
+        "name": "underwriting_covenant_gate",
+        "namespace": "commercial-banking-agent"
+      },
+      "openlineage_schema": "https://openlineage.io/spec/2-0-2/OpenLineage.json",
+      "otel_genai_attributes": {
+        "gen_ai.operation.name": "chat",
+        "gen_ai.response.finish_reasons": [
+          "stop"
+        ],
+        "gen_ai.system": "ontology_grounded_agent",
+        "ontology.conformal.q_hat": 0.4108,
+        "ontology.semver": "2.0.0",
+        "ontology.shacl.conforms": false
+      },
+      "outputs": [
+        {
+          "name": "credit_committee_waiver_queue",
+          "namespace": "decisions://prod"
+        }
+      ]
+    }
+  },
+  "sha256": "6ad916ded70f17249ceff2ceb13a310311cc9eef6c3fc1a2116b65efadc34a40"
+}

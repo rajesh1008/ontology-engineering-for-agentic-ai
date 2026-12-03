@@ -1,0 +1,145 @@
+{
+  "capstone_rubric": {
+    "gates": [
+      {
+        "gate": "G1_OWL2DL_HermiT_Consistency",
+        "passed": true,
+        "weight": 15
+      },
+      {
+        "gate": "G2_SHACL_Covenant_And_LTV_Detection",
+        "passed": true,
+        "weight": 15
+      },
+      {
+        "gate": "G3_ASP_Recursive_UBO_25pct",
+        "passed": true,
+        "weight": 15
+      },
+      {
+        "gate": "G4_Basel3_RWA_And_LTV_Math",
+        "passed": true,
+        "weight": 15
+      },
+      {
+        "gate": "G5_Underwriting_Committee_Gate",
+        "passed": true,
+        "weight": 10
+      },
+      {
+        "gate": "G6_Biomed_9Vocab_Crosswalk",
+        "passed": true,
+        "weight": 10
+      },
+      {
+        "gate": "G7_CrossIndustry_Standards_DPP",
+        "passed": true,
+        "weight": 10
+      },
+      {
+        "gate": "G8_Deterministic_Reproducibility",
+        "passed": true,
+        "weight": 10
+      }
+    ],
+    "max_score": 100,
+    "passed": true,
+    "total_score": 100
+  },
+  "lab": "ch26_commercial_banking_capstone",
+  "part_a_commercial_banking": {
+    "facilities_underwriting": [
+      {
+        "basel3_rwa_usd": 2400000.0,
+        "borrower": "ApexManufacturing",
+        "cet1_min_capital_usd": 192000.0,
+        "dscr_min": 1.25,
+        "dscr_observed": 1.68,
+        "facility": "Facility_AM_RCF01",
+        "ltv_ratio": 0.7143,
+        "net_collateral_usd": 11200000.0,
+        "underwriting_decision": "APPROVED_FOR_DISBURSEMENT"
+      },
+      {
+        "basel3_rwa_usd": 10500000.0,
+        "borrower": "VanguardLogistics",
+        "cet1_min_capital_usd": 840000.0,
+        "dscr_min": 1.25,
+        "dscr_observed": 1.12,
+        "facility": "Facility_VL_TL01",
+        "ltv_ratio": 1.0667,
+        "net_collateral_usd": 11250000.0,
+        "underwriting_decision": "BLOCKED_REQUIRES_COMMITTEE_WAIVER"
+      }
+    ],
+    "hermit_consistent": true,
+    "hermit_inferred_triples": 51,
+    "shacl_conforms": false,
+    "shacl_violations": [
+      {
+        "focus": "Cov_VL_DSCR",
+        "message": "HARD COVENANT BREACH: Observed DSCR is below minimum threshold."
+      },
+      {
+        "focus": "Facility_VL_TL01",
+        "message": "LTV POLICY BREACH: Principal exceeds 80% of haircut-adjusted collateral value."
+      }
+    ],
+    "ubo_analysis_vanguard": {
+      "non_ubos_lt_25pct": [
+        {
+          "effective_pct": 15.0,
+          "person": "david_kim",
+          "target": "vanguard_logistics"
+        },
+        {
+          "effective_pct": 12.0,
+          "person": "marcus_chen",
+          "target": "vanguard_logistics"
+        }
+      ],
+      "ubos_ge_25pct": [
+        {
+          "effective_pct": 50.0,
+          "person": "elena_vance",
+          "target": "vanguard_logistics"
+        }
+      ]
+    }
+  },
+  "part_b_cross_industry": {
+    "biomed_crosswalk_matches": 3,
+    "biomed_triples": 16,
+    "dpp_jsonld_expanded_types": [
+      "https://schema.org/Product",
+      "https://w3id.org/dpp#DigitalProductPassport"
+    ],
+    "geosparql_port_distance_km": 5.807,
+    "industry_standards_triples": 24,
+    "standards_covered": [
+      "FIBO",
+      "FHIR",
+      "SNOMED-CT",
+      "ICD-11",
+      "LOINC",
+      "RxNorm",
+      "ATC",
+      "UMLS",
+      "MeSH",
+      "GO",
+      "SAREF",
+      "GS1-EPCIS-2.0",
+      "GeoSPARQL-1.1",
+      "STIX-2.1",
+      "MITRE-D3FEND",
+      "LegalRuleML",
+      "LKIF-Core",
+      "W3C-DPV-2.0",
+      "AAS-DigitalTwin",
+      "IOF-ISO15926",
+      "IEC-CIM",
+      "Schema.org-JSONLD-DPP"
+    ]
+  },
+  "sha256": "4c3fd767eefd75a88b35c9c8c53fae7f29c3d969cebf5714a933d487dc32a7f0"
+}

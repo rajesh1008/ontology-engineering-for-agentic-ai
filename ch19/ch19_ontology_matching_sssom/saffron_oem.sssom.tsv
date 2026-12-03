@@ -1,0 +1,9 @@
+#curie_map:
+#  saf: https://example.org/saffron#
+#  oem: https://partner.example/oem#
+#mapping_set_id: https://example.org/saffron/mappings/oem-v1.sssom.tsv
+#mapping_set_version: 1.0.0
+subject_id	predicate_id	object_id	mapping_justification	confidence
+saf:Refrigerator	skos:exactMatch	oem:FridgeUnit	semapv:LexicalMatching	0.96
+saf:ExtendedWarranty	skos:closeMatch	oem:ServicePlanPlus	semapv:SemanticSimilarityThresholdMatching	0.88
+saf:Appliance	skos:exactMatch	oem:Appliance	semapv:LexicalMatching	1.0

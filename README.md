@@ -35,20 +35,20 @@ Some OWL 2 DL reasoning laboratories (Chapters 3 and 5) also invoke [ROBOT](http
 | Chapter 12 | [12. Production, Agentic and Multimodal RAG](./ch12/) | Shared pack (`shared/pack/`) |
 | Chapter 13 | [13. GraphRAG Architectures and Ontology-Grounded Retrieval](./ch13/) | 1 lab(s) / script(s) |
 | Chapter 14 | [14. Semantic Layers, Operational Ontologies and Agent Tools](./ch14/) | 1 lab(s) / script(s) |
-| Chapter 15 | [15. Graph Architecture, Knowledge Modeling and Agent Memory](./ch15/) | 1 lab(s) / script(s) |
+| Chapter 15 | [15. Graph Architecture, Knowledge Modeling and Agent Memory](./ch15/) | 2 lab(s) / script(s) |
 | Chapter 16 | [16. Graph-Based Reasoning, Orchestration and Agent Evaluation](./ch16/) | 5 lab(s) / script(s) |
 | Chapter 17 | [17. Ontology Engineering Methodologies](./ch17/) | 14 lab(s) / script(s) |
 | Chapter 18 | [18. Requirements, Competency Questions and Conceptual Design](./ch18/) | 11 lab(s) / script(s) |
 | Chapter 19 | [19. The Twelve-Step Method, Alignment and LLM-Assisted Engineering](./ch19/) | 25 lab(s) / script(s) |
 | Chapter 20 | [20. Ontology Design Patterns and Pattern Languages](./ch20/) | 15 lab(s) / script(s) |
 | Chapter 21 | [21. Applied Patterns, Anti-Patterns and Ontology Quality](./ch21/) | 53 lab(s) / script(s) |
-| Chapter 22 | [22. Python, SHACL, Reasoning and Protégé](./ch22/) | 8 lab(s) / script(s) |
+| Chapter 22 | [22. Python, SHACL, Reasoning and Protégé](./ch22/) | 9 lab(s) / script(s) |
 | Chapter 23 | [23. Neo4j, Modeling and Query Operations](./ch23/) | 4 lab(s) / script(s) |
 | Chapter 24 | [24. GraphRAG, MCP, Hybrid Retrieval and Evaluation](./ch24/) | 5 lab(s) / script(s) |
 | Chapter 25 | [25. Healthcare and Biomedical Knowledge Graphs](./ch25/) | 3 lab(s) / script(s) |
-| Chapter 26 | [26. Industry Applications and Cross-Industry Patterns](./ch26/) | 4 lab(s) / script(s) |
+| Chapter 26 | [26. Industry Applications and Cross-Industry Patterns](./ch26/) | 5 lab(s) / script(s) |
 | Chapter 27 | [27. Evaluating Ontologies, GraphRAG and Agentic Systems](./ch27/) | 1 lab(s) / script(s) |
-| Chapter 28 | [28. Governance, Data Protection, Security and Operations](./ch28/) | Shared pack (`shared/pack/`) |
+| Chapter 28 | [28. Governance, Data Protection, Security and Operations](./ch28/) | 1 lab(s) / script(s) |
 | Chapter 29 | [29. Vendors, Careers, Team Design and Build-versus-Buy](./ch29/) | 3 lab(s) / script(s) |
 | Chapter 30 | [30. Pitfalls, Myths and the Road Ahead](./ch30/) | 1 lab(s) / script(s) |
 

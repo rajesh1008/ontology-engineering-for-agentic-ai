@@ -1,0 +1,4 @@
+=== CHAPTER 22 REQUIRED LAB 6: LINKML SCHEMA-FIRST, ENTAILMENT DIFF & MUTATION CI ===
+  LinkML compiler targets=['OWL', 'SHACL', 'JSON_Schema'] | generated SHACL ok=True bad=False
+  HermiT Semantic Diff (v1->v2): v1=['Appliance'] vs v2=[] | LOST=['Appliance'] (CI BLOCKED!)
+  OQuaRE metrics={'RROnto_rel_richness': 0.67, 'AROnto_attr_richness': 3.0, 'LCOMOnto_cohesion': 1.2} | Mutation testing kill_rate=1.0 (3/3 killed)
